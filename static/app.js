@@ -326,8 +326,14 @@ function render() {
 
 /* ---------- actions ---------- */
 function countLetters() { $("count").textContent = $("message").value.length; }
+const sameText = (a, b) => [a, b].map((t) => t.trim().replace(/\s+/g, " ").toLowerCase()).reduce((x, y) => x === y);
 async function read(text) {
   if (!text.trim()) { showError("Please type or paste a message first."); $("message").focus(); return; }
+  const known = state.cards.filter((c) => sameText(c.message, text)), next = known.find((c) => c.status === "pending");
+  if (!busy && (next || known.some((c) => c.status === "approved"))) { // reading it again would only repeat its updates
+    showError(""); say("You already read this message. Its updates are here.");
+    jump($("review"), next ? $(`card-${next.id}`) : $("review-title")); return;
+  }
   const before = state.cards.length;
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
     const found = state.cards.length - before;
