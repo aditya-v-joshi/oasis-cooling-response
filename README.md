@@ -1,23 +1,43 @@
+<p align="center"><a href="https://oasis-philadelphia.up.railway.app"><img src="docs/banner.png" alt="Oasis. A cooling center closes. Get a new plan. AI reads the message, code checks the details, the planner approves, an optimizer re-plans. Simulated scenario. Not for real emergency use." width="100%"></a></p>
+
+<p align="center">
+  <a href="https://oasis-philadelphia.up.railway.app"><img src="https://img.shields.io/badge/live_demo-try_Oasis-C3D8EA?style=for-the-badge&labelColor=0C1B48" alt="Live demo"></a>
+  <a href="#oasis"><img src="https://img.shields.io/badge/ForgeHacks_2026-AI_for_Social_Good-ECE6DC?style=for-the-badge&labelColor=0C1B48" alt="ForgeHacks December 2026, AI for Social Good track"></a>
+  <a href="#run-it-on-your-computer"><img src="https://img.shields.io/badge/tests-134_passing-ECE6DC?style=for-the-badge&labelColor=0C1B48" alt="134 tests passing"></a>
+</p>
+
 # Oasis
 
 **Simulated scenario. Not for real emergency use.**
 
-Oasis turns messy field updates into verified changes, then finds the least disruptive way to keep vulnerable
-Philadelphia neighborhoods covered during a heat emergency. It is a student project for ForgeHacks December 2026
-(AI for Social Good), designed for an emergency planner, not for residents looking for a cooling site.
+**Oasis turns messy field updates into checked changes, then finds the least disruptive way to keep vulnerable
+Philadelphia neighborhoods covered during a heat emergency.** It is a student project, designed for an emergency
+planner, not for residents looking for a cooling site.
 
-**[Try the live demo](https://oasis-philadelphia.up.railway.app)**: choose "Try a sample message".
-Refreshing the page starts over.
+- **Live demo:** https://oasis-philadelphia.up.railway.app
+- **To try it:** choose "Try a sample message", answer the one question, approve the updates, then get a new plan.
+  Refreshing the page starts over.
 
-![The Oasis results screen for the simulated sample: "Switch to the Oasis plan" above three numbered steps, two sites to open and one to keep closed](docs/results.jpg)
+## What you get
 
-![The Oasis first screen after the same re-plan: a map of Philadelphia where the numbers 1, 2 and 3 match the steps](docs/dashboard.jpg)
+| The plan: what to do, in order | The map: numbers match the steps |
+|---|---|
+| [![The Oasis results screen for the simulated sample: "Switch to the Oasis plan" above three numbered steps, two sites to open and one to keep closed](docs/results.jpg)](docs/results.jpg) | [![The Oasis first screen after the same re-plan: a map of Philadelphia where the numbers 1, 2 and 3 match the steps](docs/dashboard.jpg)](docs/dashboard.jpg) |
+| **The checks: a question when something is unclear** | **The reason: shown even when it is a tie** |
+| [![Two update cards read by AI. Stenton Park is ready to approve. Haddington needs an answer about when the change starts and ends](docs/checks.jpg)](docs/checks.jpg) | [![Bars of simulated need unserved: 61.0% before updates, 65.2% for the current plan after updates and 63.6% for Oasis, with a note that Oasis tied greedy repair](docs/why.jpg)](docs/why.jpg) |
 
 ## The problem
 
 During a heat emergency, cities open cooling sites. Then things change: an air conditioner breaks, staff do not
 arrive, a site closes early. That news often comes as informal messages. A planner has to work out what each message
 means, whether it is clear enough to act on, and which few changes would best protect the people most at risk.
+
+## The idea in one paragraph
+
+A language model is good at reading an informal message, but it can misread one, and it should not decide which cooling
+sites run. So Oasis splits the work. The AI only proposes updates, each with an exact quote. Ordinary code checks them.
+The planner approves them. An optimizer then picks the sites, changing at most 3. The page shows the result next to two
+simpler options, including when Oasis only ties or loses.
 
 ## How it works
 
@@ -61,6 +81,12 @@ picks the one with the fewest changes.
 ## Results
 
 All results are simulated.
+
+| Question | Short answer |
+|---|---|
+| Does re-planning help? | Yes, in these simulations. In the main benchmark, need unserved falls from 65.4% to 62.7%. |
+| Does Oasis beat a good simple rule? | **No. It tied greedy repair** in the main benchmark, and often did slightly worse at 0.4% demand. |
+| Does the AI read messages better than keywords? | On a small synthetic test, yes: 16/17 updates fully correct against 12/17. This is the score of the frozen test version, not the current one. |
 
 ### Planning
 
@@ -198,6 +224,37 @@ HACKCLUB_AI_KEY=your-key-here
 Without a key, the app uses the keyword parser and says so.
 
 Run the tests with `python -m pytest`. Repeat the comparison with `python src/run_comparison.py`.
+
+## Repository map
+
+<details>
+<summary>What each file does</summary>
+
+```text
+src/app.py              The web server: pages, requests, limits and one plan per visitor
+src/ai_client.py        Calls the AI service from the server
+src/extract.py          Reads a message with AI, or with the keyword parser if the AI fails
+src/keyword_parser.py   The backup reader: no AI, no network
+src/site_match.py       Matches a written site name to the known sites
+src/times.py            Reads clock times and time words
+src/updates.py          Proposed updates, the checks, planner approval and re-planning
+src/optimizer.py        Chooses which sites to run
+src/compare.py          Keep old plan, greedy repair and Oasis under identical conditions
+src/blocks.py           The four time blocks
+src/build_data.py       Builds the data files and the data report
+src/fetch_population.py Gets the Census population table
+src/make_disruptions.py Writes the fixed test disruptions
+src/run_comparison.py   Runs the main benchmark
+src/evaluate.py         Scores the AI and the keyword parser
+src/demo_update.py      One full example in the terminal
+static/                 The page: HTML, CSS, JavaScript and fonts
+data/                   Source data, assumptions, corrections and results
+evaluation/             Test messages, expected answers and results
+tests/                  134 tests. None of them call the AI
+docs/                   Images used in this README
+```
+
+</details>
 
 ## Related work
 
