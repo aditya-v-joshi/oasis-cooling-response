@@ -2,9 +2,9 @@
 const $ = (id) => document.getElementById(id);
 /* A check means open and a cross means closed. No plus or minus: those belong to the map's zoom buttons. */
 const STATUS = {
-  open: ["✓", "Open"], opened: ["✓", "Opened by the new plan"],
+  open: ["✓", "In the plan"], opened: ["✓", "Opened by the new plan"],
   closed_by_choice: ["×", "Closed by the new plan"], forced_closed: ["×", "Closed by an update"],
-  not_used: ["", "Not in use"],
+  not_used: ["", "Not in the plan"],
 };
 const CHANGES = { closed: "Closed", capacity_reduced: "Less capacity", staff_reduced: "Fewer staff", hours_changed: "New hours today", reopened: "Reopened" };
 const UNITS = {
@@ -91,9 +91,14 @@ function drawMap(tracts) {
   map.fitBounds(city, { padding: [4, 4] });
   map.setMinZoom(map.getZoom() - 1); map.setMaxZoom(15); map.setMaxBounds(city.pad(0.5)); // keep the city in reach
 }
+/* A planned site that cannot run yet at the current time, such as one that opens at 4 PM. */
+function opensLater(s) {
+  const left = s.blocks.filter((b) => !b.past), next = left.find((b) => b.open);
+  return ["open", "opened"].includes(s.status) && next && next !== left[0] ? `Not open yet. Opens at ${clock(`${BLOCK_HOURS[next.name][0]}:00`)}.` : null;
+}
 function sitePopup(s) {
   const blocks = s.blocks.filter((b) => !b.past);
-  return el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1], el("br"), `${s.category}, ${s.address}`, el("br"),
+  return el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1], el("br"), ...(opensLater(s) ? [el("strong", {}, opensLater(s)), el("br")] : []), `${s.category}, ${s.address}`, el("br"),
     blocks.map((b) => `${b.name}: ${b.open ? b.room + " places" : "closed"}`).join("; "), el("br"),
     el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`),
     stepNumber(s.id) ? el("div", { class: "row" }, el("button", { type: "button", onclick: () => jump($("replan-area"), $("results-title")) }, "Back to the steps")) : null);
@@ -113,7 +118,7 @@ function drawSites() {
     if (changed) node.classList.add("changed");
     const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
     const m = L.marker([s.lat, s.lon], { icon, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s), { maxWidth: Math.min(300, map.getSize().x - 110), autoPanPaddingTopLeft: [50, 8], autoPanPaddingBottomRight: [8, 8] }).addTo(map);
-    m.getElement().setAttribute("aria-label", `${called}: ${STATUS[s.status][1]}`);
+    m.getElement().setAttribute("aria-label", `${called}: ${STATUS[s.status][1]}${opensLater(s) ? `. ${opensLater(s)}` : ""}`);
     m.bindTooltip(el("div", {}, el("strong", {}, called), el("br"), STATUS[s.status][1]), { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
     m.on("popupopen", () => m.closeTooltip());
     markers[s.id] = m;
@@ -210,7 +215,8 @@ function passedChecks(c) {
 function renderCard(c) {
   const pending = c.status === "pending", asking = c.questions.length > 0;
   const title = el("h3", { id: `card-${c.id}`, tabindex: "-1" }, el("span", {}, `Update ${c.id} `), c.site_id ? siteName(c.site_id) : `“${c.site_text}”`);
-  if (!pending) return el("article", { class: "card done", "aria-labelledby": `card-${c.id}` }, title, el("p", {}, plain(c.summary.slice(c.summary.indexOf(": ") + 2)).replace(/^./, (x) => x.toUpperCase())), el("p", { class: "tag" }, { approved: "✓ Approved", rejected: "× Rejected", superseded: "Replaced by a later update" }[c.status]));
+  const reader = el("p", { class: "reader" }, c.backup_reader ? "Read by keyword backup" : "Read by AI");
+  if (!pending) return el("article", { class: "card done", "aria-labelledby": `card-${c.id}` }, title, reader, el("p", {}, plain(c.summary.slice(c.summary.indexOf(": ") + 2)).replace(/^./, (x) => x.toUpperCase())), el("p", { class: "tag" }, { approved: "✓ Approved", rejected: "× Rejected", superseded: "Replaced by a later update" }[c.status]));
   const decide = async (verb, done) => {
     if (await act(`Saving…`, `/api/updates/${c.id}/${verb}`, {}, done)) {
       const next = state.cards.find((x) => x.status === "pending");
@@ -218,7 +224,7 @@ function renderCard(c) {
       else jump($("replan-area"), state.can_replan ? $("replan") : $("plan-title")); // everything is decided
     }
   };
-  return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title, facts(c),
+  return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title, reader, facts(c),
     c.backup_reader ? el("p", { class: "backup" }, "⚠ The AI was not available, so the simpler backup keyword parser read this message. Please check it carefully.") : null,
     quoted(c.message, c.quote_parts),
     asking ? questionBox(c) : null,

@@ -122,6 +122,7 @@ mark { background: var(--glacier); color: var(--navy); padding: .1em .15em; box-
 .ask { background: var(--glacier); border: var(--line); padding: 1rem; margin-top: 1rem; }
 .ask > p { font-weight: 700; font-size: 1.125rem; line-height: 1.35; margin-top: .5rem; }
 .ask > .flag { font: 700 1.5rem/1 var(--big); margin: 0 0 .5rem; }
+.reader { width: fit-content; border: var(--line); padding: 0 .5rem; margin-top: .5rem; font-weight: 600; }
 .backup, .skipped { border: var(--line); border-left-width: 10px; padding: .75rem 1rem; margin: .75rem 0; }
 .skipped { margin: 0 0 1.25rem; }
 .fields { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
