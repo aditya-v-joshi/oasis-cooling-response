@@ -12,26 +12,22 @@
 <a class="skip" href="#work">Skip to field updates</a>
 <p class="notice"><strong>Simulated scenario. Not for real emergency use.</strong></p>
 <header><div class="bar">
-  <div class="brand">
-    <h1>Oasis</h1>
-    <div>
-      <p class="purpose">Turn field updates into a checked re-plan of Philadelphia’s cooling sites.</p>
-      <p class="small">For emergency planners coordinating cooling sites during a heat emergency.</p>
-    </div>
-  </div>
-  <div class="clock">
-    <p id="clock-label" class="small">A simulated weekday. It is now <strong>12 noon</strong>.</p>
-    <ol class="day" aria-label="Time blocks today">
-      <li class="past">9–12<span>over</span></li><li class="current">12–4<span>now</span></li><li>4–7<span>later</span></li><li>7–9<span>later</span></li>
-    </ol>
-  </div>
+  <h1>Oasis</h1>
+  <p class="summary">When a cooling center closes or loses staff, Oasis turns the message into a new plan.</p>
+  <p class="soft">For emergency planners in Philadelphia. AI reads the message, you approve the changes, and an optimizer updates the plan.</p>
 </div></header>
+<ol id="steps" aria-label="Three steps">
+  <li aria-current="step"><strong>Paste a message</strong><span>Add an update from the field.</span></li>
+  <li><strong>Check the changes</strong><span>Approve what is right. Reject what is wrong.</span></li>
+  <li><strong>Get a new plan</strong><span>See which sites to open or close.</span></li>
+</ol>
 <div id="status" role="status" aria-live="polite"></div>
 <div id="error" role="alert" hidden><p></p><button type="button" id="error-close">Dismiss</button></div>
 
 <main>
   <section id="map-area" aria-labelledby="map-title">
-    <h2 id="map-title">Cooling sites and heat vulnerability</h2>
+    <h2 id="map-title">Cooling sites today</h2>
+    <p class="soft">It is 12 noon on a simulated weekday. Darker areas are more vulnerable to heat.</p>
     <div id="map" role="region" aria-label="Map of cooling sites. The same information is in the site list below."></div>
     <div class="legend">
       <div>
@@ -39,65 +35,72 @@
         <ul id="site-legend"></ul>
       </div>
       <div>
-        <h3>Tract heat vulnerability, 2017–2019</h3>
+        <h3>Heat vulnerability, 2017–2019</h3>
         <ul class="ramp" aria-label="Fifths, from lowest to highest">
           <li><i class="t0"></i>Lowest</li><li><i class="t1"></i>2nd</li><li><i class="t2"></i>3rd</li><li><i class="t3"></i>4th</li><li><i class="t4"></i>Highest</li>
         </ul>
         <ul>
           <li><i class="tn"></i>No score</li>
-          <li><i class="hatch"></i>No candidate site within 1 mile</li>
+          <li><label class="toggle"><input type="checkbox" id="far-toggle" checked><i class="hatch"></i>No possible site within 1 mile</label></li>
         </ul>
-        <label class="toggle"><input type="checkbox" id="far-toggle" checked> Show tracts with no site within 1 mile</label>
       </div>
     </div>
-    <details id="site-list"><summary>Site list (all 47 candidate sites)</summary>
+    <details id="site-list"><summary>Show all 47 possible sites</summary>
+      <p class="soft">Numbers are assumed places per time block, not city data.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Site list table"><table>
         <thead><tr><th scope="col">Site</th><th scope="col">Status</th><th scope="col">12–4</th><th scope="col">4–7</th><th scope="col">7–9</th></tr></thead>
         <tbody id="site-rows"></tbody></table></div>
-      <p class="small">Numbers are assumed places per block, not city data.</p>
     </details>
   </section>
 
   <div id="work" tabindex="-1">
     <section aria-labelledby="paste-title">
-      <h2 id="paste-title">1. Paste a field update</h2>
+      <h2 id="paste-title">1. Paste a message</h2>
       <form id="message-form">
         <label for="message">Message from the field</label>
         <textarea id="message" rows="3" maxlength="1000" aria-describedby="message-help"></textarea>
-        <p id="message-help" class="small"><span id="count">0</span> of 1,000 characters. The text is sent to an AI service, so do not include personal details.</p>
-        <div class="row"><button class="primary" id="send">Read message</button><button type="button" id="sample">Load sample message</button></div>
+        <p id="message-help" class="soft">Sent to an AI service, so leave out personal details. <span class="count"><span id="count">0</span> of 1,000 characters.</span></p>
+        <div class="row"><button type="button" class="primary" id="sample" disabled>Try a sample message</button><button id="send">Read message</button></div>
       </form>
     </section>
-    <section aria-labelledby="review-title">
-      <h2 id="review-title" tabindex="-1">2. Review proposed updates</h2>
+    <section id="review" class="quiet" aria-labelledby="review-title">
+      <h2 id="review-title" tabindex="-1">2. Check the changes</h2>
       <div id="skipped"></div>
       <div id="cards"></div>
     </section>
-    <section aria-labelledby="plan-title">
-      <h2 id="plan-title">3. Re-plan</h2>
+    <section id="replan-area" class="quiet" aria-labelledby="plan-title">
+      <h2 id="plan-title">3. Get a new plan</h2>
       <p id="replan-help"></p>
-      <div class="row"><button class="primary" id="replan">Re-plan with approved updates</button><button type="button" id="reset">Reset everything</button></div>
+      <div class="row" id="plan-buttons" hidden><button class="primary" id="replan">Get a new plan</button><button type="button" id="reset">Start over</button></div>
     </section>
   </div>
 
   <section id="results" aria-labelledby="results-title" hidden>
-    <h2 id="results-title" tabindex="-1">New plan</h2>
+    <h2 id="results-title" tabindex="-1">Your new plan</h2>
     <div id="result-body"></div>
   </section>
 
-  <section class="half" aria-labelledby="history-title"><h2 id="history-title">Event history</h2><ol id="history"></ol></section>
-  <section class="half" aria-labelledby="assume-title"><h2 id="assume-title">Assumptions</h2>
-    <p><strong>These are simulated planning values chosen by the project, not city data.</strong></p>
-    <details><summary>Show every value and its reason</summary><dl id="assumptions"></dl></details></section>
+  <section class="wide" aria-labelledby="more-title">
+    <h2 id="more-title">Behind the plan</h2>
+    <p>Demand, capacity and staffing are simulated planning values, not city data.</p>
+    <details><summary>Show assumptions</summary><dl id="assumptions"></dl></details>
+    <details><summary>Show event history</summary><ol id="history"></ol></details>
+  </section>
 </main>
 <footer>
-  <p>Heat vulnerability: City of Philadelphia, covers 2017–2019. Population: 2015–2019 ACS 5-year. Sites: city heat emergency page, July 2026. Distances are straight-line estimates from tract centers. Built with AI coding tools. Related work: <a href="https://github.com/Phoenix275/HeatSafeNet">HeatSafeNet</a>.</p>
+  <ul>
+    <li>Heat vulnerability: City of Philadelphia, 2017–2019.</li>
+    <li>Population: American Community Survey, 2015–2019.</li>
+    <li>Sites: city heat emergency page, July 2026.</li>
+    <li>Distances are straight-line estimates from the center of each census tract.</li>
+    <li>Built with AI coding tools. Related work: <a href="https://github.com/Phoenix275/HeatSafeNet">HeatSafeNet</a>.</li>
+  </ul>
 </footer>
 
 <dialog id="reset-dialog" aria-labelledby="reset-title">
-  <h2 id="reset-title">Reset everything?</h2>
-  <p>This clears your updates, history and new plan, and goes back to the original plan. Other visitors are not affected.</p>
-  <form method="dialog" class="row"><button value="cancel" autofocus>Keep my work</button><button value="reset" class="primary">Reset</button></form>
+  <h2 id="reset-title">Start over?</h2>
+  <p>This clears your updates and new plan. Other visitors are not affected.</p>
+  <form method="dialog" class="row"><button value="cancel" autofocus>Keep my work</button><button value="reset" class="primary">Start over</button></form>
 </dialog>
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3d2f27" stroke-width="1.4"/></pattern></defs></svg>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

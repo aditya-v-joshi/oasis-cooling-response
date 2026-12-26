@@ -1,9 +1,9 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const STATUS = {
-  open: ["✓", "Open in the plan"], opened: ["+", "Newly opened by the re-plan"],
-  closed_by_choice: ["–", "Closed by the re-plan"], forced_closed: ["×", "Forced closed by an update"],
-  not_used: ["", "Available, not used in the plan"],
+  open: ["✓", "Open"], opened: ["+", "Opened by the new plan"],
+  closed_by_choice: ["–", "Closed by the new plan"], forced_closed: ["×", "Closed by an update"],
+  not_used: ["", "Not in use"],
 };
 const CHANGES = { closed: "Closed", capacity_reduced: "Less capacity", staff_reduced: "Fewer staff", hours_changed: "New hours today", reopened: "Reopened" };
 const UNITS = {
@@ -68,7 +68,7 @@ function lock() {
 /* ---------- map ---------- */
 const FILL = ["#fbeedd", "#f3cfa2", "#e3a26d", "#c26d45", "#8a3a28"];
 function drawMap(tracts) {
-  map = L.map("map", { scrollWheelZoom: false });
+  map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
   const layer = L.geoJSON(tracts, {
     style: (f) => ({ color: "#7d6a5c", weight: 0.5, opacity: 0.6, fillOpacity: 0.75, fillColor: f.properties.level == null ? "#dcdfe0" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
@@ -76,7 +76,7 @@ function drawMap(tracts) {
       const p = f.properties;
       return el("div", {}, el("strong", {}, `Census tract ${p.tract}`), el("br"), `Residents: ${p.population.toLocaleString()}`, el("br"),
         p.score == null ? "No vulnerability score" : `Vulnerability score: ${p.score.toFixed(2)} (fifth ${p.level + 1} of 5)`,
-        ...(p.no_site_near ? [el("br"), "No candidate site within 1 mile"] : []));
+        ...(p.no_site_near ? [el("br"), "No possible site within 1 mile"] : []));
     }),
   }).addTo(map);
   farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { stroke: false, fillColor: "url(#hatch)", fillOpacity: 0.4 } }).addTo(map);
@@ -89,7 +89,7 @@ function sitePopup(s) {
     el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`));
 }
 /* Sites the last re-plan changed get a larger symbol, a yellow ring and a name label. */
-const CHANGED = { opened: "Opened", closed_by_choice: "Closed", forced_closed: "Forced closed" };
+const CHANGED = { opened: "Opened", closed_by_choice: "Closed", forced_closed: "Closed by update" };
 const wasChanged = (s) => state.result && Object.keys(CHANGED).some((k) => state.result[k].includes(s.id));
 function drawSites() {
   if (!map) return;
@@ -110,7 +110,7 @@ function drawSites() {
 /* ---------- page parts ---------- */
 function renderSites() {
   drawSites();
-  $("site-legend").replaceChildren(...Object.entries(STATUS).map(([key, [, label]]) =>
+  $("site-legend").replaceChildren(...Object.entries(STATUS).filter(([key]) => state.sites.some((s) => s.status === key)).map(([key, [, label]]) =>
     el("li", {}, symbol(key), `${label} (${state.sites.filter((s) => s.status === key).length})`)));
   $("site-rows").replaceChildren(...[...state.sites].sort((a, b) => a.name.localeCompare(b.name)).map((s) =>
     el("tr", {}, el("th", { scope: "row" }, s.name), el("td", {}, `${STATUS[s.status][0]} ${STATUS[s.status][1]}`),
@@ -119,7 +119,7 @@ function renderSites() {
 
 function quoted(message, parts) { // the server finds the quote, so the highlight and the check always agree
   if (!parts) return el("blockquote", {}, message);
-  return el("blockquote", {}, parts[0], el("mark", {}, parts[1]), parts[2]);
+  return el("blockquote", {}, "“", el("mark", {}, parts[1]), "”");
 }
 
 function picker(id, label, options, value) {
@@ -168,7 +168,7 @@ function questionBox(c) {
     el("div", { class: "row" },
       fields.length ? el("button", {}, "Save answer") : null,
       c.can_replace_earlier ? el("button", { type: "button", onclick: () => send({ replace_earlier: true }) }, "Use this one instead of the earlier update") : null),
-    !fields.length && !c.can_replace_earlier ? el("p", { class: "small" }, about.has("conflict") ? "Reject the update that is wrong." : "Reject this update to continue.") : null);
+    !fields.length && !c.can_replace_earlier ? el("p", { class: "soft" }, about.has("conflict") ? "Reject the update that is wrong." : "Reject this update to continue.") : null);
 }
 
 /* The site, change and time as separate facts. The server decides when a time is not confirmed. */
@@ -184,12 +184,14 @@ function facts(c) {
   return el("dl", { class: "facts" }, fact("Change", change, !c.change_type), fact("Time", time || "Not confirmed", !time));
 }
 /* Passed checks fold away. Anything else stays in view, next to its question. */
+const UNSETTLED = { "Quote is in the message": "Quote", "Matches one known site": "Site", "Change and amount are clear": "Change or amount", "Time is clear": "Time", "No conflict with other updates": "Conflict check" };
 function checkLine(k) {
-  return el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`);
+  return el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.passed ? k.label : UNSETTLED[k.label] || k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`);
 }
 function passedChecks(c) {
   const passed = c.checks.filter((k) => k.passed);
-  return passed.length ? el("details", { class: "checks" }, el("summary", {}, `${passed.length} check${passed.length > 1 ? "s" : ""} passed`), el("ul", {}, ...passed.map(checkLine))) : null;
+  return passed.length ? el("details", { class: "checks" }, el("summary", {}, `Show checks (${passed.length} passed)`), el("ul", {}, ...passed.map(checkLine)),
+    el("p", {}, `Read by ${c.source}.`), el("p", {}, `Full message: “${c.message}”`)) : null;
 }
 
 function renderCard(c) {
@@ -206,16 +208,16 @@ function renderCard(c) {
     c.backup_reader ? el("p", { class: "backup" }, "⚠ The AI was not available, so the simpler backup keyword parser read this message. Please check it carefully.") : null,
     quoted(c.message, c.quote_parts),
     asking ? questionBox(c) : null,
-    passedChecks(c),
     el("div", { class: "row" },
       el("button", { class: "primary", "data-off": asking ? "yes" : "no", disabled: asking, "aria-label": `Approve update ${c.id}`, onclick: () => decide("approve", `Update ${c.id} approved. The plan has not changed yet.`) }, "Approve"),
       el("button", { "aria-label": `Reject update ${c.id}`, onclick: () => decide("reject", `Update ${c.id} rejected.`) }, "Reject")),
-    el("p", { class: "small" }, `${asking ? "Answer the question before approving. " : ""}Read by ${c.source}.`));
+    passedChecks(c),
+    asking ? el("p", { class: "soft" }, "Answer the question before approving.") : null);
 }
 
 function renderCards() {
   $("cards").replaceChildren(...(state.cards.length ? [...state.cards].sort((a, b) => (b.status === "pending") - (a.status === "pending") || a.id - b.id).map(renderCard)
-    : [el("p", {}, "No updates yet. Read a message to see what it changes.")]));
+    : [el("p", {}, "Nothing to check yet.")]));
   $("skipped").replaceChildren(...state.skipped.map((text) => el("div", { class: "skipped" }, el("p", {}, el("strong", {}, "This part was not turned into an update: "), `“${text}”`),
     el("div", { class: "row" }, el("button", { type: "button", onclick: () => read(text) }, "Read this part on its own")))));
 }
@@ -223,8 +225,8 @@ function renderCards() {
 function siteGroup(status, title, ids) {
   return el("div", {}, el("h3", {}, symbol(status), title), ids.length ? el("ul", {}, ...ids.map((id) => el("li", {}, siteName(id)))) : el("p", {}, "None"));
 }
-const MEASURES = [["planning_objective", "Planning score", "lower is better"], ["weighted_unserved", "Vulnerability-weighted need unserved", "lower is better"],
-  ["total_unserved", "All need unserved", "lower is better"], ["top_quarter_coverage", "Most vulnerable quarter served", "higher is better"]];
+const MEASURES = [["planning_objective", "Planning score", "lower is better"], ["weighted_unserved", "Need unserved, vulnerable areas count more", "lower is better"],
+  ["total_unserved", "Need unserved, everyone equal", "lower is better"], ["top_quarter_coverage", "Most vulnerable quarter served", "higher is better"]];
 const show = (key, n) => key === "planning_objective" ? n.toFixed(4) : percent(n);
 
 function verdict(r) {
@@ -238,38 +240,53 @@ function verdict(r) {
   };
   const phrase = (rival, name) => {
     const c = compare(rival);
-    return typeof c === "string" ? `${c} ${name} on all four measures` : `compared with ${name}, ${c.mixed} of the four measures`;
+    return typeof c === "string" ? `${c} ${name} on all four measures` : `compared with ${name}, it ${c.mixed} of the four measures`;
   };
   return `Oasis: ${phrase("keep_old", "keeping the old plan")}. It ${phrase("greedy", "greedy repair")}${r.same_plan_as_greedy ? ", because both chose the same sites" : ""}.`.replace(/^Oasis: (ties|beats|does)/, "Oasis $1").replace("It compared", "Compared").replace("Oasis: compared", "Compared");
 }
+/* A word a planner may not know, explained where it is used. */
+const term = (word, meaning) => el("p", { class: "term" }, el("strong", {}, `${word}: `), meaning);
+
 function renderResult() {
   const r = state.result;
   $("results").hidden = !r;
   if (!r) return;
-  const keep = r.strategies.keep_old, oasis = r.strategies.oasis;
+  const { keep_old: keep, greedy, oasis } = r.strategies;
   const names = { keep_old: "Keep old plan", greedy: "Greedy repair", oasis: "Oasis" };
+  const [from, to] = [keep, oasis].map((s) => percent(s.weighted_unserved));
+  const headline = from === to ? `Re-planning left unserved need at ${to}.`
+    : `Re-planning ${r.against.keep_old.weighted_unserved === "worse" ? "raised" : "cut"} unserved need from ${from} to ${to}.`;
+  const against = r.against.greedy, worse = MEASURES.filter(([m]) => against[m] === "worse").length;
+  const versus = { tie: `Oasis tied greedy repair at ${to}${r.same_plan_as_greedy ? ". Both chose the same sites" : ""}.`,
+    better: `Oasis beat greedy repair, ${to} to ${percent(greedy.weighted_unserved)}.`,
+    worse: `Oasis lost to greedy repair, ${to} to ${percent(greedy.weighted_unserved)}.` }[against.weighted_unserved]
+    + (worse && against.weighted_unserved !== "worse" ? ` It did worse on ${worse} of the four measures below.` : "");
   const cell = (name, key) => {
     const what = name !== "oasis" ? { better: "Oasis is better", worse: "Oasis is worse", tie: "Tie with Oasis" }[r.against[name][key]] : null;
     return el("td", {}, show(key, r.strategies[name][key]), what ? el("small", {}, what) : null);
   };
-  const bar = (kind, label, m) => el("li", { class: kind }, el("span", { class: "name" }, label, el("small", {}, `${m.sites_open} sites running`)),
+  const bar = (kind, label, m) => el("li", { class: kind }, el("span", { class: "name" }, label),
     el("span", { class: "track", "aria-hidden": "true" }, el("i", { style: `width:${100 * m.weighted_unserved}%` })), el("span", { class: "value" }, percent(m.weighted_unserved)));
-  const greedy = r.strategies.greedy, against = r.against.greedy.weighted_unserved;
   $("result-body").replaceChildren(
-    el("p", { class: "verdict" }, verdict(r)),
+    el("p", { class: "verdict" }, headline),
+    term("Unserved need", "The share of people seeking cooling who would not get a spot. Vulnerable areas count more."),
+    el("div", { class: "changes" }, siteGroup("opened", "Open these", r.opened), siteGroup("closed_by_choice", "Close these", r.closed_by_choice), siteGroup("forced_closed", "Already closed by an update", r.forced_closed)),
     el("figure", { class: "bars" },
-      el("figcaption", {}, el("strong", {}, "Need unserved, lower is better"), el("span", { class: "small" }, "Share of vulnerability-weighted need, noon to 9 PM, expected conditions. Simulated.")),
-      el("ul", {}, bar("before", "Before the updates", r.before), bar("keep", "Old plan, after the updates", keep), bar("oasis", "Oasis, after the updates", oasis)),
+      el("figcaption", {}, el("strong", {}, "Need unserved, lower is better"), " (simulated, noon to 9 PM)"),
+      el("ul", {}, bar("before", "Before the updates", r.before), bar("keep", "Old plan, after the updates", keep), bar("oasis", "New plan, after the updates", oasis)),
       el("div", { class: "axis", "aria-hidden": "true" }, el("div", {}, ...[0, 25, 50, 75, 100].map((n) => el("span", { style: `left:${n}%` }, `${n}%`))))),
-    el("p", { class: "tie" }, el("strong", {}, { tie: "Tie with greedy repair. ", better: "Better than greedy repair. ", worse: "Worse than greedy repair. " }[against]),
-      `The simpler greedy method leaves ${percent(greedy.weighted_unserved)} unserved${r.same_plan_as_greedy ? " and chose the same sites" : ""}.`),
-    el("div", { class: "changes" }, siteGroup("opened", "Opened", r.opened), siteGroup("closed_by_choice", "Closed by the re-plan", r.closed_by_choice), siteGroup("forced_closed", "Forced closed", r.forced_closed)),
-    el("p", { class: "small solver" }, `The solver’s answer is ${r.status === "optimal" ? "proven optimal under these assumptions" : "valid but not proven optimal"} (${r.seconds.toFixed(1)} seconds). It used ${r.changes_used} of ${r.change_limit} allowed site changes. Forced closures do not count.`),
-    el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Comparison table" }, el("table", {}, el("caption", {}, "Three ways to respond to the same updates, noon to 9 PM (simulated)"),
-      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Strategy"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", {}, hint))), el("th", { scope: "col" }, "Sites changed"))),
-      el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)))))),
-    ),
-    el("p", { class: "small" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because about 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate site, and capacity is limited."));
+    el("div", { class: "tie" }, el("p", {}, el("strong", {}, versus)),
+      term("Greedy repair", "A simpler method that makes the best single change, one at a time.")),
+    el("details", { class: "compare" }, el("summary", {}, "Compare all three options"),
+      el("p", {}, verdict(r)),
+      el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Comparison table" }, el("table", {}, el("caption", {}, "Three ways to respond to the same updates, noon to 9 PM (simulated)"),
+        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Option"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", {}, hint))), el("th", { scope: "col" }, "Sites changed"), el("th", { scope: "col" }, "Sites open"))),
+        el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)), el("td", {}, String(r.strategies[n].sites_open))))))),
+      el("ul", { class: "notes" },
+        el("li", {}, `The new plan is ${r.status === "optimal" ? "proven to be the best possible under these assumptions" : "valid, but not proven to be the best possible"}.`),
+        el("li", {}, `It used ${r.changes_used} of ${r.change_limit} allowed site changes and took ${r.seconds.toFixed(1)} seconds. Closures from updates do not count.`),
+        el("li", {}, "The planning score also covers site failures and a demand spike. The other scores use expected conditions."),
+        el("li", {}, "About 32% of residents live in census tracts whose center is over a mile from any possible site."))));
 }
 
 function renderAssumptions() {
@@ -284,14 +301,23 @@ function render() {
   renderSites(); renderCards(); renderResult();
   $("history").replaceChildren(...(state.history.length ? state.history.map((e) => el("li", {}, plain(e.text))) : [el("p", {}, "Nothing has happened yet.")]));
   $("replan").dataset.off = state.can_replan ? "no" : "yes";
-  const waiting = state.cards.filter((c) => c.status === "pending").length;
-  $("replan-help").textContent = state.can_replan ? `Approved updates have not been planned for yet.${waiting ? ` ${waiting} update${waiting > 1 ? "s are" : " is"} still waiting for your decision and will not be used.` : ""}`
-    : state.result ? "The plan is up to date with every approved update." : `The current plan runs ${state.plan_size} sites. Approve an update that changes a site to re-plan.`;
+  const waiting = state.cards.filter((c) => c.status === "pending").length, started = state.cards.length > 0 || state.skipped.length > 0;
+  $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started;
+  const step = waiting ? 1 : state.can_replan || state.result ? 2 : 0;
+  [...$("steps").children].forEach((li, i) => i === step ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
+  mainButton();
+  $("replan-help").textContent = state.can_replan ? `Your approved updates are ready.${waiting ? ` ${waiting} more still need${waiting > 1 ? "" : "s"} your decision and will not be used.` : ""}`
+    : state.result ? "The plan is up to date." : "Approve a change first.";
   lock();
 }
 
 /* ---------- actions ---------- */
-function countLetters() { $("count").textContent = $("message").value.length; }
+function countLetters() { $("count").textContent = $("message").value.length; mainButton(); }
+/* The sample is the main button until there is a message to read. */
+function mainButton() {
+  const own = $("message").value !== "" || (state && state.cards.length > 0);
+  $("send").classList.toggle("primary", own); $("sample").classList.toggle("primary", !own);
+}
 async function read(text) {
   if (!text.trim()) { showError("Please type or paste a message first."); $("message").focus(); return; }
   const before = state.cards.length;
@@ -302,14 +328,14 @@ async function read(text) {
 }
 $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
-$("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); say("Sample message loaded. Choose Read message."); $("send").focus(); });
+$("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); read(setup.sample); });
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready. Changed sites are marked on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {
   if ($("reset-dialog").returnValue !== "reset") return;
-  if (await act("Resetting…", "/api/reset", {}, "Everything was reset to the original plan.")) { $("message").value = ""; countLetters(); $("message").focus(); }
+  if (await act("Resetting…", "/api/reset", {}, "Back to the original plan.")) { $("message").value = ""; countLetters(); $("message").focus(); }
 });
 $("error-close").addEventListener("click", () => showError(""));
 $("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.checked ? farLayer.addTo(map) : farLayer.remove(); });
