@@ -1,0 +1,252 @@
+{
+ "note": "SYNTHETIC. 15 held-out messages drafted by Claude in a separate chat, not real field messages. The frozen prompt, parser and scoring (tag milestone4-frozen) never saw them before the single test run.",
+ "conventions": "Same as dev_messages.json. now is 09:00 because a start time equal to the current time is treated as blank, and several messages start at noon.",
+ "messages": [
+  {
+   "id": "H01",
+   "kind": "clear",
+   "now": "09:00",
+   "message": "Pelbano Rec Center will be closed from 4 PM to 7 PM because of a power outage.",
+   "expected": [
+    {
+     "site": "pelbano-rec-center",
+     "change": "closed",
+     "start": "16:00",
+     "end": "19:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "kind": "misspelled",
+   "now": "09:00",
+   "message": "Juniatta Older Adlt Center is closed from 4pm to 7pm, water leak",
+   "expected": [
+    {
+     "site": "juniata-older-adult-center",
+     "change": "closed",
+     "start": "16:00",
+     "end": "19:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "kind": "informal",
+   "now": "09:00",
+   "message": "yo mander is a no go from 4 till 9 tonight, ac died",
+   "expected": [
+    {
+     "site": "mander-rec-center",
+     "change": "closed",
+     "start": "16:00",
+     "end": "21:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "kind": "clear",
+   "now": "09:00",
+   "message": "Fox Chase Library is down 1 staffer from noon to 4 PM.",
+   "expected": [
+    {
+     "site": "fox-chase-library",
+     "change": "staff_reduced",
+     "amount": 1,
+     "amount_unit": "staff_missing",
+     "start": "12:00",
+     "end": "16:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "kind": "informal",
+   "now": "09:00",
+   "message": "Broad Street Love can only take half its usual crowd between 12 and 4 PM.",
+   "expected": [
+    {
+     "site": "broad-street-love",
+     "change": "capacity_reduced",
+     "amount": 50,
+     "amount_unit": "percent_remaining",
+     "start": "12:00",
+     "end": "16:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "kind": "unclear change",
+   "now": "09:00",
+   "message": "Prevention Point has no AC right now.",
+   "expected": [
+    {
+     "site": "prevention-point-philadelphia",
+     "change": null,
+     "start": null,
+     "end": null,
+     "ask": true
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "kind": "unknown site",
+   "now": "09:00",
+   "message": "Bustleton Library is closed from 12 PM to 7 PM.",
+   "expected": [
+    {
+     "site": null,
+     "change": "closed",
+     "start": "12:00",
+     "end": "19:00",
+     "ask": true
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "kind": "two possible sites",
+   "now": "09:00",
+   "message": "The South Philly site is closed from 4 PM to 7 PM.",
+   "expected": [
+    {
+     "site": null,
+     "change": "closed",
+     "start": "16:00",
+     "end": "19:00",
+     "ask": true
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "kind": "contradictory",
+   "now": "09:00",
+   "message": "One report says Nelson Rec Center is closed 4 PM to 9 PM. Another says it is open 4 PM to 9 PM.",
+   "expected": [
+    {
+     "site": "nelson-rec-center",
+     "change": "closed",
+     "start": "16:00",
+     "end": "21:00",
+     "ask": true
+    },
+    {
+     "site": "nelson-rec-center",
+     "change": "hours_changed",
+     "start": "16:00",
+     "end": "21:00",
+     "ask": true
+    }
+   ]
+  },
+  {
+   "id": "H10",
+   "kind": "multi-update",
+   "now": "09:00",
+   "message": "Independence library is closing at 4 PM today, and Dendy Rec is short two people from 4 to 9 PM.",
+   "expected": [
+    {
+     "site": "independence",
+     "change": "closed",
+     "start": "16:00",
+     "end": null,
+     "ask": false
+    },
+    {
+     "site": "dendy-rec-center",
+     "change": "staff_reduced",
+     "amount": 2,
+     "amount_unit": "staff_missing",
+     "start": "16:00",
+     "end": "21:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "kind": "multi-update",
+   "now": "09:00",
+   "message": "ACANA is closed 12 to 4 PM. Pax Center is at 50 percent capacity from 4 to 7 PM. West Oak Lane is fine, no changes.",
+   "expected": [
+    {
+     "site": "african-cultural-alliance-of-north-america-acana",
+     "change": "closed",
+     "start": "12:00",
+     "end": "16:00",
+     "ask": false
+    },
+    {
+     "site": "pax-center-philadelphia",
+     "change": "capacity_reduced",
+     "amount": 50,
+     "amount_unit": "percent_remaining",
+     "start": "16:00",
+     "end": "19:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H12",
+   "kind": "hours change",
+   "now": "09:00",
+   "message": "Barry Playground will open late today, at 5 PM instead of 4 PM.",
+   "expected": [
+    {
+     "site": "barry-playground",
+     "change": "hours_changed",
+     "start": "17:00",
+     "end": null,
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H13",
+   "kind": "no update",
+   "now": "09:00",
+   "message": "Thanks everyone, Blackwell looked great this morning and lots of people came by.",
+   "expected": []
+  },
+  {
+   "id": "H14",
+   "kind": "indirect closure",
+   "now": "09:00",
+   "message": "Pipes burst at Holmecrest so nobody can come in between 12 PM and 5 PM.",
+   "expected": [
+    {
+     "site": "holmecrest-community-center",
+     "change": "closed",
+     "start": "12:00",
+     "end": "17:00",
+     "ask": false
+    }
+   ]
+  },
+  {
+   "id": "H15",
+   "kind": "indirect closure",
+   "now": "09:00",
+   "message": "Smith Rec Center's air conditioning is fine, but everyone has to stay out from 4 to 7 PM because of a gas smell.",
+   "expected": [
+    {
+     "site": "smith-rec-center",
+     "change": "closed",
+     "start": "16:00",
+     "end": "19:00",
+     "ask": false
+    }
+   ]
+  }
+ ]
+}
