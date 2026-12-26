@@ -29,7 +29,7 @@ const clock = (t) => { const [h, m] = t.split(":").map(Number); return `${h % 12
 const plain = (text) => text.replace(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g, clock);
 const percent = (n) => (100 * n).toFixed(1) + "%";
 const siteName = (id) => state.sites.find((s) => s.id === id).name;
-const symbol = (status) => el("span", { class: `sym ${status}`, "aria-hidden": "true" }, STATUS[status][0]);
+const symbol = (status, number) => el("span", { class: `sym ${status}`, "aria-hidden": "true" }, number ? String(number) : STATUS[status][0]);
 
 let sayTimer;
 function say(text, working = false) { // a finished message leaves after a while; the page itself shows the same result
@@ -95,10 +95,11 @@ function sitePopup(s) {
   const blocks = s.blocks.filter((b) => !b.past);
   return el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1], el("br"), `${s.category}, ${s.address}`, el("br"),
     blocks.map((b) => `${b.name}: ${b.open ? b.room + " places" : "closed"}`).join("; "), el("br"),
-    el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`));
+    el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`),
+    stepNumber(s.id) ? el("div", { class: "row" }, el("button", { type: "button", onclick: () => jump($("replan-area"), $("results-title")) }, "Back to the steps")) : null);
 }
 /* Sites the last re-plan changed get a larger symbol. */
-const wasChanged = (s) => state.result && ["opened", "closed_by_choice", "forced_closed"].some((k) => state.result[k].includes(s.id));
+const wasChanged = (s) => ["opened", "closed_by_choice"].includes(s.status) || Boolean(state.result?.forced_closed.includes(s.id));
 function drawSites() {
   if (!map) return;
   const height = map.getSize().y;
@@ -108,12 +109,12 @@ function drawSites() {
   markers = {};
   const order = ["not_used", "open", "forced_closed", "closed_by_choice", "opened"];
   for (const s of [...state.sites].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))) {
-    const node = symbol(s.status), changed = wasChanged(s);
+    const number = stepNumber(s.id), node = symbol(s.status, number), changed = wasChanged(s), called = number ? `${number}. ${s.name}` : s.name;
     if (changed) node.classList.add("changed");
     const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
-    const m = L.marker([s.lat, s.lon], { icon, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
-    m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
-    m.bindTooltip(el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1]), { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
+    const m = L.marker([s.lat, s.lon], { icon, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s), { maxWidth: Math.min(300, map.getSize().x - 110), autoPanPaddingTopLeft: [50, 8], autoPanPaddingBottomRight: [8, 8] }).addTo(map);
+    m.getElement().setAttribute("aria-label", `${called}: ${STATUS[s.status][1]}`);
+    m.bindTooltip(el("div", {}, el("strong", {}, called), el("br"), STATUS[s.status][1]), { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
     m.on("popupopen", () => m.closeTooltip());
     markers[s.id] = m;
   }
@@ -122,7 +123,7 @@ function drawSites() {
 /* ---------- page parts ---------- */
 function renderSites() {
   $("site-legend").replaceChildren(...Object.entries(STATUS).filter(([key]) => state.sites.some((s) => s.status === key)).map(([key, [, label]]) =>
-    el("li", {}, symbol(key), `${label} (${state.sites.filter((s) => s.status === key).length})`)));
+    el("li", {}, ...(steps().some((id) => site(id).status === key) ? steps().filter((id) => site(id).status === key).map((id) => symbol(key, stepNumber(id))) : [symbol(key)]), `${label} (${state.sites.filter((s) => s.status === key).length})`)));
   $("site-rows").replaceChildren(...[...state.sites].sort((a, b) => a.name.localeCompare(b.name)).map((s) =>
     el("tr", {}, el("th", { scope: "row" }, s.name), el("td", {}, `${STATUS[s.status][0]} ${STATUS[s.status][1]}`),
       ...s.blocks.filter((b) => !b.past).map((b) => el("td", {}, b.open ? String(b.room) : "closed")))));
@@ -252,8 +253,76 @@ function packCards() {
 }
 const cardSizes = new ResizeObserver(packCards); // a card opens its checks, or the window changes
 cardSizes.observe($("cards"));
-function siteGroup(status, title, ids) {
-  return el("div", {}, el("h3", {}, symbol(status), title), ids.length ? el("ul", {}, ...ids.map((id) => el("li", {}, siteName(id)))) : el("p", {}, "None"));
+
+/* ---------- the decision ----------
+   Everything below is read from the last result. Nothing here depends on which message was sent. */
+const planShown = () => Boolean(state.result) && !state.can_replan; // a newer approved update makes the last result out of date
+const shouldSwitch = (r) => r.changes_used > 0 && r.against.keep_old.planning_objective === "better";
+/* The numbered steps, in order: sites to open, then sites to close. */
+const steps = () => planShown() && shouldSwitch(state.result) ? [...state.result.opened, ...state.result.closed_by_choice] : [];
+const stepNumber = (id) => steps().indexOf(id) + 1 || null;
+/* When the advice is to stay, the map and lists must show the current plan, not one we do not recommend. */
+function keepCurrentPlan() {
+  if (!state.result || shouldSwitch(state.result)) return;
+  for (const s of state.sites) s.status = { opened: "not_used", closed_by_choice: "open" }[s.status] || s.status;
+}
+const BLOCK_HOURS = { "9-12": [9, 12], "12-4": [12, 16], "4-7": [16, 19], "7-9": [19, 21] }; // as in src/blocks.py
+const site = (id) => state.sites.find((s) => s.id === id);
+const approvedFacts = (id, ...kinds) => state.cards.filter((c) => c.status === "approved" && c.site_id === id && kinds.includes(c.change_type));
+const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+/* The blocks this site can still run in, joined up: "4 PM to 9 PM". */
+function hours(s) {
+  const runs = [];
+  for (const b of s.blocks.filter((b) => b.open && !b.past)) {
+    const [from, to] = BLOCK_HOURS[b.name], last = runs[runs.length - 1];
+    if (last && last[1] === from) last[1] = to; else runs.push([from, to]);
+  }
+  return runs.map(([a, b]) => `${clock(`${a}:00`)} to ${clock(`${b}:00`)}`).join(" and ");
+}
+/* "Keep closed" only if an approved update has the site closed right now, so it is not open to be closed. */
+const closedNow = (s) => !s.blocks.find((b) => !b.past).open && approvedFacts(s.id, "closed").some((c) => !c.start_time || c.start_time <= state.time);
+function stepRow(id, n) {
+  const s = site(id), opening = state.result.opened.includes(id), stay = !opening && closedNow(s);
+  const verb = opening ? "Open" : stay ? "Keep closed" : "Close";
+  const rooms = s.blocks.filter((b) => b.open && !b.past).map((b) => b.room), [low, high] = [Math.min(...rooms), Math.max(...rooms)];
+  const when = `${opening ? "Open" : stay ? "Do not reopen" : "Closed"} ${hours(s)}`;
+  const why = opening ? `Adds ${low === high ? "" : `${low} to `}${many(high, "place")} per time block (simulated)` : `Frees ${s.staff} staff (simulated)`;
+  return el("li", { class: opening ? "opening" : "closing" }, el("span", { class: "num", "aria-hidden": "true" }, String(n)),
+    el("div", { class: "what" }, el("h5", {}, el("span", {}, verb), " ", s.name), el("p", {}, s.address)),
+    el("div", { class: "when" }, el("p", {}, el("strong", {}, when)), el("p", {}, why)),
+    el("button", { type: "button", "aria-label": `Show ${s.name} on the map`, onclick: () => showOnMap(id) }, "Show on map"));
+}
+function showOnMap(id) {
+  const m = markers[id];
+  if (!m) { openSiteList(); return; } // the map did not load
+  map.setView(m.getLatLng(), Math.max(map.getZoom(), 13), { animate: false });
+  jump($("map-area"), m.getElement()); m.openPopup();
+}
+function openSiteList() { $("site-list").open = true; jump($("site-list"), $("site-list").querySelector("summary")); }
+function forcedLine(id) {
+  const cards = approvedFacts(id, "closed"), later = cards.find((c) => c.start_time > state.time), now = cards.find((c) => !(c.start_time > state.time));
+  const [lead, when] = now ? ["Already closed", now.end_time ? `until ${clock(now.end_time)}` : "for the rest of the day"]
+    : later ? ["Already closing", `from ${clock(later.start_time)}`] : ["Already unavailable", "because of an approved update"];
+  return el("p", { class: "forced" }, symbol("forced_closed"), el("span", {}, `${lead}: `, el("strong", {}, siteName(id)), `, ${when}. No action needed.`));
+}
+
+/* One sentence for the header, matched to what the result really shows. */
+function reason(r) {
+  const than = r.against.keep_old;
+  if (!shouldSwitch(r)) return r.status === "optimal" ? "No allowed change would do better right now." : "No better plan was found.";
+  if (than.total_unserved === "better") return "It serves more people than keeping the current plan.";
+  if (than.weighted_unserved === "better") return than.top_quarter_coverage === "worse" ? "It leaves less need unserved when vulnerable areas count more." : "It better serves the most vulnerable areas.";
+  return "It holds up better across the simulated what-if scenarios.";
+}
+/* Differences between the rounded numbers on the bars, so the sentence and the bars always agree. */
+function whySentence(r) {
+  const [before, keep, ours] = [r.before, r.strategies.keep_old, r.strategies.oasis].map((s) => Math.round(1000 * s.weighted_unserved));
+  const points = (n) => `${(Math.abs(n) / 10).toFixed(1)} points`, added = keep - before, won = keep - ours;
+  const first = added > 0 ? `The updates added ${points(added)} of unserved need.` : added < 0 ? `The updates cut unserved need by ${points(added)}.` : "The updates changed unserved need by less than 0.1 points.";
+  if (!shouldSwitch(r)) return `${first} Keeping the current plan leaves it at ${percent(r.strategies.keep_old.weighted_unserved)}.`;
+  if (won > 0) return `${first} ${added <= 0 ? `This plan cuts it by ${added < 0 ? "another " : ""}${points(won)}.` : won > added ? `This plan more than makes up for that, cutting ${points(won)}.` : `This plan wins back ${points(won).replace(" points", "")}.`}`;
+  if (r.against.keep_old.weighted_unserved === "better") return `${first} This plan cuts it by less than 0.1 points.`;
+  return `${first} This plan ${won < 0 ? `adds ${points(won)} in expected conditions` : "changes it by less than 0.1 points in expected conditions"}, but does better across the simulated what-if scenarios.`;
 }
 const MEASURES = [["planning_objective", "Planning score", "lower is better"], ["weighted_unserved", "Need unserved, vulnerable areas count more", "lower is better"],
   ["total_unserved", "Need unserved, everyone equal", "lower is better"], ["top_quarter_coverage", "Most vulnerable quarter served", "higher is better"]];
@@ -272,20 +341,17 @@ function verdict(r) {
     const c = compare(rival);
     return typeof c === "string" ? `${c} ${name} on all four measures` : `compared with ${name}, it ${c.mixed} of the four measures`;
   };
-  return `Oasis: ${phrase("keep_old", "keeping the old plan")}. It ${phrase("greedy", "greedy repair")}${r.same_plan_as_greedy ? ", because both chose the same sites" : ""}.`.replace(/^Oasis: (ties|beats|does)/, "Oasis $1").replace("It compared", "Compared").replace("Oasis: compared", "Compared");
+  return `Oasis: ${phrase("keep_old", "keeping the current plan")}. It ${phrase("greedy", "greedy repair")}${r.same_plan_as_greedy ? ", because both chose the same sites" : ""}.`.replace(/^Oasis: (ties|beats|does)/, "Oasis $1").replace("It compared", "Compared").replace("Oasis: compared", "Compared");
 }
 /* A word a planner may not know, explained where it is used. */
 const term = (word, meaning) => el("p", { class: "term" }, el("strong", {}, `${word}: `), meaning);
 
 function renderResult() {
   const r = state.result;
-  $("results").hidden = !r || state.can_replan; // a newer approved update makes the last result out of date
+  $("results").hidden = !planShown(); $("replan-area").classList.toggle("decided", planShown());
   if (!r) return;
-  const { keep_old: keep, greedy, oasis } = r.strategies;
-  const names = { keep_old: "Keep old plan", greedy: "Greedy repair", oasis: "Oasis" };
-  const [from, to] = [keep, oasis].map((s) => percent(s.weighted_unserved));
-  const headline = from === to ? `Re-planning left unserved need at ${to}.`
-    : `Re-planning ${r.against.keep_old.weighted_unserved === "worse" ? "raised" : "cut"} unserved need from ${from} to ${to}.`;
+  const { keep_old: keep, greedy, oasis } = r.strategies, change = shouldSwitch(r), todo = steps();
+  const names = { keep_old: "Keep current plan", greedy: "Greedy repair", oasis: "Oasis" }, to = percent(oasis.weighted_unserved);
   const against = r.against.greedy, worse = MEASURES.filter(([m]) => against[m] === "worse").length;
   const versus = { tie: `Oasis tied greedy repair at ${to}${r.same_plan_as_greedy ? ". Both chose the same sites" : ""}.`,
     better: `Oasis beat greedy repair, ${to} to ${percent(greedy.weighted_unserved)}.`,
@@ -297,16 +363,26 @@ function renderResult() {
   };
   const bar = (kind, label, m) => el("li", { class: kind }, el("span", { class: "name" }, label),
     el("span", { class: "track", "aria-hidden": "true" }, el("i", { style: `width:${100 * m.weighted_unserved}%` })), el("span", { class: "value" }, percent(m.weighted_unserved)));
-  $("results-title").textContent = headline;
+  $("decision").className = change ? "switch" : "stay";
+  $("decision-icon").textContent = change ? "→" : "✓";
+  $("results-title").textContent = change ? "Switch to the Oasis plan" : "Stay with the current plan";
+  $("decision-why").textContent = reason(r);
+  const forced = r.forced_closed.map(forcedLine);
+  const instructions = change
+    ? [el("h4", {}, `Do ${todo.length === 1 ? "this 1 thing" : `these ${todo.length} things`}`), el("ol", { class: "todo" }, ...todo.map((id, i) => stepRow(id, i + 1))), ...forced]
+    : [el("h4", {}, "Keep these sites running"),
+      el("p", { class: "keep-going" }, el("strong", {}, many(keep.sites_open, "open site")), " ", el("button", { type: "button", onclick: openSiteList }, "See the list")),
+      ...forced, el("p", {}, forced.length ? "No other changes needed." : "No changes needed.")];
   $("result-body").replaceChildren(
+    ...instructions,
+    el("h4", { class: "why-title" }, "Why this plan"), el("p", { class: "because" }, whySentence(r)),
     term("Unserved need", "The share of people seeking cooling who would not get a spot. Vulnerable areas count more."),
     el("figure", { class: "bars" },
       el("figcaption", {}, el("strong", {}, "Need unserved. Lower is better."), " Simulated, noon to 9 PM."),
-      el("ul", {}, bar("before", "Before updates", r.before), bar("keep", "Old plan, after updates", keep), bar("oasis", "Oasis, after updates", oasis)),
+      el("ul", {}, bar("before", "Before updates", r.before), bar("keep", "Current plan, after updates", keep), bar("oasis", "Oasis, after updates", oasis)),
       el("div", { class: "axis", "aria-hidden": "true" }, el("div", {}, ...[0, 25, 50, 75, 100].map((n) => el("span", { style: `left:${n}%` }, `${n}%`))))),
-    el("div", { class: "changes" }, siteGroup("opened", "Open these", r.opened), siteGroup("closed_by_choice", "Close these", r.closed_by_choice), siteGroup("forced_closed", "Closed by an update", r.forced_closed)),
-    el("p", {}, el("a", { href: "#map-area" }, "See these sites on the map")),
     el("div", { class: "tie" }, el("p", {}, versus),
+      r.status === "optimal" ? el("p", {}, `${against.weighted_unserved === "worse" ? "That compares expected conditions only. Counting" : "Counting"} the average and the worst scenario equally, Oasis is the best plan found under these assumptions.`) : null,
       term("Greedy repair", "A simpler method that makes the best single change, one at a time.")),
     el("details", { class: "compare" }, el("summary", {}, "Compare all three options"),
       el("p", {}, verdict(r)),
@@ -314,7 +390,7 @@ function renderResult() {
         el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Option"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", {}, hint))), el("th", { scope: "col" }, "Sites changed"), el("th", { scope: "col" }, "Sites open"))),
         el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)), el("td", {}, String(r.strategies[n].sites_open))))))),
       el("ul", { class: "notes" },
-        el("li", {}, `The new plan is ${r.status === "optimal" ? "proven to be the best possible under these assumptions" : "valid, but not proven to be the best possible"}.`),
+        el("li", {}, `The Oasis plan is ${r.status === "optimal" ? "proven to be the best possible under these assumptions" : "valid, but not proven to be the best possible"}.`),
         el("li", {}, `It used ${r.changes_used} of ${r.change_limit} allowed site changes and took ${r.seconds.toFixed(1)} seconds. Closures from updates do not count.`),
         el("li", {}, "The planning score also covers site failures and a demand spike. The other scores use expected conditions."),
         el("li", {}, "About 32% of residents live in census tracts whose center is over a mile from any possible site."))));
@@ -329,6 +405,7 @@ function renderAssumptions() {
 }
 
 function render() {
+  keepCurrentPlan();
   renderSites(); renderCards(); renderResult();
   $("history").replaceChildren(...(state.history.length ? state.history.map((e) => el("li", {}, plain(e.text))) : [el("p", {}, "Nothing has happened yet.")]));
   $("replan").dataset.off = state.can_replan ? "no" : "yes";
@@ -366,7 +443,7 @@ $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($
 $("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); read(setup.sample); });
 $("own").addEventListener("click", () => jump($("paste"), $("message")));
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) jump($("replan-area"), $("results-title"));
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, () => `${$("results-title").textContent}. ${reason(state.result)}`)) jump($("replan-area"), $("results-title"));
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {
