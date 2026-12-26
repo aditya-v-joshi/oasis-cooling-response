@@ -100,6 +100,69 @@ def planning_objective(active, setup):
     return setup.alpha * sum(shares) / len(shares) + (1 - setup.alpha) * max(shares)
 
 
+class FastObjective:
+    """planning_objective for many similar plans, used by greedy repair.
+
+    Same model as score_plan, but each scenario and block is built once. Trying another plan only changes which
+    sites have room. Groups of open sites that share no tract cannot affect each other, so each group is solved
+    alone and remembered.
+    """
+
+    def __init__(self, setup):
+        self.setup, self.parts = setup, []
+        for scenario in setup.scenarios:
+            need, blocks = 0, []
+            for b in setup.blocks:
+                people = {t.id: t.demand.get(b, 0) * scenario.demand_factor.get(t.id, 1) for t in setup.tracts}
+                need += sum(t.weight * people[t.id] for t in setup.tracts)
+                solver = pywraplp.Solver.CreateSolver("GLOP")
+                rooms = {j.id: (solver.Constraint(0, 0), j.room(b) * scenario.capacity_factor.get(j.id, 1))
+                         for j in setup.sites if b in j.blocks and j.id not in scenario.failed_sites}
+                shares_tract = {j: set() for j in rooms}
+                goal = solver.Objective()
+                goal.SetMaximization()
+                for t in setup.tracts:
+                    near = [j for j in setup.sites
+                            if j.id in rooms and miles(t.lat, t.lon, j.lat, j.lon) <= setup.distance_limit]
+                    if not people[t.id] or not near:
+                        continue
+                    limit = solver.Constraint(0, people[t.id])
+                    for j in near:
+                        shares_tract[j.id].update(k.id for k in near)
+                        z = solver.NumVar(0, solver.infinity(), "")
+                        limit.SetCoefficient(z, 1)
+                        rooms[j.id][0].SetCoefficient(z, 1)
+                        goal.SetCoefficient(z, t.weight)
+                blocks.append((solver, rooms, shares_tract, {}))
+            self.parts.append((need, blocks))
+
+    @staticmethod
+    def _served(active, solver, rooms, shares_tract, seen):
+        total, left = 0.0, active & rooms.keys()
+        while left:
+            group, todo = set(), [min(left)]
+            while todo:
+                site = todo.pop()
+                if site not in group:
+                    group.add(site)
+                    todo += shares_tract[site] & left
+            left = left - group
+            key = frozenset(group)
+            if key not in seen:
+                for site, (constraint, room) in rooms.items():
+                    constraint.SetUb(room if site in key else 0)
+                if solver.NumVariables() and solver.Solve() != pywraplp.Solver.OPTIMAL:
+                    raise RuntimeError("Scoring did not solve to optimality")
+                seen[key] = solver.Objective().Value() if solver.NumVariables() else 0.0
+            total += seen[key]
+        return total
+
+    def __call__(self, active):
+        shares = [1 - sum(self._served(active, *b) for b in blocks) / need if need else 0.0
+                  for need, blocks in self.parts]
+        return self.setup.alpha * sum(shares) / len(shares) + (1 - self.setup.alpha) * max(shares)
+
+
 def forced_closed(setup):
     return {j.id for j in setup.sites if not set(j.blocks) & set(setup.blocks)}
 
@@ -113,7 +176,8 @@ def greedy_repair(old, setup):
     another. A swap uses two changes. Equal moves go to the one with fewer changes."""
     active, changed = keep_old(old, setup), set()
     staff = {j.id: j.staff for j in setup.sites}
-    best = planning_objective(active, setup)
+    objective = FastObjective(setup)
+    best = objective(active)
     while len(changed) < setup.change_limit:
         free = sorted(set(staff) - forced_closed(setup) - changed)
         moves = [(j,) for j in free]
@@ -125,7 +189,7 @@ def greedy_repair(old, setup):
             trial = active ^ set(move)
             if (len(trial) <= setup.max_sites
                     and sum(staff[k] for k in trial) <= setup.total_staff):
-                options.append((planning_objective(trial, setup), len(move), move))
+                options.append((objective(trial), len(move), move))
         if not options:
             break
         lowest = min(options)[0]

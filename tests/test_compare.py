@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 import make_disruptions
-from compare import (Setup, apply_update, greedy_repair, keep_old, replan,
-                     score_disruptions, score_plan, summarize)
+from compare import (FastObjective, Setup, apply_update, greedy_repair, keep_old,
+                     planning_objective, replan, score_disruptions, score_plan, summarize)
 from optimizer import Scenario, Site, Tract, solve
 
 EXPECTED = Scenario("expected")
@@ -136,6 +136,10 @@ def test_ten_random_cases_follow_the_rules():
         after = apply_update(sites, left, closed=sorted(old)[:2])
         setup = setup_for(tracts, after, scenarios, left, 5, 12)
         results = replan(old, setup)
+        fast = FastObjective(setup)
+        for _ in range(20):
+            trial = set(rng.sample([s.id for s in sites], rng.randint(0, 6)))
+            assert fast(trial) == pytest.approx(planning_objective(trial, setup), abs=1e-8)
         staff = {s.id: s.staff for s in sites}
         for r in results.values():
             assert len(r.changed) <= 3 and len(r.active) <= 5
