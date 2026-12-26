@@ -380,7 +380,9 @@ def main():
                    "   Every population is recorded as unknown (null)."]
     else:
         known = set(geoids)
+        source = json.loads((DATA / "population_source.json").read_text())
         report += [f"   Tracts in file:            {len(population)}",
+                   f"   Official county total:     {source['official_county_total']:,}",
                    f"   Total population:          {sum(v or 0 for v in population.values()):,}",
                    f"   Matched to vulnerability:  {len(known & set(population))}",
                    f"   Only in vulnerability:     {listing(sorted(known - set(population)))}",

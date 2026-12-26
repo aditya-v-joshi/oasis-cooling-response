@@ -1,0 +1,13 @@
+{
+ "dataset": "2015-2019 ACS 5-year estimates, summary file",
+ "table": "B01003 (total population), sequence 2, position 130",
+ "downloaded": "2026-12-25",
+ "official_county_total": 1579075,
+ "sources": [
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2019/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/2019_5yr_Summary_FileTemplates.zip",
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Pennsylvania/Tracts_Block_Groups_Only/g20195pa.csv",
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Pennsylvania/Tracts_Block_Groups_Only/20195pa0002000.zip",
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Pennsylvania/All_Geographies_Not_Tracts_Block_Groups/20195pa0002000.zip"
+ ]
+}

@@ -1,0 +1,108 @@
+OASIS THREE-WAY COMPARISON. SIMULATED demand, capacity, staffing and disruptions.
+MAIN RESULT
+
+==============================================================================
+DEMAND RATE 0.2% of residents per block = 3,158 simulated people per block
+==============================================================================
+Original plan: 22 sites, 80 staff, objective 0.6290, optimal (tie-break optimal), 1.8s
+  8th-and-diamond-playground, african-cultural-alliance-of-north-america-acana, blackwell-regional-library, frankford-library, haddington, independence, johnson-homes-community-center, joseph-e-coleman, kensington-wellness-center, lillian-marrero-library, logan-library, lonnie-young-rec-center, mander-rec-center, northeast-regional-library, parkway-central-library, prevention-point-philadelphia, rising-hope-for-change, smith-rec-center, south-philadelphia-library, stenton-park, walnut-st-west, west-mill-creek-playground
+Demo at noon: closed frankford-library, logan-library; half capacity rising-hope-for-change
+
+A. DEMO, expected conditions, noon to 9 PM
+                        planning  weighted     total   top-qtr   sites    solve
+                       objective  unserved  unserved   covered changed     time  status
+(before disruption)                 61.01%    64.00%    69.06%                   
+Keep old plan             0.6726    65.42%    68.02%    64.66%       0    0.00s  rule
+Greedy repair             0.6433    62.71%    65.18%    65.71%       2    5.77s  rule
+Oasis                     0.6433    62.71%    65.18%    65.71%       2    1.00s  optimal (tie-break optimal)
+(all 47 sites open)                 51.01%    52.85%    71.59%                   
+  Greedy repair: opens east-passyunk-rec-center, waterloo-playground; closes none
+  Oasis: opens east-passyunk-rec-center, waterloo-playground; closes none
+
+B. 30 HELD-OUT DISRUPTIONS (plans frozen, not used in planning)
+  Vulnerability-weighted unserved share
+    Keep old plan   average  69.04%   worst  73.21%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  66.32%   worst  70.39%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  66.32%   worst  70.39%
+  Total unserved share
+    Keep old plan   average  71.57%   worst  75.30%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  68.80%   worst  73.11%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  68.80%   worst  73.11%
+  Coverage of most vulnerable quarter (higher is better)
+    Keep old plan   average  60.46%   worst  48.37%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  61.86%   worst  50.46%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  61.86%   worst  50.46%
+  Cases where Oasis loses (percentage points worse):
+    none
+
+SENSITIVITY CHECKS (do not replace the main result)
+
+==============================================================================
+DEMAND RATE 0.1% of residents per block = 1,579 simulated people per block
+==============================================================================
+Original plan: 22 sites, 80 staff, objective 0.5430, optimal (tie-break optimal), 9.4s
+  8th-and-diamond-playground, african-cultural-alliance-of-north-america-acana, blackwell-regional-library, broad-street-love, east-passyunk-rec-center, frankford-library, gladys-b-jacobs-community-center, haddington, johnson-homes-community-center, joseph-e-coleman, lillian-marrero-library, logan-library, lonnie-young-rec-center, mander-rec-center, northeast-regional-library, parkway-central-library, prevention-point-philadelphia, smith-rec-center, south-philadelphia-library, stenton-park, walnut-st-west, west-mill-creek-playground
+Demo at noon: closed broad-street-love, lillian-marrero-library; half capacity prevention-point-philadelphia
+
+A. DEMO, expected conditions, noon to 9 PM
+                        planning  weighted     total   top-qtr   sites    solve
+                       objective  unserved  unserved   covered changed     time  status
+(before disruption)                 54.54%    56.97%    70.33%                   
+Keep old plan             0.5803    58.32%    60.67%    66.20%       0    0.00s  rule
+Greedy repair             0.5488    55.20%    57.80%    70.79%       2    4.81s  rule
+Oasis                     0.5488    55.20%    57.80%    70.79%       2    2.27s  optimal (tie-break optimal)
+(all 47 sites open)                 44.98%    47.08%    77.26%                   
+  Greedy repair: opens inn-of-amazing-mercy, waterloo-playground; closes none
+  Oasis: opens inn-of-amazing-mercy, waterloo-playground; closes none
+
+B. 30 HELD-OUT DISRUPTIONS (plans frozen, not used in planning)
+  Vulnerability-weighted unserved share
+    Keep old plan   average  60.78%   worst  63.74%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  57.71%   worst  62.54%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  57.71%   worst  62.54%
+  Total unserved share
+    Keep old plan   average  63.06%   worst  66.65%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  60.25%   worst  65.61%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  60.25%   worst  65.61%
+  Coverage of most vulnerable quarter (higher is better)
+    Keep old plan   average  62.51%   worst  50.29%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  67.52%   worst  57.24%   Oasis wins 0, ties 30, loses 0
+    Oasis           average  67.52%   worst  57.24%
+  Cases where Oasis loses (percentage points worse):
+    none
+
+==============================================================================
+DEMAND RATE 0.4% of residents per block = 6,316 simulated people per block
+==============================================================================
+Original plan: 22 sites, 80 staff, objective 0.8025, optimal (tie-break optimal), 1.7s
+  african-cultural-alliance-of-north-america-acana, blackwell-regional-library, frankford-library, haddington, independence, johnson-homes-community-center, joseph-e-coleman, kensington-wellness-center, lillian-marrero-library, logan-library, lonnie-young-rec-center, mander-rec-center, northeast-regional-library, parkway-central-library, penrose-rec-center, prevention-point-philadelphia, rising-hope-for-change, south-philadelphia-library, stenton-park, walnut-st-west, waterloo-playground, west-mill-creek-playground
+Demo at noon: closed haddington, lonnie-young-rec-center; half capacity rising-hope-for-change
+
+A. DEMO, expected conditions, noon to 9 PM
+                        planning  weighted     total   top-qtr   sites    solve
+                       objective  unserved  unserved   covered changed     time  status
+(before disruption)                 78.40%    81.16%    55.56%                   
+Keep old plan             0.8241    80.88%    83.27%    47.39%       0    0.00s  rule
+Greedy repair             0.8061    78.96%    81.58%    51.69%       2    5.61s  rule
+Oasis                     0.8060    78.93%    81.58%    50.99%       3    0.44s  optimal (tie-break optimal)
+(all 47 sites open)                 66.43%    69.29%    62.26%                   
+  Greedy repair: opens 8th-and-diamond-playground, stinger-rec-center; closes none
+  Oasis: opens inn-of-amazing-mercy, mccreesh-playground, pax-center-philadelphia; closes none
+
+B. 30 HELD-OUT DISRUPTIONS (plans frozen, not used in planning)
+  Vulnerability-weighted unserved share
+    Keep old plan   average  83.16%   worst  85.08%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  81.38%   worst  83.22%   Oasis wins 19, ties 0, loses 11
+    Oasis           average  81.40%   worst  83.22%
+  Total unserved share
+    Keep old plan   average  85.32%   worst  87.03%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  83.77%   worst  85.42%   Oasis wins 5, ties 18, loses 7
+    Oasis           average  83.80%   worst  85.56%
+  Coverage of most vulnerable quarter (higher is better)
+    Keep old plan   average  42.46%   worst  30.83%   Oasis wins 30, ties 0, loses 0
+    Greedy repair   average  46.81%   worst  35.87%   Oasis wins 3, ties 0, loses 27
+    Oasis           average  45.85%   worst  34.56%
+  Cases where Oasis loses (percentage points worse):
+    weighted_unserved vs Greedy repair: #7 by 0.02, #9 by 0.01, #13 by 0.49, #14 by 0.29, #16 by 0.76, #17 by 0.44, #18 by 0.30, #20 by 0.00, #22 by 0.01, #23 by 0.90, #25 by 0.27
+    total_unserved vs Greedy repair: #13 by 0.42, #14 by 0.27, #16 by 0.69, #17 by 0.40, #18 by 0.26, #23 by 0.80, #25 by 0.24
+    top_quarter_coverage vs Greedy repair: #1 by 0.90, #2 by 0.70, #3 by 0.40, #5 by 0.62, #7 by 1.41, #8 by 0.70, #9 by 1.31, #10 by 0.94, #11 by 1.02, #13 by 2.67, #14 by 1.31, #15 by 0.70, #16 by 1.98, #17 by 1.95, #18 by 1.47, #19 by 0.84, #20 by 1.34, #21 by 0.70, #22 by 1.22, #23 by 2.52, #24 by 0.43, #25 by 1.45, #26 by 0.70, #27 by 0.56, #28 by 0.70, #29 by 0.70, #30 by 0.70

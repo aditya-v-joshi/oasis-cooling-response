@@ -7,19 +7,26 @@ OASIS DATA REPORT
    Duplicate tracts:          none
    Score range (hvi_score):   -8.35 to 8.17
    Missing scores:            8
-     - 42101005000  population unknown  (waiting for population)
-     - 42101980400  population unknown  (waiting for population)
-     - 42101980600  population unknown  (waiting for population)
-     - 42101980300  population unknown  (waiting for population)
-     - 42101980900  population unknown  (waiting for population)
-     - 42101980500  population unknown  (waiting for population)
-     - 42101980700  population unknown  (waiting for population)
-     - 42101980800  population unknown  (waiting for population)
+     - 42101005000  population 0  (no residents, no weight needed)
+     - 42101980400  population 0  (no residents, no weight needed)
+     - 42101980600  population 0  (no residents, no weight needed)
+     - 42101980300  population 0  (no residents, no weight needed)
+     - 42101980900  population 0  (no residents, no weight needed)
+     - 42101980500  population 0  (no residents, no weight needed)
+     - 42101980700  population 0  (no residents, no weight needed)
+     - 42101980800  population 0  (no residents, no weight needed)
 
 2. POPULATION (2015-2019 ACS 5-year, table B01003)
-   NOT AVAILABLE YET: data/population_B01003.csv is missing.
-   Matched / unmatched tracts: cannot be checked yet.
-   Every population is recorded as unknown (null).
+   Tracts in file:            384
+   Official county total:     1,579,075
+   Total population:          1,579,075
+   Matched to vulnerability:  384
+   Only in vulnerability:     none
+   Only in population:        none
+   Duplicate tracts:          none
+   Unreadable values:         none
+   Zero population:           42101005000, 42101980300, 42101980400, 42101980500, 42101980600, 42101980700, 42101980800, 42101980900
+   People in tracts with no score: 0
 
 3. COOLING SITES (city page, snapshot hhe_2026-12-25.html)
    Rows on page / raw sites:  52 / 52

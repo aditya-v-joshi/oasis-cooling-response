@@ -1,0 +1,2131 @@
+[
+ {
+  "demand_rate": 0.002,
+  "people_per_block": 3158.15,
+  "original": {
+   "status": "optimal",
+   "tie_break": "optimal",
+   "seconds": 1.8028874159790576,
+   "objective": 0.6289902496654296,
+   "active": [
+    "8th-and-diamond-playground",
+    "african-cultural-alliance-of-north-america-acana",
+    "blackwell-regional-library",
+    "frankford-library",
+    "haddington",
+    "independence",
+    "johnson-homes-community-center",
+    "joseph-e-coleman",
+    "kensington-wellness-center",
+    "lillian-marrero-library",
+    "logan-library",
+    "lonnie-young-rec-center",
+    "mander-rec-center",
+    "northeast-regional-library",
+    "parkway-central-library",
+    "prevention-point-philadelphia",
+    "rising-hope-for-change",
+    "smith-rec-center",
+    "south-philadelphia-library",
+    "stenton-park",
+    "walnut-st-west",
+    "west-mill-creek-playground"
+   ],
+   "staff": 80,
+   "afternoon_before_demo": {
+    "weighted_unserved": 0.6101086427857878,
+    "total_unserved": 0.6400175208059564,
+    "top_quarter_coverage": 0.6905987219652486
+   }
+  },
+  "demo": {
+   "closed": [
+    "frankford-library",
+    "logan-library"
+   ],
+   "half_capacity": [
+    "rising-hope-for-change"
+   ]
+  },
+  "every_site_open": {
+   "weighted_unserved": 0.5100667067851412,
+   "total_unserved": 0.5284712041332207,
+   "top_quarter_coverage": 0.7159392821636206
+  },
+  "strategies": {
+   "keep_old": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 8.70879739522934e-06,
+    "planning_objective": 0.6725977989732677,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "haddington",
+     "independence",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "west-mill-creek-playground"
+    ],
+    "opened": [],
+    "closed_by_choice": [],
+    "sites_changed": 0,
+    "staff": 72,
+    "demo_expected": {
+     "weighted_unserved": 0.6542275389339536,
+     "total_unserved": 0.6801545208428981,
+     "top_quarter_coverage": 0.6465583352796469
+    }
+   },
+   "greedy": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 5.768675165949389,
+    "planning_objective": 0.6432711788263062,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "east-passyunk-rec-center",
+     "haddington",
+     "independence",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "east-passyunk-rec-center",
+     "waterloo-playground"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 2,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.6270874103287212,
+     "total_unserved": 0.6518162004126883,
+     "top_quarter_coverage": 0.6570881174625073
+    }
+   },
+   "oasis": {
+    "status": "optimal",
+    "tie_break": "optimal",
+    "seconds": 1.0039691252168268,
+    "planning_objective": 0.6432711788263062,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "east-passyunk-rec-center",
+     "haddington",
+     "independence",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "east-passyunk-rec-center",
+     "waterloo-playground"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 2,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.6270874103287212,
+     "total_unserved": 0.6518162004126883,
+     "top_quarter_coverage": 0.6570881174625073
+    }
+   }
+  },
+  "held_out_summary": {
+   "weighted_unserved": {
+    "keep_old": {
+     "average": 0.6903779694999375,
+     "worst": 0.7320546052576883,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.663183223775143,
+     "worst": 0.7038747898532086,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.663183223775143,
+     "worst": 0.7038747898532086
+    }
+   },
+   "total_unserved": {
+    "keep_old": {
+     "average": 0.7157313589142241,
+     "worst": 0.7530323111669752,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.6879611840239235,
+     "worst": 0.731076199655403,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.6879611840239235,
+     "worst": 0.731076199655403
+    }
+   },
+   "top_quarter_coverage": {
+    "keep_old": {
+     "average": 0.6046489858067585,
+     "worst": 0.4837379679733429,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.6186415062465348,
+     "worst": 0.5046012647447127,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.6186415062465348,
+     "worst": 0.5046012647447127
+    }
+   }
+  },
+  "held_out_scores": {
+   "keep_old": [
+    {
+     "weighted_unserved": 0.6713446249515904,
+     "total_unserved": 0.6962935989382799,
+     "top_quarter_coverage": 0.6268821794718629
+    },
+    {
+     "weighted_unserved": 0.6728997454239389,
+     "total_unserved": 0.6979397903633915,
+     "top_quarter_coverage": 0.6227898184798142
+    },
+    {
+     "weighted_unserved": 0.7107934038269844,
+     "total_unserved": 0.7343178082067401,
+     "top_quarter_coverage": 0.622973270412146
+    },
+    {
+     "weighted_unserved": 0.7320546052576883,
+     "total_unserved": 0.7530323111669752,
+     "top_quarter_coverage": 0.5574707886147743
+    },
+    {
+     "weighted_unserved": 0.6911198329355293,
+     "total_unserved": 0.7128128347174567,
+     "top_quarter_coverage": 0.5882390792378435
+    },
+    {
+     "weighted_unserved": 0.7236356549534236,
+     "total_unserved": 0.7529772542843847,
+     "top_quarter_coverage": 0.5629615847698135
+    },
+    {
+     "weighted_unserved": 0.6878158111135697,
+     "total_unserved": 0.7119265694680172,
+     "top_quarter_coverage": 0.601703741994296
+    },
+    {
+     "weighted_unserved": 0.6679877392208611,
+     "total_unserved": 0.6940094375950507,
+     "top_quarter_coverage": 0.6242326917498979
+    },
+    {
+     "weighted_unserved": 0.7238567625812079,
+     "total_unserved": 0.7424337424479206,
+     "top_quarter_coverage": 0.4837379679733429
+    },
+    {
+     "weighted_unserved": 0.693278099500948,
+     "total_unserved": 0.7183201969621352,
+     "top_quarter_coverage": 0.6022270294029144
+    },
+    {
+     "weighted_unserved": 0.6957638228094383,
+     "total_unserved": 0.729374162113767,
+     "top_quarter_coverage": 0.6406350300480402
+    },
+    {
+     "weighted_unserved": 0.681510600807135,
+     "total_unserved": 0.7044313759641914,
+     "top_quarter_coverage": 0.5920832502665507
+    },
+    {
+     "weighted_unserved": 0.7262157825817599,
+     "total_unserved": 0.7528607644281936,
+     "top_quarter_coverage": 0.5849706979079135
+    },
+    {
+     "weighted_unserved": 0.7041137380429339,
+     "total_unserved": 0.7303006374536034,
+     "top_quarter_coverage": 0.5957778258522756
+    },
+    {
+     "weighted_unserved": 0.6568864839092711,
+     "total_unserved": 0.6829644805910715,
+     "top_quarter_coverage": 0.6465583352796469
+    },
+    {
+     "weighted_unserved": 0.6840397128011362,
+     "total_unserved": 0.7148982900607882,
+     "top_quarter_coverage": 0.6331274267402951
+    },
+    {
+     "weighted_unserved": 0.704074418188422,
+     "total_unserved": 0.7282417879795693,
+     "top_quarter_coverage": 0.5887790172114482
+    },
+    {
+     "weighted_unserved": 0.6829460622828243,
+     "total_unserved": 0.7096979567697106,
+     "top_quarter_coverage": 0.62218090805563
+    },
+    {
+     "weighted_unserved": 0.6936165199513665,
+     "total_unserved": 0.7141430153834665,
+     "top_quarter_coverage": 0.5288518699126117
+    },
+    {
+     "weighted_unserved": 0.6747410440365833,
+     "total_unserved": 0.7013004930050255,
+     "top_quarter_coverage": 0.6465583352796469
+    },
+    {
+     "weighted_unserved": 0.6932238552833105,
+     "total_unserved": 0.7179950128456626,
+     "top_quarter_coverage": 0.6141332598543763
+    },
+    {
+     "weighted_unserved": 0.6603467880868468,
+     "total_unserved": 0.6860766311947071,
+     "top_quarter_coverage": 0.6347337566511012
+    },
+    {
+     "weighted_unserved": 0.669613305959093,
+     "total_unserved": 0.6946430048711372,
+     "top_quarter_coverage": 0.6068461631883157
+    },
+    {
+     "weighted_unserved": 0.6734812826789209,
+     "total_unserved": 0.6979297463903313,
+     "top_quarter_coverage": 0.628661195511039
+    },
+    {
+     "weighted_unserved": 0.6784463369973854,
+     "total_unserved": 0.7020282567394147,
+     "top_quarter_coverage": 0.6160523190245253
+    },
+    {
+     "weighted_unserved": 0.7006687118063177,
+     "total_unserved": 0.7310666603539719,
+     "top_quarter_coverage": 0.6007772236051999
+    },
+    {
+     "weighted_unserved": 0.6765623789369251,
+     "total_unserved": 0.7024689678167763,
+     "top_quarter_coverage": 0.634825303260117
+    },
+    {
+     "weighted_unserved": 0.7156236897035945,
+     "total_unserved": 0.7376437806656361,
+     "top_quarter_coverage": 0.6113176710102317
+    },
+    {
+     "weighted_unserved": 0.675615987519822,
+     "total_unserved": 0.7003739861450697,
+     "top_quarter_coverage": 0.6000531014583886
+    },
+    {
+     "weighted_unserved": 0.6890622828492943,
+     "total_unserved": 0.7194382125042758,
+     "top_quarter_coverage": 0.6193287319786984
+    }
+   ],
+   "greedy": [
+    {
+     "weighted_unserved": 0.6391320104944482,
+     "total_unserved": 0.6636993157164325,
+     "top_quarter_coverage": 0.6422682055225386
+    },
+    {
+     "weighted_unserved": 0.6464368481782428,
+     "total_unserved": 0.670320455063447,
+     "top_quarter_coverage": 0.633253073842466
+    },
+    {
+     "weighted_unserved": 0.6836810080957447,
+     "total_unserved": 0.7061992734796603,
+     "top_quarter_coverage": 0.6367743432397498
+    },
+    {
+     "weighted_unserved": 0.7001361058605943,
+     "total_unserved": 0.7212987933825696,
+     "top_quarter_coverage": 0.5804863464834251
+    },
+    {
+     "weighted_unserved": 0.6658922853385014,
+     "total_unserved": 0.6862484557803676,
+     "top_quarter_coverage": 0.5975249715494757
+    },
+    {
+     "weighted_unserved": 0.6978483799123771,
+     "total_unserved": 0.7262862949776465,
+     "top_quarter_coverage": 0.5727968131419441
+    },
+    {
+     "weighted_unserved": 0.655532890280202,
+     "total_unserved": 0.6801499604908506,
+     "top_quarter_coverage": 0.6380076274744088
+    },
+    {
+     "weighted_unserved": 0.6407781931872811,
+     "total_unserved": 0.6662875178662033,
+     "top_quarter_coverage": 0.636463202829121
+    },
+    {
+     "weighted_unserved": 0.6917583814437305,
+     "total_unserved": 0.7104996699573685,
+     "top_quarter_coverage": 0.5046012647447127
+    },
+    {
+     "weighted_unserved": 0.6639294169169841,
+     "total_unserved": 0.6881872516697638,
+     "top_quarter_coverage": 0.6116761299002614
+    },
+    {
+     "weighted_unserved": 0.6686918430800954,
+     "total_unserved": 0.7018828376323621,
+     "top_quarter_coverage": 0.6508421985284983
+    },
+    {
+     "weighted_unserved": 0.6510375884325779,
+     "total_unserved": 0.673410405778465,
+     "top_quarter_coverage": 0.6191211512636676
+    },
+    {
+     "weighted_unserved": 0.7038747898532086,
+     "total_unserved": 0.731076199655403,
+     "top_quarter_coverage": 0.6011112334082325
+    },
+    {
+     "weighted_unserved": 0.6776145441832493,
+     "total_unserved": 0.7041549680401251,
+     "top_quarter_coverage": 0.6105974477244793
+    },
+    {
+     "weighted_unserved": 0.6299550593412598,
+     "total_unserved": 0.6548751226909859,
+     "top_quarter_coverage": 0.6570881174625073
+    },
+    {
+     "weighted_unserved": 0.6564930295186825,
+     "total_unserved": 0.6864002583762411,
+     "top_quarter_coverage": 0.6436572089231555
+    },
+    {
+     "weighted_unserved": 0.6766032426360785,
+     "total_unserved": 0.7016547068867637,
+     "top_quarter_coverage": 0.6037412548826393
+    },
+    {
+     "weighted_unserved": 0.6507686421052017,
+     "total_unserved": 0.6767818169927218,
+     "top_quarter_coverage": 0.6433532676993795
+    },
+    {
+     "weighted_unserved": 0.6656964169528239,
+     "total_unserved": 0.6849282468654992,
+     "top_quarter_coverage": 0.5412974479173499
+    },
+    {
+     "weighted_unserved": 0.6470998394974736,
+     "total_unserved": 0.6727564615776256,
+     "top_quarter_coverage": 0.6570881174625073
+    },
+    {
+     "weighted_unserved": 0.663958461683944,
+     "total_unserved": 0.6874290373536183,
+     "top_quarter_coverage": 0.6245776317997725
+    },
+    {
+     "weighted_unserved": 0.6341989576757293,
+     "total_unserved": 0.6586389966957273,
+     "top_quarter_coverage": 0.6443171512499107
+    },
+    {
+     "weighted_unserved": 0.6441355454896378,
+     "total_unserved": 0.6678884916451363,
+     "top_quarter_coverage": 0.6161500693898867
+    },
+    {
+     "weighted_unserved": 0.6513993483894529,
+     "total_unserved": 0.6756768765137824,
+     "top_quarter_coverage": 0.6458755593974744
+    },
+    {
+     "weighted_unserved": 0.6634743981824591,
+     "total_unserved": 0.6859301601546102,
+     "top_quarter_coverage": 0.6210493359729494
+    },
+    {
+     "weighted_unserved": 0.6742715727312686,
+     "total_unserved": 0.7036020619236765,
+     "top_quarter_coverage": 0.6112733263104793
+    },
+    {
+     "weighted_unserved": 0.6484651292154366,
+     "total_unserved": 0.6744498494797596,
+     "top_quarter_coverage": 0.6502958035387976
+    },
+    {
+     "weighted_unserved": 0.6884216251330073,
+     "total_unserved": 0.7097672034812088,
+     "top_quarter_coverage": 0.6217664300720239
+    },
+    {
+     "weighted_unserved": 0.6484126518561889,
+     "total_unserved": 0.6727477177691614,
+     "top_quarter_coverage": 0.6123319415026698
+    },
+    {
+     "weighted_unserved": 0.6657985075884111,
+     "total_unserved": 0.6956071128205223,
+     "top_quarter_coverage": 0.6298585141615588
+    }
+   ],
+   "oasis": [
+    {
+     "weighted_unserved": 0.6391320104944482,
+     "total_unserved": 0.6636993157164325,
+     "top_quarter_coverage": 0.6422682055225386
+    },
+    {
+     "weighted_unserved": 0.6464368481782428,
+     "total_unserved": 0.670320455063447,
+     "top_quarter_coverage": 0.633253073842466
+    },
+    {
+     "weighted_unserved": 0.6836810080957447,
+     "total_unserved": 0.7061992734796603,
+     "top_quarter_coverage": 0.6367743432397498
+    },
+    {
+     "weighted_unserved": 0.7001361058605943,
+     "total_unserved": 0.7212987933825696,
+     "top_quarter_coverage": 0.5804863464834251
+    },
+    {
+     "weighted_unserved": 0.6658922853385014,
+     "total_unserved": 0.6862484557803676,
+     "top_quarter_coverage": 0.5975249715494757
+    },
+    {
+     "weighted_unserved": 0.6978483799123771,
+     "total_unserved": 0.7262862949776465,
+     "top_quarter_coverage": 0.5727968131419441
+    },
+    {
+     "weighted_unserved": 0.655532890280202,
+     "total_unserved": 0.6801499604908506,
+     "top_quarter_coverage": 0.6380076274744088
+    },
+    {
+     "weighted_unserved": 0.6407781931872811,
+     "total_unserved": 0.6662875178662033,
+     "top_quarter_coverage": 0.636463202829121
+    },
+    {
+     "weighted_unserved": 0.6917583814437305,
+     "total_unserved": 0.7104996699573685,
+     "top_quarter_coverage": 0.5046012647447127
+    },
+    {
+     "weighted_unserved": 0.6639294169169841,
+     "total_unserved": 0.6881872516697638,
+     "top_quarter_coverage": 0.6116761299002614
+    },
+    {
+     "weighted_unserved": 0.6686918430800954,
+     "total_unserved": 0.7018828376323621,
+     "top_quarter_coverage": 0.6508421985284983
+    },
+    {
+     "weighted_unserved": 0.6510375884325779,
+     "total_unserved": 0.673410405778465,
+     "top_quarter_coverage": 0.6191211512636676
+    },
+    {
+     "weighted_unserved": 0.7038747898532086,
+     "total_unserved": 0.731076199655403,
+     "top_quarter_coverage": 0.6011112334082325
+    },
+    {
+     "weighted_unserved": 0.6776145441832493,
+     "total_unserved": 0.7041549680401251,
+     "top_quarter_coverage": 0.6105974477244793
+    },
+    {
+     "weighted_unserved": 0.6299550593412598,
+     "total_unserved": 0.6548751226909859,
+     "top_quarter_coverage": 0.6570881174625073
+    },
+    {
+     "weighted_unserved": 0.6564930295186825,
+     "total_unserved": 0.6864002583762411,
+     "top_quarter_coverage": 0.6436572089231555
+    },
+    {
+     "weighted_unserved": 0.6766032426360785,
+     "total_unserved": 0.7016547068867637,
+     "top_quarter_coverage": 0.6037412548826393
+    },
+    {
+     "weighted_unserved": 0.6507686421052017,
+     "total_unserved": 0.6767818169927218,
+     "top_quarter_coverage": 0.6433532676993795
+    },
+    {
+     "weighted_unserved": 0.6656964169528239,
+     "total_unserved": 0.6849282468654992,
+     "top_quarter_coverage": 0.5412974479173499
+    },
+    {
+     "weighted_unserved": 0.6470998394974736,
+     "total_unserved": 0.6727564615776256,
+     "top_quarter_coverage": 0.6570881174625073
+    },
+    {
+     "weighted_unserved": 0.663958461683944,
+     "total_unserved": 0.6874290373536183,
+     "top_quarter_coverage": 0.6245776317997725
+    },
+    {
+     "weighted_unserved": 0.6341989576757293,
+     "total_unserved": 0.6586389966957273,
+     "top_quarter_coverage": 0.6443171512499107
+    },
+    {
+     "weighted_unserved": 0.6441355454896378,
+     "total_unserved": 0.6678884916451363,
+     "top_quarter_coverage": 0.6161500693898867
+    },
+    {
+     "weighted_unserved": 0.6513993483894529,
+     "total_unserved": 0.6756768765137824,
+     "top_quarter_coverage": 0.6458755593974744
+    },
+    {
+     "weighted_unserved": 0.6634743981824591,
+     "total_unserved": 0.6859301601546102,
+     "top_quarter_coverage": 0.6210493359729494
+    },
+    {
+     "weighted_unserved": 0.6742715727312686,
+     "total_unserved": 0.7036020619236765,
+     "top_quarter_coverage": 0.6112733263104793
+    },
+    {
+     "weighted_unserved": 0.6484651292154366,
+     "total_unserved": 0.6744498494797596,
+     "top_quarter_coverage": 0.6502958035387976
+    },
+    {
+     "weighted_unserved": 0.6884216251330073,
+     "total_unserved": 0.7097672034812088,
+     "top_quarter_coverage": 0.6217664300720239
+    },
+    {
+     "weighted_unserved": 0.6484126518561889,
+     "total_unserved": 0.6727477177691614,
+     "top_quarter_coverage": 0.6123319415026698
+    },
+    {
+     "weighted_unserved": 0.6657985075884111,
+     "total_unserved": 0.6956071128205223,
+     "top_quarter_coverage": 0.6298585141615588
+    }
+   ]
+  }
+ },
+ {
+  "demand_rate": 0.001,
+  "people_per_block": 1579.075,
+  "original": {
+   "status": "optimal",
+   "tie_break": "optimal",
+   "seconds": 9.432094542076811,
+   "objective": 0.5430044749893143,
+   "active": [
+    "8th-and-diamond-playground",
+    "african-cultural-alliance-of-north-america-acana",
+    "blackwell-regional-library",
+    "broad-street-love",
+    "east-passyunk-rec-center",
+    "frankford-library",
+    "gladys-b-jacobs-community-center",
+    "haddington",
+    "johnson-homes-community-center",
+    "joseph-e-coleman",
+    "lillian-marrero-library",
+    "logan-library",
+    "lonnie-young-rec-center",
+    "mander-rec-center",
+    "northeast-regional-library",
+    "parkway-central-library",
+    "prevention-point-philadelphia",
+    "smith-rec-center",
+    "south-philadelphia-library",
+    "stenton-park",
+    "walnut-st-west",
+    "west-mill-creek-playground"
+   ],
+   "staff": 80,
+   "afternoon_before_demo": {
+    "weighted_unserved": 0.5453772111165718,
+    "total_unserved": 0.5697234140240324,
+    "top_quarter_coverage": 0.7032886889181801
+   }
+  },
+  "demo": {
+   "closed": [
+    "broad-street-love",
+    "lillian-marrero-library"
+   ],
+   "half_capacity": [
+    "prevention-point-philadelphia"
+   ]
+  },
+  "every_site_open": {
+   "weighted_unserved": 0.4497557093265393,
+   "total_unserved": 0.47076695744871644,
+   "top_quarter_coverage": 0.7725524095366694
+  },
+  "strategies": {
+   "keep_old": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 1.9249971956014633e-05,
+    "planning_objective": 0.580282908961482,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "east-passyunk-rec-center",
+     "frankford-library",
+     "gladys-b-jacobs-community-center",
+     "haddington",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "logan-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "west-mill-creek-playground"
+    ],
+    "opened": [],
+    "closed_by_choice": [],
+    "sites_changed": 0,
+    "staff": 74,
+    "demo_expected": {
+     "weighted_unserved": 0.5831541269727958,
+     "total_unserved": 0.6067347444970415,
+     "top_quarter_coverage": 0.6619937234730827
+    }
+   },
+   "greedy": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 4.805933832889423,
+    "planning_objective": 0.548844026937962,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "east-passyunk-rec-center",
+     "frankford-library",
+     "gladys-b-jacobs-community-center",
+     "haddington",
+     "inn-of-amazing-mercy",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "logan-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "inn-of-amazing-mercy",
+     "waterloo-playground"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 2,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.5519747349765713,
+     "total_unserved": 0.5780248985429226,
+     "top_quarter_coverage": 0.7079124149774
+    }
+   },
+   "oasis": {
+    "status": "optimal",
+    "tie_break": "optimal",
+    "seconds": 2.27116462495178,
+    "planning_objective": 0.548844026937962,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "east-passyunk-rec-center",
+     "frankford-library",
+     "gladys-b-jacobs-community-center",
+     "haddington",
+     "inn-of-amazing-mercy",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "logan-library",
+     "lonnie-young-rec-center",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "prevention-point-philadelphia",
+     "smith-rec-center",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "inn-of-amazing-mercy",
+     "waterloo-playground"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 2,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.5519747349765713,
+     "total_unserved": 0.5780248985429226,
+     "top_quarter_coverage": 0.7079124149774
+    }
+   }
+  },
+  "held_out_summary": {
+   "weighted_unserved": {
+    "keep_old": {
+     "average": 0.6077898675422871,
+     "worst": 0.637431564519778,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.5771159341901987,
+     "worst": 0.6253957852826717,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.5771159341901987,
+     "worst": 0.6253957852826717
+    }
+   },
+   "total_unserved": {
+    "keep_old": {
+     "average": 0.6305957799323613,
+     "worst": 0.6664593973419887,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.6025242313354994,
+     "worst": 0.6561491453121182,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.6025242313354994,
+     "worst": 0.6561491453121182
+    }
+   },
+   "top_quarter_coverage": {
+    "keep_old": {
+     "average": 0.6251132782210891,
+     "worst": 0.5028767721127309,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.675233166924492,
+     "worst": 0.5724107722328592,
+     "oasis_record": {
+      "wins": 0,
+      "ties": 30,
+      "losses": 0
+     }
+    },
+    "oasis": {
+     "average": 0.675233166924492,
+     "worst": 0.5724107722328592
+    }
+   }
+  },
+  "held_out_scores": {
+   "keep_old": [
+    {
+     "weighted_unserved": 0.6085971644084052,
+     "total_unserved": 0.6301924129358003,
+     "top_quarter_coverage": 0.6185146909780875
+    },
+    {
+     "weighted_unserved": 0.5910426155618573,
+     "total_unserved": 0.6136643300147333,
+     "top_quarter_coverage": 0.6463937203750799
+    },
+    {
+     "weighted_unserved": 0.6300174054380288,
+     "total_unserved": 0.6526351266032475,
+     "top_quarter_coverage": 0.6416062171215305
+    },
+    {
+     "weighted_unserved": 0.6306964940118369,
+     "total_unserved": 0.649883086778775,
+     "top_quarter_coverage": 0.6047814808806721
+    },
+    {
+     "weighted_unserved": 0.582821806158725,
+     "total_unserved": 0.6048972303736505,
+     "top_quarter_coverage": 0.6395525792404357
+    },
+    {
+     "weighted_unserved": 0.618197292569615,
+     "total_unserved": 0.6390924094832517,
+     "top_quarter_coverage": 0.6003061984840519
+    },
+    {
+     "weighted_unserved": 0.6103440800885191,
+     "total_unserved": 0.6309578453233156,
+     "top_quarter_coverage": 0.5888003428008152
+    },
+    {
+     "weighted_unserved": 0.5949264166034933,
+     "total_unserved": 0.6189424355560352,
+     "top_quarter_coverage": 0.6384019328194449
+    },
+    {
+     "weighted_unserved": 0.6316378512202442,
+     "total_unserved": 0.6474570127666268,
+     "top_quarter_coverage": 0.5028767721127309
+    },
+    {
+     "weighted_unserved": 0.6152420732932633,
+     "total_unserved": 0.6362263406856643,
+     "top_quarter_coverage": 0.5809492322081867
+    },
+    {
+     "weighted_unserved": 0.5942528717346617,
+     "total_unserved": 0.616703193573072,
+     "top_quarter_coverage": 0.6454944385548143
+    },
+    {
+     "weighted_unserved": 0.610707030510588,
+     "total_unserved": 0.6310072383471419,
+     "top_quarter_coverage": 0.6043473313076192
+    },
+    {
+     "weighted_unserved": 0.637431564519778,
+     "total_unserved": 0.6664593973419887,
+     "top_quarter_coverage": 0.6242101768505862
+    },
+    {
+     "weighted_unserved": 0.5995879907508578,
+     "total_unserved": 0.6241943593555417,
+     "top_quarter_coverage": 0.6451549298418564
+    },
+    {
+     "weighted_unserved": 0.5863596171849148,
+     "total_unserved": 0.6101897238865599,
+     "top_quarter_coverage": 0.6619937234730827
+    },
+    {
+     "weighted_unserved": 0.6119004568362174,
+     "total_unserved": 0.6337434574261562,
+     "top_quarter_coverage": 0.6393108885303491
+    },
+    {
+     "weighted_unserved": 0.6247163139034901,
+     "total_unserved": 0.6497060715945361,
+     "top_quarter_coverage": 0.5965968539994766
+    },
+    {
+     "weighted_unserved": 0.591734855147382,
+     "total_unserved": 0.6160283126530475,
+     "top_quarter_coverage": 0.6517773160807385
+    },
+    {
+     "weighted_unserved": 0.6111004131631037,
+     "total_unserved": 0.6293724035005418,
+     "top_quarter_coverage": 0.553097959672501
+    },
+    {
+     "weighted_unserved": 0.5991649647349593,
+     "total_unserved": 0.6229830568655473,
+     "top_quarter_coverage": 0.6437386409091027
+    },
+    {
+     "weighted_unserved": 0.6238298489440619,
+     "total_unserved": 0.6453384422710661,
+     "top_quarter_coverage": 0.6118201780756983
+    },
+    {
+     "weighted_unserved": 0.5713321138858896,
+     "total_unserved": 0.5960007033125463,
+     "top_quarter_coverage": 0.6795068680125897
+    },
+    {
+     "weighted_unserved": 0.5782417680823112,
+     "total_unserved": 0.6008044230833505,
+     "top_quarter_coverage": 0.6712822960272539
+    },
+    {
+     "weighted_unserved": 0.5882447645549485,
+     "total_unserved": 0.6117936531979526,
+     "top_quarter_coverage": 0.6619937234730827
+    },
+    {
+     "weighted_unserved": 0.6119653661487795,
+     "total_unserved": 0.6344367761563814,
+     "top_quarter_coverage": 0.662037533705043
+    },
+    {
+     "weighted_unserved": 0.6287336550172539,
+     "total_unserved": 0.6560583491648853,
+     "top_quarter_coverage": 0.6140286982197686
+    },
+    {
+     "weighted_unserved": 0.6058251769671046,
+     "total_unserved": 0.6311564326568213,
+     "top_quarter_coverage": 0.6551687800113171
+    },
+    {
+     "weighted_unserved": 0.6244693017041014,
+     "total_unserved": 0.64539628728652,
+     "top_quarter_coverage": 0.6061283663482862
+    },
+    {
+     "weighted_unserved": 0.593477594681866,
+     "total_unserved": 0.6174172360256498,
+     "top_quarter_coverage": 0.6440438291377623
+    },
+    {
+     "weighted_unserved": 0.6270971584423555,
+     "total_unserved": 0.6551356497504319,
+     "top_quarter_coverage": 0.6194826473807085
+    }
+   ],
+   "greedy": [
+    {
+     "weighted_unserved": 0.5692163286687267,
+     "total_unserved": 0.5934538256794333,
+     "top_quarter_coverage": 0.6785861551346416
+    },
+    {
+     "weighted_unserved": 0.560641247219767,
+     "total_unserved": 0.5856828953432822,
+     "top_quarter_coverage": 0.6920222990849562
+    },
+    {
+     "weighted_unserved": 0.6003681096964355,
+     "total_unserved": 0.6252186836821028,
+     "top_quarter_coverage": 0.6868347425446791
+    },
+    {
+     "weighted_unserved": 0.5916074969843046,
+     "total_unserved": 0.6133718895574412,
+     "top_quarter_coverage": 0.6649961515771636
+    },
+    {
+     "weighted_unserved": 0.5538396444647862,
+     "total_unserved": 0.57798458292057,
+     "top_quarter_coverage": 0.6800468664911454
+    },
+    {
+     "weighted_unserved": 0.5887799070958741,
+     "total_unserved": 0.6120515221465693,
+     "top_quarter_coverage": 0.6431960522010152
+    },
+    {
+     "weighted_unserved": 0.560730203894424,
+     "total_unserved": 0.5853014220789191,
+     "top_quarter_coverage": 0.6665359111925332
+    },
+    {
+     "weighted_unserved": 0.5643818553348723,
+     "total_unserved": 0.5908570715371004,
+     "top_quarter_coverage": 0.6840786962370163
+    },
+    {
+     "weighted_unserved": 0.5950793867829259,
+     "total_unserved": 0.6143960427425098,
+     "top_quarter_coverage": 0.5724107722328592
+    },
+    {
+     "weighted_unserved": 0.5841376016450683,
+     "total_unserved": 0.6084553685878249,
+     "top_quarter_coverage": 0.649466653805546
+    },
+    {
+     "weighted_unserved": 0.5640033076126196,
+     "total_unserved": 0.5892611016230873,
+     "top_quarter_coverage": 0.7007625215465627
+    },
+    {
+     "weighted_unserved": 0.5686168230643789,
+     "total_unserved": 0.5931125265710602,
+     "top_quarter_coverage": 0.6821729875262222
+    },
+    {
+     "weighted_unserved": 0.6253957852826717,
+     "total_unserved": 0.6561491453121182,
+     "top_quarter_coverage": 0.646872430082586
+    },
+    {
+     "weighted_unserved": 0.5768645001885291,
+     "total_unserved": 0.6031592144711682,
+     "top_quarter_coverage": 0.6781115965093177
+    },
+    {
+     "weighted_unserved": 0.555419990632781,
+     "total_unserved": 0.5817321044504458,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.5804714849340511,
+     "total_unserved": 0.605296461123381,
+     "top_quarter_coverage": 0.7009790630310412
+    },
+    {
+     "weighted_unserved": 0.5953500347668266,
+     "total_unserved": 0.6227704243523517,
+     "top_quarter_coverage": 0.6418850302710776
+    },
+    {
+     "weighted_unserved": 0.5673104198827437,
+     "total_unserved": 0.5932328572281148,
+     "top_quarter_coverage": 0.6855625932778866
+    },
+    {
+     "weighted_unserved": 0.579579253626088,
+     "total_unserved": 0.6004112946393909,
+     "top_quarter_coverage": 0.6045549093116648
+    },
+    {
+     "weighted_unserved": 0.5676295008237673,
+     "total_unserved": 0.5944901431980449,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.5931823449601774,
+     "total_unserved": 0.6171698184955172,
+     "top_quarter_coverage": 0.6573664092311383
+    },
+    {
+     "weighted_unserved": 0.5412927037527387,
+     "total_unserved": 0.5682033516045962,
+     "top_quarter_coverage": 0.7212985150291031
+    },
+    {
+     "weighted_unserved": 0.5489721543521129,
+     "total_unserved": 0.5736991486127763,
+     "top_quarter_coverage": 0.7118551389632115
+    },
+    {
+     "weighted_unserved": 0.5607362499441053,
+     "total_unserved": 0.5871598092777095,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.593745382457306,
+     "total_unserved": 0.6183386795715768,
+     "top_quarter_coverage": 0.6905099813485476
+    },
+    {
+     "weighted_unserved": 0.5984078316296251,
+     "total_unserved": 0.6282336800188288,
+     "top_quarter_coverage": 0.6598005189233208
+    },
+    {
+     "weighted_unserved": 0.5749542584236317,
+     "total_unserved": 0.6027699736495886,
+     "top_quarter_coverage": 0.7007820442781645
+    },
+    {
+     "weighted_unserved": 0.5935362336868195,
+     "total_unserved": 0.6175696325590134,
+     "top_quarter_coverage": 0.6774546663090626
+    },
+    {
+     "weighted_unserved": 0.5630337160542669,
+     "total_unserved": 0.5894287773831274,
+     "top_quarter_coverage": 0.689713717777069
+    },
+    {
+     "weighted_unserved": 0.5961942678435371,
+     "total_unserved": 0.6267654916473299,
+     "top_quarter_coverage": 0.6654013388850257
+    }
+   ],
+   "oasis": [
+    {
+     "weighted_unserved": 0.5692163286687267,
+     "total_unserved": 0.5934538256794333,
+     "top_quarter_coverage": 0.6785861551346416
+    },
+    {
+     "weighted_unserved": 0.560641247219767,
+     "total_unserved": 0.5856828953432822,
+     "top_quarter_coverage": 0.6920222990849562
+    },
+    {
+     "weighted_unserved": 0.6003681096964355,
+     "total_unserved": 0.6252186836821028,
+     "top_quarter_coverage": 0.6868347425446791
+    },
+    {
+     "weighted_unserved": 0.5916074969843046,
+     "total_unserved": 0.6133718895574412,
+     "top_quarter_coverage": 0.6649961515771636
+    },
+    {
+     "weighted_unserved": 0.5538396444647862,
+     "total_unserved": 0.57798458292057,
+     "top_quarter_coverage": 0.6800468664911454
+    },
+    {
+     "weighted_unserved": 0.5887799070958741,
+     "total_unserved": 0.6120515221465693,
+     "top_quarter_coverage": 0.6431960522010152
+    },
+    {
+     "weighted_unserved": 0.560730203894424,
+     "total_unserved": 0.5853014220789191,
+     "top_quarter_coverage": 0.6665359111925332
+    },
+    {
+     "weighted_unserved": 0.5643818553348723,
+     "total_unserved": 0.5908570715371004,
+     "top_quarter_coverage": 0.6840786962370163
+    },
+    {
+     "weighted_unserved": 0.5950793867829259,
+     "total_unserved": 0.6143960427425098,
+     "top_quarter_coverage": 0.5724107722328592
+    },
+    {
+     "weighted_unserved": 0.5841376016450683,
+     "total_unserved": 0.6084553685878249,
+     "top_quarter_coverage": 0.649466653805546
+    },
+    {
+     "weighted_unserved": 0.5640033076126196,
+     "total_unserved": 0.5892611016230873,
+     "top_quarter_coverage": 0.7007625215465627
+    },
+    {
+     "weighted_unserved": 0.5686168230643789,
+     "total_unserved": 0.5931125265710602,
+     "top_quarter_coverage": 0.6821729875262222
+    },
+    {
+     "weighted_unserved": 0.6253957852826717,
+     "total_unserved": 0.6561491453121182,
+     "top_quarter_coverage": 0.646872430082586
+    },
+    {
+     "weighted_unserved": 0.5768645001885291,
+     "total_unserved": 0.6031592144711682,
+     "top_quarter_coverage": 0.6781115965093177
+    },
+    {
+     "weighted_unserved": 0.555419990632781,
+     "total_unserved": 0.5817321044504458,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.5804714849340511,
+     "total_unserved": 0.605296461123381,
+     "top_quarter_coverage": 0.7009790630310412
+    },
+    {
+     "weighted_unserved": 0.5953500347668266,
+     "total_unserved": 0.6227704243523517,
+     "top_quarter_coverage": 0.6418850302710776
+    },
+    {
+     "weighted_unserved": 0.5673104198827437,
+     "total_unserved": 0.5932328572281148,
+     "top_quarter_coverage": 0.6855625932778866
+    },
+    {
+     "weighted_unserved": 0.579579253626088,
+     "total_unserved": 0.6004112946393909,
+     "top_quarter_coverage": 0.6045549093116648
+    },
+    {
+     "weighted_unserved": 0.5676295008237673,
+     "total_unserved": 0.5944901431980449,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.5931823449601774,
+     "total_unserved": 0.6171698184955172,
+     "top_quarter_coverage": 0.6573664092311383
+    },
+    {
+     "weighted_unserved": 0.5412927037527387,
+     "total_unserved": 0.5682033516045962,
+     "top_quarter_coverage": 0.7212985150291031
+    },
+    {
+     "weighted_unserved": 0.5489721543521129,
+     "total_unserved": 0.5736991486127763,
+     "top_quarter_coverage": 0.7118551389632115
+    },
+    {
+     "weighted_unserved": 0.5607362499441053,
+     "total_unserved": 0.5871598092777095,
+     "top_quarter_coverage": 0.7079124149774
+    },
+    {
+     "weighted_unserved": 0.593745382457306,
+     "total_unserved": 0.6183386795715768,
+     "top_quarter_coverage": 0.6905099813485476
+    },
+    {
+     "weighted_unserved": 0.5984078316296251,
+     "total_unserved": 0.6282336800188288,
+     "top_quarter_coverage": 0.6598005189233208
+    },
+    {
+     "weighted_unserved": 0.5749542584236317,
+     "total_unserved": 0.6027699736495886,
+     "top_quarter_coverage": 0.7007820442781645
+    },
+    {
+     "weighted_unserved": 0.5935362336868195,
+     "total_unserved": 0.6175696325590134,
+     "top_quarter_coverage": 0.6774546663090626
+    },
+    {
+     "weighted_unserved": 0.5630337160542669,
+     "total_unserved": 0.5894287773831274,
+     "top_quarter_coverage": 0.689713717777069
+    },
+    {
+     "weighted_unserved": 0.5961942678435371,
+     "total_unserved": 0.6267654916473299,
+     "top_quarter_coverage": 0.6654013388850257
+    }
+   ]
+  }
+ },
+ {
+  "demand_rate": 0.004,
+  "people_per_block": 6316.3,
+  "original": {
+   "status": "optimal",
+   "tie_break": "optimal",
+   "seconds": 1.6744959999341518,
+   "objective": 0.8024901817839882,
+   "active": [
+    "african-cultural-alliance-of-north-america-acana",
+    "blackwell-regional-library",
+    "frankford-library",
+    "haddington",
+    "independence",
+    "johnson-homes-community-center",
+    "joseph-e-coleman",
+    "kensington-wellness-center",
+    "lillian-marrero-library",
+    "logan-library",
+    "lonnie-young-rec-center",
+    "mander-rec-center",
+    "northeast-regional-library",
+    "parkway-central-library",
+    "penrose-rec-center",
+    "prevention-point-philadelphia",
+    "rising-hope-for-change",
+    "south-philadelphia-library",
+    "stenton-park",
+    "walnut-st-west",
+    "waterloo-playground",
+    "west-mill-creek-playground"
+   ],
+   "staff": 80,
+   "afternoon_before_demo": {
+    "weighted_unserved": 0.7839707899054614,
+    "total_unserved": 0.811598562449535,
+    "top_quarter_coverage": 0.5555889635497899
+   }
+  },
+  "demo": {
+   "closed": [
+    "haddington",
+    "lonnie-young-rec-center"
+   ],
+   "half_capacity": [
+    "rising-hope-for-change"
+   ]
+  },
+  "every_site_open": {
+   "weighted_unserved": 0.6642867232290675,
+   "total_unserved": 0.6929094564856002,
+   "top_quarter_coverage": 0.6225913805585156
+  },
+  "strategies": {
+   "keep_old": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 9.833136573433876e-06,
+    "planning_objective": 0.8241241380620924,
+    "active": [
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "frankford-library",
+     "independence",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "logan-library",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "penrose-rec-center",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [],
+    "closed_by_choice": [],
+    "sites_changed": 0,
+    "staff": 72,
+    "demo_expected": {
+     "weighted_unserved": 0.8087670820546847,
+     "total_unserved": 0.8327079672170941,
+     "top_quarter_coverage": 0.4739019433609214
+    }
+   },
+   "greedy": {
+    "status": "rule",
+    "tie_break": "rule",
+    "seconds": 5.612812540959567,
+    "planning_objective": 0.8060509573228651,
+    "active": [
+     "8th-and-diamond-playground",
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "frankford-library",
+     "independence",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "logan-library",
+     "mander-rec-center",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "penrose-rec-center",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "south-philadelphia-library",
+     "stenton-park",
+     "stinger-rec-center",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "8th-and-diamond-playground",
+     "stinger-rec-center"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 2,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.7895838605140918,
+     "total_unserved": 0.8158204434030468,
+     "top_quarter_coverage": 0.5169445645044234
+    }
+   },
+   "oasis": {
+    "status": "optimal",
+    "tie_break": "optimal",
+    "seconds": 0.4358012080192566,
+    "planning_objective": 0.8059815995360309,
+    "active": [
+     "african-cultural-alliance-of-north-america-acana",
+     "blackwell-regional-library",
+     "frankford-library",
+     "independence",
+     "inn-of-amazing-mercy",
+     "johnson-homes-community-center",
+     "joseph-e-coleman",
+     "kensington-wellness-center",
+     "lillian-marrero-library",
+     "logan-library",
+     "mander-rec-center",
+     "mccreesh-playground",
+     "northeast-regional-library",
+     "parkway-central-library",
+     "pax-center-philadelphia",
+     "penrose-rec-center",
+     "prevention-point-philadelphia",
+     "rising-hope-for-change",
+     "south-philadelphia-library",
+     "stenton-park",
+     "walnut-st-west",
+     "waterloo-playground",
+     "west-mill-creek-playground"
+    ],
+    "opened": [
+     "inn-of-amazing-mercy",
+     "mccreesh-playground",
+     "pax-center-philadelphia"
+    ],
+    "closed_by_choice": [],
+    "sites_changed": 3,
+    "staff": 80,
+    "demo_expected": {
+     "weighted_unserved": 0.7893284320990628,
+     "total_unserved": 0.8158204434030468,
+     "top_quarter_coverage": 0.5099199371452448
+    }
+   }
+  },
+  "held_out_summary": {
+   "weighted_unserved": {
+    "keep_old": {
+     "average": 0.8315528926939598,
+     "worst": 0.8507753611374186,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.8137601528504352,
+     "worst": 0.8321804011573805,
+     "oasis_record": {
+      "wins": 19,
+      "ties": 0,
+      "losses": 11
+     }
+    },
+    "oasis": {
+     "average": 0.8140229679650429,
+     "worst": 0.8322424043332874
+    }
+   },
+   "total_unserved": {
+    "keep_old": {
+     "average": 0.8531808390656096,
+     "worst": 0.8703408824156449,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.837667233203717,
+     "worst": 0.8541990688352707,
+     "oasis_record": {
+      "wins": 5,
+      "ties": 18,
+      "losses": 7
+     }
+    },
+    "oasis": {
+     "average": 0.8380058597971529,
+     "worst": 0.8555525375895783
+    }
+   },
+   "top_quarter_coverage": {
+    "keep_old": {
+     "average": 0.4246279981228929,
+     "worst": 0.30832854645745755,
+     "oasis_record": {
+      "wins": 30,
+      "ties": 0,
+      "losses": 0
+     }
+    },
+    "greedy": {
+     "average": 0.46808012174665375,
+     "worst": 0.35873140262722464,
+     "oasis_record": {
+      "wins": 3,
+      "ties": 0,
+      "losses": 27
+     }
+    },
+    "oasis": {
+     "average": 0.4585375490377619,
+     "worst": 0.3456274319801189
+    }
+   }
+  },
+  "held_out_scores": {
+   "keep_old": [
+    {
+     "weighted_unserved": 0.8182910680896126,
+     "total_unserved": 0.8411028692934935,
+     "top_quarter_coverage": 0.46004149447992837
+    },
+    {
+     "weighted_unserved": 0.821199722771061,
+     "total_unserved": 0.8435360386188853,
+     "top_quarter_coverage": 0.44666531863444675
+    },
+    {
+     "weighted_unserved": 0.8352667558775158,
+     "total_unserved": 0.8566957993899544,
+     "top_quarter_coverage": 0.45404983130396365
+    },
+    {
+     "weighted_unserved": 0.8367230180340082,
+     "total_unserved": 0.8571991699701753,
+     "top_quarter_coverage": 0.4123295706298984
+    },
+    {
+     "weighted_unserved": 0.8331586976600844,
+     "total_unserved": 0.8525399442517877,
+     "top_quarter_coverage": 0.3891914991289905
+    },
+    {
+     "weighted_unserved": 0.8393747087041716,
+     "total_unserved": 0.8632845104600109,
+     "top_quarter_coverage": 0.42393787766520474
+    },
+    {
+     "weighted_unserved": 0.8393914454881906,
+     "total_unserved": 0.8584947881485552,
+     "top_quarter_coverage": 0.36983046999892105
+    },
+    {
+     "weighted_unserved": 0.8188259054102139,
+     "total_unserved": 0.8415506796681839,
+     "top_quarter_coverage": 0.45248596056393514
+    },
+    {
+     "weighted_unserved": 0.8507753611374186,
+     "total_unserved": 0.8674735991642084,
+     "top_quarter_coverage": 0.30832854645745755
+    },
+    {
+     "weighted_unserved": 0.8326719065388051,
+     "total_unserved": 0.8535951840435949,
+     "top_quarter_coverage": 0.4046306069012619
+    },
+    {
+     "weighted_unserved": 0.8467874245866913,
+     "total_unserved": 0.8703408824156449,
+     "top_quarter_coverage": 0.4252782613612149
+    },
+    {
+     "weighted_unserved": 0.8171149559876933,
+     "total_unserved": 0.8397458125272038,
+     "top_quarter_coverage": 0.45275532035847477
+    },
+    {
+     "weighted_unserved": 0.8463484528052697,
+     "total_unserved": 0.8680246166579698,
+     "top_quarter_coverage": 0.39519390208653776
+    },
+    {
+     "weighted_unserved": 0.8414540906810827,
+     "total_unserved": 0.8625572728586424,
+     "top_quarter_coverage": 0.4094430840750656
+    },
+    {
+     "weighted_unserved": 0.810237638167564,
+     "total_unserved": 0.8341776890326061,
+     "top_quarter_coverage": 0.4739019433609214
+    },
+    {
+     "weighted_unserved": 0.8398682360679852,
+     "total_unserved": 0.8627482888579012,
+     "top_quarter_coverage": 0.44289693842578515
+    },
+    {
+     "weighted_unserved": 0.8293194548399992,
+     "total_unserved": 0.8509681662457729,
+     "top_quarter_coverage": 0.44124603576214333
+    },
+    {
+     "weighted_unserved": 0.8288024580918054,
+     "total_unserved": 0.8507664512860774,
+     "top_quarter_coverage": 0.4302209199278399
+    },
+    {
+     "weighted_unserved": 0.8352018649135857,
+     "total_unserved": 0.8542197639207232,
+     "top_quarter_coverage": 0.374485915227041
+    },
+    {
+     "weighted_unserved": 0.8299805515934651,
+     "total_unserved": 0.8517165964938189,
+     "top_quarter_coverage": 0.43909827050989814
+    },
+    {
+     "weighted_unserved": 0.8315452069500835,
+     "total_unserved": 0.8532592923423676,
+     "top_quarter_coverage": 0.4409894138963207
+    },
+    {
+     "weighted_unserved": 0.8252230334305805,
+     "total_unserved": 0.8462004546874572,
+     "top_quarter_coverage": 0.403786928829641
+    },
+    {
+     "weighted_unserved": 0.820169201358635,
+     "total_unserved": 0.8420577918611075,
+     "top_quarter_coverage": 0.4187303358419953
+    },
+    {
+     "weighted_unserved": 0.8297145159224184,
+     "total_unserved": 0.8508310420402232,
+     "top_quarter_coverage": 0.4205720462784237
+    },
+    {
+     "weighted_unserved": 0.8390409183634806,
+     "total_unserved": 0.8592825132280776,
+     "top_quarter_coverage": 0.4369752589242847
+    },
+    {
+     "weighted_unserved": 0.8403787786870396,
+     "total_unserved": 0.8635055796660406,
+     "top_quarter_coverage": 0.43681252511968777
+    },
+    {
+     "weighted_unserved": 0.8222594008678991,
+     "total_unserved": 0.8450281547526177,
+     "top_quarter_coverage": 0.45773135584712454
+    },
+    {
+     "weighted_unserved": 0.8376169298794159,
+     "total_unserved": 0.8575368575658042,
+     "top_quarter_coverage": 0.41759517392535295
+    },
+    {
+     "weighted_unserved": 0.820382437851853,
+     "total_unserved": 0.8430028668182762,
+     "top_quarter_coverage": 0.44860216000043257
+    },
+    {
+     "weighted_unserved": 0.8294626400611644,
+     "total_unserved": 0.8539824957011036,
+     "top_quarter_coverage": 0.45103297816459437
+    }
+   ],
+   "greedy": [
+    {
+     "weighted_unserved": 0.7995741541380765,
+     "total_unserved": 0.8248057276825698,
+     "top_quarter_coverage": 0.5043527629521439
+    },
+    {
+     "weighted_unserved": 0.8024951827943321,
+     "total_unserved": 0.8270769762776766,
+     "top_quarter_coverage": 0.48943599790219133
+    },
+    {
+     "weighted_unserved": 0.8200683015329495,
+     "total_unserved": 0.8434480533138264,
+     "top_quarter_coverage": 0.49350425862431285
+    },
+    {
+     "weighted_unserved": 0.8238435601389086,
+     "total_unserved": 0.8459337711567114,
+     "top_quarter_coverage": 0.44522835928776927
+    },
+    {
+     "weighted_unserved": 0.8153273291533657,
+     "total_unserved": 0.8367095571612657,
+     "top_quarter_coverage": 0.42714946804116133
+    },
+    {
+     "weighted_unserved": 0.8260632194077682,
+     "total_unserved": 0.8516732621936807,
+     "top_quarter_coverage": 0.4561976273253348
+    },
+    {
+     "weighted_unserved": 0.8206957096325884,
+     "total_unserved": 0.8426064836599719,
+     "top_quarter_coverage": 0.423966313639642
+    },
+    {
+     "weighted_unserved": 0.8000329305303223,
+     "total_unserved": 0.825030484664215,
+     "top_quarter_coverage": 0.49530180653940353
+    },
+    {
+     "weighted_unserved": 0.8321804011573805,
+     "total_unserved": 0.8515065629189323,
+     "top_quarter_coverage": 0.35873140262722464
+    },
+    {
+     "weighted_unserved": 0.8138479812790436,
+     "total_unserved": 0.8372599186649166,
+     "top_quarter_coverage": 0.45283767400935654
+    },
+    {
+     "weighted_unserved": 0.8281522137821692,
+     "total_unserved": 0.8541990688352707,
+     "top_quarter_coverage": 0.47034698283403525
+    },
+    {
+     "weighted_unserved": 0.8077038975266724,
+     "total_unserved": 0.8315118144553838,
+     "top_quarter_coverage": 0.47661118545123227
+    },
+    {
+     "weighted_unserved": 0.8270356206064611,
+     "total_unserved": 0.8513951779001144,
+     "top_quarter_coverage": 0.4489381179546788
+    },
+    {
+     "weighted_unserved": 0.8235648217864026,
+     "total_unserved": 0.8469764053918596,
+     "top_quarter_coverage": 0.45191369805242365
+    },
+    {
+     "weighted_unserved": 0.7912019330901634,
+     "total_unserved": 0.8174385283040364,
+     "top_quarter_coverage": 0.5169445645044234
+    },
+    {
+     "weighted_unserved": 0.8208229773300693,
+     "total_unserved": 0.8460153768015649,
+     "top_quarter_coverage": 0.48593955956928714
+    },
+    {
+     "weighted_unserved": 0.8112458553973272,
+     "total_unserved": 0.8351242503649248,
+     "top_quarter_coverage": 0.4836976333507937
+    },
+    {
+     "weighted_unserved": 0.8098174496949276,
+     "total_unserved": 0.8343083813975831,
+     "top_quarter_coverage": 0.4763432752563358
+    },
+    {
+     "weighted_unserved": 0.8164912828450922,
+     "total_unserved": 0.837851456711822,
+     "top_quarter_coverage": 0.4154572808911518
+    },
+    {
+     "weighted_unserved": 0.8105687255440113,
+     "total_unserved": 0.8349566752159233,
+     "top_quarter_coverage": 0.4885301705507931
+    },
+    {
+     "weighted_unserved": 0.8125622574253096,
+     "total_unserved": 0.8366901228115128,
+     "top_quarter_coverage": 0.48368290336462677
+    },
+    {
+     "weighted_unserved": 0.8064085806100121,
+     "total_unserved": 0.8298496724615391,
+     "top_quarter_coverage": 0.44877602695475693
+    },
+    {
+     "weighted_unserved": 0.8020571548385398,
+     "total_unserved": 0.8261140989259512,
+     "top_quarter_coverage": 0.4631009626028348
+    },
+    {
+     "weighted_unserved": 0.8145106376389379,
+     "total_unserved": 0.8378778789777545,
+     "top_quarter_coverage": 0.4688540550891856
+    },
+    {
+     "weighted_unserved": 0.8204468555221381,
+     "total_unserved": 0.843184416643273,
+     "top_quarter_coverage": 0.48684703052289974
+    },
+    {
+     "weighted_unserved": 0.821720717987324,
+     "total_unserved": 0.8471387289496367,
+     "top_quarter_coverage": 0.4797174745650802
+    },
+    {
+     "weighted_unserved": 0.8032137521236102,
+     "total_unserved": 0.8283308515609806,
+     "top_quarter_coverage": 0.5042033022140183
+    },
+    {
+     "weighted_unserved": 0.8190501357055957,
+     "total_unserved": 0.8411688389032512,
+     "top_quarter_coverage": 0.46030659662206447
+    },
+    {
+     "weighted_unserved": 0.8016514093959721,
+     "total_unserved": 0.8265396728812754,
+     "top_quarter_coverage": 0.491411561792354
+    },
+    {
+     "weighted_unserved": 0.810449536897587,
+     "total_unserved": 0.8372947809240869,
+     "top_quarter_coverage": 0.4940755993080963
+    }
+   ],
+   "oasis": [
+    {
+     "weighted_unserved": 0.7994504204363481,
+     "total_unserved": 0.8248057276825698,
+     "top_quarter_coverage": 0.49531488719805583
+    },
+    {
+     "weighted_unserved": 0.8022340074849844,
+     "total_unserved": 0.8270769762776766,
+     "top_quarter_coverage": 0.48245575190943046
+    },
+    {
+     "weighted_unserved": 0.8174059841700756,
+     "total_unserved": 0.841201359534834,
+     "top_quarter_coverage": 0.48952646825063967
+    },
+    {
+     "weighted_unserved": 0.8184788300806725,
+     "total_unserved": 0.8413324110779726,
+     "top_quarter_coverage": 0.4463150502767249
+    },
+    {
+     "weighted_unserved": 0.8150713037696159,
+     "total_unserved": 0.8367095571612657,
+     "top_quarter_coverage": 0.420954664382938
+    },
+    {
+     "weighted_unserved": 0.8239118539112165,
+     "total_unserved": 0.8499236220439597,
+     "top_quarter_coverage": 0.4575800925014633
+    },
+    {
+     "weighted_unserved": 0.820891420966864,
+     "total_unserved": 0.8426064836599719,
+     "top_quarter_coverage": 0.4098918234235533
+    },
+    {
+     "weighted_unserved": 0.7997756789462042,
+     "total_unserved": 0.825030484664215,
+     "top_quarter_coverage": 0.48831418926482084
+    },
+    {
+     "weighted_unserved": 0.8322424043332874,
+     "total_unserved": 0.8515065629189323,
+     "top_quarter_coverage": 0.3456274319801189
+    },
+    {
+     "weighted_unserved": 0.8137638608435722,
+     "total_unserved": 0.8372599186649166,
+     "top_quarter_coverage": 0.44341186100367475
+    },
+    {
+     "weighted_unserved": 0.8280681586456169,
+     "total_unserved": 0.8541990688352707,
+     "top_quarter_coverage": 0.4601927282039475
+    },
+    {
+     "weighted_unserved": 0.7982187968160123,
+     "total_unserved": 0.8232778163835639,
+     "top_quarter_coverage": 0.48716610626671336
+    },
+    {
+     "weighted_unserved": 0.8319098778241404,
+     "total_unserved": 0.8555525375895783,
+     "top_quarter_coverage": 0.42226332598655714
+    },
+    {
+     "weighted_unserved": 0.8264462092353,
+     "total_unserved": 0.8497030571985466,
+     "top_quarter_coverage": 0.4388016685812434
+    },
+    {
+     "weighted_unserved": 0.7909484688862188,
+     "total_unserved": 0.8174385283040364,
+     "top_quarter_coverage": 0.5099199371452448
+    },
+    {
+     "weighted_unserved": 0.8284199258971984,
+     "total_unserved": 0.8528758707446629,
+     "top_quarter_coverage": 0.4661327949873688
+    },
+    {
+     "weighted_unserved": 0.815616320818014,
+     "total_unserved": 0.8390852293351369,
+     "top_quarter_coverage": 0.4641628379032431
+    },
+    {
+     "weighted_unserved": 0.8128045766795995,
+     "total_unserved": 0.836900527405021,
+     "top_quarter_coverage": 0.46168345405517974
+    },
+    {
+     "weighted_unserved": 0.8163794855669941,
+     "total_unserved": 0.837851456711822,
+     "top_quarter_coverage": 0.40710062297738137
+    },
+    {
+     "weighted_unserved": 0.8105884661245872,
+     "total_unserved": 0.8349566752159233,
+     "top_quarter_coverage": 0.47511626429422155
+    },
+    {
+     "weighted_unserved": 0.8123434180467669,
+     "total_unserved": 0.8366901228115128,
+     "top_quarter_coverage": 0.4767152548755166
+    },
+    {
+     "weighted_unserved": 0.8064617850977169,
+     "total_unserved": 0.8298496724615391,
+     "top_quarter_coverage": 0.43656772534549765
+    },
+    {
+     "weighted_unserved": 0.8110404347262712,
+     "total_unserved": 0.8340859453935293,
+     "top_quarter_coverage": 0.4379311566288526
+    },
+    {
+     "weighted_unserved": 0.8104162128126007,
+     "total_unserved": 0.8342244227293658,
+     "top_quarter_coverage": 0.46455068783182385
+    },
+    {
+     "weighted_unserved": 0.8231453990811085,
+     "total_unserved": 0.8455588858895318,
+     "top_quarter_coverage": 0.47231162394079756
+    },
+    {
+     "weighted_unserved": 0.8214659585420278,
+     "total_unserved": 0.8471387289496367,
+     "top_quarter_coverage": 0.4727153154560088
+    },
+    {
+     "weighted_unserved": 0.8028853435024396,
+     "total_unserved": 0.8283308515609806,
+     "top_quarter_coverage": 0.498590756893426
+    },
+    {
+     "weighted_unserved": 0.8187289110352789,
+     "total_unserved": 0.8411688389032512,
+     "top_quarter_coverage": 0.45333602140025187
+    },
+    {
+     "weighted_unserved": 0.8014013540472468,
+     "total_unserved": 0.8265396728812754,
+     "top_quarter_coverage": 0.4844249962192442
+    },
+    {
+     "weighted_unserved": 0.8101741706233094,
+     "total_unserved": 0.8372947809240869,
+     "top_quarter_coverage": 0.48705097194891767
+    }
+   ]
+  }
+ }
+]

@@ -39,6 +39,7 @@ class Result:
     objective: float  # planning objective, from score_plan
     status: str  # solver status, or "rule" for the two simple strategies
     seconds: float
+    tie_break: str = "rule"
 
 
 def apply_update(sites, remaining_blocks, closed=(), capacity_factor=None):
@@ -144,17 +145,17 @@ def replan(old, setup, time_limit_seconds=60):
                      setup.distance_limit, old, setup.change_limit, time_limit_seconds)
         if plan.active is None:
             raise RuntimeError(f"Oasis found no plan: {plan.status}")
-        return plan.active, plan.status
+        return plan.active, plan.status, plan.tie_break_status
 
     results = {}
-    for name, run in (("keep_old", lambda: (keep_old(old, setup), "rule")),
-                      ("greedy", lambda: (greedy_repair(old, setup), "rule")),
+    for name, run in (("keep_old", lambda: (keep_old(old, setup), "rule", "rule")),
+                      ("greedy", lambda: (greedy_repair(old, setup), "rule", "rule")),
                       ("oasis", oasis)):
         start = time.perf_counter()
-        active, status = run()
+        active, status, tie_break = run()
         seconds = time.perf_counter() - start
         results[name] = Result(active, (active ^ set(old)) - forced_closed(setup),
-                               planning_objective(active, setup), status, seconds)
+                               planning_objective(active, setup), status, seconds, tie_break)
     return results
 
 
