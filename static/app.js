@@ -231,8 +231,8 @@ function renderCard(c) {
     el("div", { class: "row" },
       el("button", { class: "primary", "data-off": asking ? "yes" : "no", disabled: asking, "aria-label": `Approve update ${c.id}`, onclick: () => decide("approve", `Update ${c.id} approved. The plan has not changed yet.`) }, "Approve"),
       el("button", { "aria-label": `Reject update ${c.id}`, onclick: () => decide("reject", `Update ${c.id} rejected.`) }, "Reject")),
-    passedChecks(c),
-    asking ? el("p", { class: "soft" }, "Answer the question before approving.") : null);
+    asking ? el("p", { class: "soft" }, c.questions.some((q) => q.about === "quote") ? "This update cannot be approved." : "To turn on Approve, answer the questions above and save.") : null,
+    passedChecks(c));
 }
 
 function renderCards() {

@@ -524,3 +524,18 @@ def test_new_hours_that_miss_the_usual_hours_are_asked_about():
     assert desk.answer(r.id, start_time="18:00", end_time="21:00") == []
     desk.approve(r.id)
     assert blocks(desk, r.site_id) == ["7-9"]
+
+
+def test_a_problem_without_a_stated_effect_asks_what_it_means_for_the_site():
+    """A broken AC does not always close a site, so the planner decides."""
+    quote = "logan librarys ac was broken"
+    desk = desk_reading([update("logan librarys", quote, None)])
+    [r] = desk.submit(quote)
+    change, time = desk.questions(r)
+    assert (change.about, time.about) == ("change", "time")
+    assert "does not say what this means for Logan Library" in change.text and "closed" in change.text
+    with pytest.raises(NeedsAnswer):
+        desk.approve(r.id)
+    assert desk.answer(r.id, change_type="closed", start_time=None, end_time=None) == []
+    desk.approve(r.id)
+    assert blocks(desk, "logan-library") == ["9-12"]

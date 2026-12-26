@@ -222,8 +222,9 @@ class UpdateDesk:
                                           "Reject this and send that part again as its own message."))
         asks += self._check_site(record)
         if p.change_type is None:
-            asks.append(Question("change", f"What changed at {p.site_text}: closed, less capacity, "
-                                           "fewer staff, new hours, or reopened?"))
+            site = self.name(record.site_id) if record.site_id else p.site_text
+            asks.append(Question("change", f"The message does not say what this means for {site}. Is it closed, or still "
+                                           "open with less capacity, fewer staff or new hours?"))
         elif "change_type" not in record.answered and self._contradicts(p):
             asks.append(Question("change", f"The quote “{p.quote}” does not seem to say {p.site_text} is "
                                            f"{p.change_type.replace('_', ' ')}. What changed there?"))
