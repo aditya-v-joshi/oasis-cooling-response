@@ -189,6 +189,5 @@ dialog::backdrop { background: rgb(12 27 72 / .7); }
   .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: end; } .bars .track { grid-column: 1 / -1; grid-row: 2; }
   .axis { display: block; }
   .stats { grid-template-columns: 1fr 1fr; } .stats li:last-child { grid-column: 1 / -1; border-left: 0; border-top: var(--line); }
-  #map .leaflet-tooltip.change { display: none; } /* no room; the results list names each site */
 }
 @media (max-width: 380px) { .logo { font-size: 1.5rem; } #steps li { padding: 0 .5rem; gap: .35rem; } }

@@ -61,6 +61,10 @@ async function act(working, path, body, done) {
     return false;
   } finally { lock(); }
 }
+/* After an action, go to the part of the page it changed. */
+function jump(section, focus, block = "start") {
+  focus.focus({ preventScroll: true }); section.scrollIntoView({ block });
+}
 function lock() {
   document.querySelectorAll("#work button, #sample").forEach((b) => { b.disabled = busy || b.dataset.off === "yes"; });
 }
@@ -89,14 +93,13 @@ function sitePopup(s) {
     blocks.map((b) => `${b.name}: ${b.open ? b.room + " places" : "closed"}`).join("; "), el("br"),
     el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`));
 }
-/* Sites the last re-plan changed get a larger symbol, a yellow ring and a name label. */
-const CHANGED = { opened: "Opened", closed_by_choice: "Closed", forced_closed: "Closed by update" };
-const wasChanged = (s) => state.result && Object.keys(CHANGED).some((k) => state.result[k].includes(s.id));
+/* Sites the last re-plan changed get a larger symbol. */
+const wasChanged = (s) => state.result && ["opened", "closed_by_choice", "forced_closed"].some((k) => state.result[k].includes(s.id));
 function drawSites() {
   if (!map) return;
   const height = map.getSize().y;
   map.invalidateSize({ pan: false });
-  if (map.getSize().y !== height) map.fitBounds(city, { padding: [4, 4] }); // the legend grew, so keep the whole city in view
+  if (map.getSize().y !== height) map.fitBounds(city, { padding: [4, 4], animate: false }); // the legend grew, so keep the whole city in view
   Object.values(markers).forEach((m) => m.remove());
   markers = {};
   const order = ["not_used", "open", "forced_closed", "closed_by_choice", "opened"];
@@ -104,9 +107,10 @@ function drawSites() {
     const node = symbol(s.status), changed = wasChanged(s);
     if (changed) node.classList.add("changed");
     const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
-    const m = L.marker([s.lat, s.lon], { icon, title: `${s.name}: ${STATUS[s.status][1]}`, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
+    const m = L.marker([s.lat, s.lon], { icon, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
     m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
-    if (changed && CHANGED[s.status]) m.bindTooltip(`${CHANGED[s.status]}: ${s.name}`, { permanent: true, className: "change", direction: "right", offset: [20, 0], opacity: 1 });
+    m.bindTooltip(`${s.name}: ${STATUS[s.status][1]}`, { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
+    m.on("popupopen", () => m.closeTooltip());
     markers[s.id] = m;
   }
 }
@@ -154,7 +158,7 @@ function questionBox(c) {
     if (await act("Checking your answer…", `/api/updates/${c.id}/answer`, body, () => {
       const left = state.cards.find((x) => x.id === c.id).questions.length;
       return left ? `Update ${c.id} still has ${left} question${left > 1 ? "s" : ""}.` : `Update ${c.id} passed every check and is ready to approve.`;
-    })) $(`card-${c.id}`).focus();
+    })) { const card = $(`card-${c.id}`); jump(card.closest(".card"), card, "nearest"); }
   };
   const submit = (event) => {
     event.preventDefault();
@@ -205,7 +209,8 @@ function renderCard(c) {
   const decide = async (verb, done) => {
     if (await act(`Saving…`, `/api/updates/${c.id}/${verb}`, {}, done)) {
       const next = state.cards.find((x) => x.status === "pending");
-      (next ? $(`card-${next.id}`) : state.can_replan ? $("replan") : $("review-title")).focus();
+      if (next) { const card = $(`card-${next.id}`); jump(card.closest(".card"), card, "nearest"); }
+      else jump($("replan-area"), state.can_replan ? $("replan") : $("plan-title")); // everything is decided
     }
   };
   return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title, facts(c),
@@ -253,7 +258,7 @@ const term = (word, meaning) => el("p", { class: "term" }, el("strong", {}, `${w
 
 function renderResult() {
   const r = state.result;
-  $("results").hidden = !r;
+  $("results").hidden = !r || state.can_replan; // a newer approved update makes the last result out of date
   if (!r) return;
   const { keep_old: keep, greedy, oasis } = r.strategies;
   const names = { keep_old: "Keep old plan", greedy: "Greedy repair", oasis: "Oasis" };
@@ -307,11 +312,11 @@ function render() {
   $("history").replaceChildren(...(state.history.length ? state.history.map((e) => el("li", {}, plain(e.text))) : [el("p", {}, "Nothing has happened yet.")]));
   $("replan").dataset.off = state.can_replan ? "no" : "yes";
   const waiting = state.cards.filter((c) => c.status === "pending").length, started = state.cards.length > 0 || state.skipped.length > 0;
-  $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started; $("replan").hidden = Boolean(state.result) && !state.can_replan;
-  const step = waiting ? 1 : state.can_replan || state.result ? 2 : 0;
+  $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started; $("replan").hidden = !state.can_replan && !waiting;
+  const step = waiting ? 1 : state.cards.length ? 2 : 0;
   [...$("steps").children].forEach((li, i) => i === step ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
   $("replan-help").textContent = state.can_replan ? `Your approved updates are ready.${waiting ? ` ${waiting} more still need${waiting > 1 ? "" : "s"} your decision and will not be used.` : ""}`
-    : state.result ? "The plan is up to date." : "Approve a change first.";
+    : state.result ? "The plan is up to date." : waiting || !started ? "Approve a change first." : "No approved changes, so the plan stays the same.";
   lock();
 }
 
@@ -323,19 +328,19 @@ async function read(text) {
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
     const found = state.cards.length - before;
     return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
-  })) { (state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")).focus({ preventScroll: true }); $("review").scrollIntoView({ block: "start" }); }
+  })) { jump($("review"), state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")); }
 }
 $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
 $("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); read(setup.sample); });
-$("own").addEventListener("click", () => { $("paste").scrollIntoView({ block: "start" }); $("message").focus({ preventScroll: true }); });
+$("own").addEventListener("click", () => jump($("paste"), $("message")));
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) { $("results-title").focus({ preventScroll: true }); $("replan-area").scrollIntoView({ block: "start" }); }
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) jump($("replan-area"), $("results-title"));
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {
   if ($("reset-dialog").returnValue !== "reset") return;
-  if (await act("Resetting…", "/api/reset", {}, "Back to the original plan.")) { $("message").value = ""; countLetters(); $("message").focus(); }
+  if (await act("Resetting…", "/api/reset", {}, "Back to the original plan.")) { $("message").value = ""; countLetters(); jump($("paste"), $("message")); }
 });
 $("error-close").addEventListener("click", () => showError(""));
 $("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.checked ? farLayer.addTo(map) : farLayer.remove(); });
