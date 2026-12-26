@@ -272,7 +272,7 @@ $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
 $("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); say("Sample message loaded. Choose Read message."); $("send").focus(); });
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take about 10 seconds…", "/api/replan", {}, "New plan ready. Changed sites are ringed on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready. Changed sites are ringed on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {

@@ -6,6 +6,11 @@ Oasis turns messy field updates into verified changes, then finds the least disr
 Philadelphia neighborhoods covered during a heat emergency. It is a student project for ForgeHacks December 2026
 (AI for Social Good), designed for an emergency planner, not for residents looking for a cooling site.
 
+**[Try the live demo](https://oasis-cooling-response-production.up.railway.app)**: choose "Load sample message", then
+"Read message".
+
+![The Oasis dashboard after a simulated re-plan: a map of Philadelphia with changed cooling sites ringed in yellow, beside the message box and approved updates](docs/dashboard.jpg)
+
 ## The problem
 
 During a heat emergency, cities open cooling sites. Then things change: an air conditioner breaks, staff do not
