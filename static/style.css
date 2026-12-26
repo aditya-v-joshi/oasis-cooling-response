@@ -237,3 +237,7 @@ dialog::backdrop { background: rgb(12 27 72 / .7); }
   .reader { position: static; } /* the longer backup label needs its own line */
   #error { flex-wrap: wrap; } #error p { flex: 1 0 100%; }
 }
+@media (min-width: 901px) { /* the whole first screen fits the window: the headline shrinks when the window is short */
+  h1 { font-size: clamp(3rem, min(7vw, 34vh - 10rem), 8rem); }
+  .hero { padding-block: 1.25rem; gap: 1.25rem var(--edge); } #map { min-height: 16rem; }
+}
