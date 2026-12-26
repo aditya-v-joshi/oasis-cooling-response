@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C1B48'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='%2362A7EA' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="preload" href="/static/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/static/fonts/DMSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -14,9 +15,9 @@
 <header>
   <p class="logo">OASIS</p>
   <ol id="steps" aria-label="Three steps">
-    <li aria-current="step"><b>1</b> <span>Paste a message</span></li>
-    <li><b>2</b> <span>Check the changes</span></li>
-    <li><b>3</b> <span>Get a new plan</span></li>
+    <li><a href="#paste" aria-current="step"><b>1</b> <span>Paste a message</span></a></li>
+    <li><a href="#review"><b>2</b> <span>Check the changes</span></a></li>
+    <li><a href="#replan-area"><b>3</b> <span>Get a new plan</span></a></li>
   </ol>
 </header>
 <p class="notice">Simulated scenario. Not for real emergency use.</p>
@@ -32,9 +33,9 @@
       <div class="row"><button type="button" class="primary" id="sample" disabled>Try a sample message</button><button type="button" id="own">Write my own</button></div>
     </div>
     <ul class="stats" aria-label="The data behind Oasis">
-      <li><b id="stat-sites">…</b> candidate sites</li>
-      <li><b id="stat-tracts">…</b> census tracts</li>
-      <li><b id="stat-far">…</b> of residents live in tracts whose center is over a mile from a site</li>
+      <li><b id="stat-sites"></b> candidate sites</li>
+      <li><b id="stat-tracts"></b> census tracts</li>
+      <li><b id="stat-far"></b> of residents live in tracts whose center is over a mile from a site</li>
     </ul>
     <section id="map-area" aria-labelledby="map-title">
       <h2 id="map-title">Today's cooling plan, simulated weekday</h2>
@@ -55,13 +56,16 @@
       <h2 id="paste-title"><b>1</b> Paste a message</h2>
       <form id="message-form">
         <label for="message">Message from the field</label>
-        <textarea id="message" rows="4" maxlength="1000" aria-describedby="message-help"></textarea>
+        <textarea id="message" rows="4" maxlength="1000" aria-describedby="message-help" placeholder="Example: Logan Library is closing at 3pm. Haddington is at half capacity until 7."></textarea>
         <p id="message-help">Sent to an AI service, so leave out personal details. <span id="count">0</span> of 1,000 characters.</p>
         <div class="row"><button class="primary" id="send">Read message</button></div>
       </form>
     </section>
     <section class="step quiet" id="review" aria-labelledby="review-title">
-      <h2 id="review-title" tabindex="-1"><b>2</b> Check the changes</h2>
+      <div class="side">
+        <h2 id="review-title" tabindex="-1"><b>2</b> Check the changes</h2>
+        <p id="review-note" hidden></p>
+      </div>
       <div>
         <div id="skipped"></div>
         <div id="cards"></div>
@@ -83,7 +87,7 @@
     </section>
   </div>
 
-  <section class="step" aria-labelledby="more-title">
+  <section class="step more" aria-labelledby="more-title">
     <h2 id="more-title">Behind the plan</h2>
     <div>
       <p>Demand, capacity and staffing are simulated planning values, not city data.</p>

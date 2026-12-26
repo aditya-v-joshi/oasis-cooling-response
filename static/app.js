@@ -79,7 +79,7 @@ function drawMap(tracts) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
   const layer = L.geoJSON(tracts, {
     style: (f) => ({ color: "#0C1B48", weight: 0.5, opacity: 0.45, fillOpacity: 0.9, fillColor: f.properties.level == null ? "#ECE6DC" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
-    onEachFeature: (f, l) => l.bindPopup(() => {
+    onEachFeature: (f, l) => l.on({ mouseover: () => l.setStyle({ weight: 2.5, opacity: 1 }), mouseout: () => layer.resetStyle(l) }).bindPopup(() => {
       const p = f.properties;
       return el("div", {}, el("strong", {}, `Census tract ${p.tract}`), el("br"), `Residents: ${p.population.toLocaleString()}`, el("br"),
         p.score == null ? "No vulnerability score" : `Vulnerability score: ${p.score.toFixed(2)} (fifth ${p.level + 1} of 5)`,
@@ -237,7 +237,7 @@ function renderCard(c) {
 
 function renderCards() {
   $("cards").replaceChildren(...(state.cards.length ? [...state.cards].sort((a, b) => (b.status === "pending") - (a.status === "pending") || a.id - b.id).map(renderCard)
-    : [el("p", {}, "Nothing to check yet.")]));
+    : [el("p", {}, "Nothing to check yet. Read a message, and each update in it will appear here for you to approve or reject.")]));
   packCards(); $("cards").querySelectorAll(".card").forEach((card) => cardSizes.observe(card));
   $("skipped").replaceChildren(...state.skipped.map((text) => el("div", { class: "skipped" }, el("p", {}, el("strong", {}, "This part was not turned into an update: "), `“${text}”`),
     el("div", { class: "row" }, el("button", { type: "button", onclick: () => read(text) }, "Read this part on its own")))));
@@ -418,7 +418,14 @@ function render() {
   const waiting = state.cards.filter((c) => c.status === "pending").length, started = state.cards.length > 0 || state.skipped.length > 0;
   $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started; $("replan").hidden = !state.can_replan && !waiting;
   const step = waiting ? 1 : state.cards.length ? 2 : 0;
-  [...$("steps").children].forEach((li, i) => i === step ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
+  const done = [started, state.cards.length > 0 && !waiting, planShown()];
+  $("steps").querySelectorAll("a").forEach((a, i) => {
+    i === step ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current");
+    a.classList.toggle("done", done[i] && i !== step);
+    if (done[i] && i !== step) a.setAttribute("aria-description", "Done"); else a.removeAttribute("aria-description");
+  });
+  $("review-note").hidden = !waiting;
+  $("review-note").textContent = `${waiting} of ${state.cards.length} still need${waiting === 1 ? "s" : ""} your decision. The plan changes only after you approve.`;
   $("replan-help").textContent = state.can_replan ? `Your approved updates are ready.${waiting ? ` ${waiting} more still need${waiting > 1 ? "" : "s"} your decision and will not be used.` : ""}`
     : state.result ? "The plan is up to date." : waiting || !started ? "Approve a change first." : "No approved changes, so the plan stays the same.";
   lock();
@@ -472,5 +479,5 @@ $("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.check
     $("stat-sites").textContent = state.sites.length; $("stat-tracts").textContent = all.length;
     $("stat-far").textContent = `${Math.round(100 * people(all.filter((f) => f.properties.no_site_near)) / people(all))}%`;
     renderAssumptions(); render(); say("");
-  } catch (error) { say(""); showError(error.message); }
+  } catch (error) { say(""); showError(error.message); if (!$("stat-far").textContent) document.querySelector(".stats").hidden = true; } // no empty number boxes
 })();
