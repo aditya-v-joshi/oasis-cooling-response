@@ -11,19 +11,21 @@
 <body>
 <a class="skip" href="#work">Skip to field updates</a>
 <p class="notice"><strong>Simulated scenario. Not for real emergency use.</strong></p>
-<header>
-  <div>
+<header><div class="bar">
+  <div class="brand">
     <h1>Oasis</h1>
-    <p class="audience">For emergency planners coordinating cooling sites during a heat emergency.</p>
-    <p>Turn field updates into a checked re-plan of Philadelphia’s cooling sites.</p>
+    <div>
+      <p class="purpose">Turn field updates into a checked re-plan of Philadelphia’s cooling sites.</p>
+      <p class="small">For emergency planners coordinating cooling sites during a heat emergency.</p>
+    </div>
   </div>
   <div class="clock">
-    <p id="clock-label">A simulated weekday. It is now <strong>12 noon</strong>.</p>
+    <p id="clock-label" class="small">A simulated weekday. It is now <strong>12 noon</strong>.</p>
     <ol class="day" aria-label="Time blocks today">
       <li class="past">9–12<span>over</span></li><li class="current">12–4<span>now</span></li><li>4–7<span>later</span></li><li>7–9<span>later</span></li>
     </ol>
   </div>
-</header>
+</div></header>
 <div id="status" role="status" aria-live="polite"></div>
 <div id="error" role="alert" hidden><p></p><button type="button" id="error-close">Dismiss</button></div>
 
@@ -38,9 +40,11 @@
       </div>
       <div>
         <h3>Tract heat vulnerability, 2017–2019</h3>
-        <ul class="tracts">
-          <li><i class="t0"></i>Lowest fifth</li><li><i class="t1"></i>Second</li><li><i class="t2"></i>Middle</li>
-          <li><i class="t3"></i>Fourth</li><li><i class="t4"></i>Highest fifth</li><li><i class="tn"></i>No score</li>
+        <ul class="ramp" aria-label="Fifths, from lowest to highest">
+          <li><i class="t0"></i>Lowest</li><li><i class="t1"></i>2nd</li><li><i class="t2"></i>3rd</li><li><i class="t3"></i>4th</li><li><i class="t4"></i>Highest</li>
+        </ul>
+        <ul>
+          <li><i class="tn"></i>No score</li>
           <li><i class="hatch"></i>No candidate site within 1 mile</li>
         </ul>
         <label class="toggle"><input type="checkbox" id="far-toggle" checked> Show tracts with no site within 1 mile</label>
@@ -59,7 +63,7 @@
       <h2 id="paste-title">1. Paste a field update</h2>
       <form id="message-form">
         <label for="message">Message from the field</label>
-        <textarea id="message" rows="4" maxlength="1000" aria-describedby="message-help"></textarea>
+        <textarea id="message" rows="3" maxlength="1000" aria-describedby="message-help"></textarea>
         <p id="message-help" class="small"><span id="count">0</span> of 1,000 characters. The text is sent to an AI service, so do not include personal details.</p>
         <div class="row"><button class="primary" id="send">Read message</button><button type="button" id="sample">Load sample message</button></div>
       </form>
@@ -83,8 +87,8 @@
 
   <section class="half" aria-labelledby="history-title"><h2 id="history-title">Event history</h2><ol id="history"></ol></section>
   <section class="half" aria-labelledby="assume-title"><h2 id="assume-title">Assumptions</h2>
-    <p>These numbers were chosen by the project. <strong>They are simulated planning values, not city data.</strong></p>
-    <dl id="assumptions"></dl></section>
+    <p><strong>These are simulated planning values chosen by the project, not city data.</strong></p>
+    <details><summary>Show every value and its reason</summary><dl id="assumptions"></dl></details></section>
 </main>
 <footer>
   <p>Heat vulnerability: City of Philadelphia, covers 2017–2019. Population: 2015–2019 ACS 5-year. Sites: city heat emergency page, July 2026. Distances are straight-line estimates from tract centers. Built with AI coding tools. Related work: <a href="https://github.com/Phoenix275/HeatSafeNet">HeatSafeNet</a>.</p>
@@ -95,7 +99,7 @@
   <p>This clears your updates, history and new plan, and goes back to the original plan. Other visitors are not affected.</p>
   <form method="dialog" class="row"><button value="cancel" autofocus>Keep my work</button><button value="reset" class="primary">Reset</button></form>
 </dialog>
-<svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1b2a33" stroke-width="2.2"/></pattern></defs></svg>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3d2f27" stroke-width="1.4"/></pattern></defs></svg>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/static/app.js"></script>
 </body>

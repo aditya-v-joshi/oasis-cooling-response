@@ -30,7 +30,12 @@ const percent = (n) => (100 * n).toFixed(1) + "%";
 const siteName = (id) => state.sites.find((s) => s.id === id).name;
 const symbol = (status) => el("span", { class: `sym ${status}`, "aria-hidden": "true" }, STATUS[status][0]);
 
-function say(text, working = false) { $("status").textContent = text; $("status").classList.toggle("busy", working); }
+let sayTimer;
+function say(text, working = false) { // a finished message leaves after a while; the page itself shows the same result
+  clearTimeout(sayTimer);
+  $("status").textContent = text; $("status").classList.toggle("busy", working);
+  if (text && !working) sayTimer = setTimeout(() => say(""), 6000);
+}
 function showError(text) { $("error").querySelector("p").textContent = text; $("error").hidden = !text; }
 
 async function call(path, body, method = "POST") {
@@ -66,7 +71,7 @@ function drawMap(tracts) {
   map = L.map("map", { scrollWheelZoom: false });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
   const layer = L.geoJSON(tracts, {
-    style: (f) => ({ color: "#6d5a4c", weight: 0.7, fillOpacity: 0.78, fillColor: f.properties.level == null ? "#dcdfe0" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
+    style: (f) => ({ color: "#7d6a5c", weight: 0.5, opacity: 0.6, fillOpacity: 0.75, fillColor: f.properties.level == null ? "#dcdfe0" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
     onEachFeature: (f, l) => l.bindPopup(() => {
       const p = f.properties;
       return el("div", {}, el("strong", {}, `Census tract ${p.tract}`), el("br"), `Residents: ${p.population.toLocaleString()}`, el("br"),
@@ -74,7 +79,7 @@ function drawMap(tracts) {
         ...(p.no_site_near ? [el("br"), "No candidate site within 1 mile"] : []));
     }),
   }).addTo(map);
-  farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { color: "#1b2a33", weight: 0.8, fillColor: "url(#hatch)", fillOpacity: 0.42 } }).addTo(map);
+  farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { stroke: false, fillColor: "url(#hatch)", fillOpacity: 0.4 } }).addTo(map);
   map.fitBounds(layer.getBounds(), { padding: [4, 4] });
 }
 function sitePopup(s) {
@@ -83,21 +88,21 @@ function sitePopup(s) {
     blocks.map((b) => `${b.name}: ${b.open ? b.room + " places" : "closed"}`).join("; "), el("br"),
     el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`));
 }
-/* Sites the last re-plan changed get a yellow ring. */
-function ringed(s) {
-  const node = symbol(s.status);
-  if (state.result && ["opened", "closed_by_choice", "forced_closed"].some((k) => state.result[k].includes(s.id))) node.classList.add("ring");
-  return node;
-}
+/* Sites the last re-plan changed get a larger symbol, a yellow ring and a name label. */
+const CHANGED = { opened: "Opened", closed_by_choice: "Closed", forced_closed: "Forced closed" };
+const wasChanged = (s) => state.result && Object.keys(CHANGED).some((k) => state.result[k].includes(s.id));
 function drawSites() {
   if (!map) return;
   Object.values(markers).forEach((m) => m.remove());
   markers = {};
   const order = ["not_used", "open", "forced_closed", "closed_by_choice", "opened"];
   for (const s of [...state.sites].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))) {
-    const icon = L.divIcon({ className: "", html: ringed(s), iconSize: [24, 24] });
+    const node = symbol(s.status), changed = wasChanged(s);
+    if (changed) node.classList.add("changed");
+    const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
     const m = L.marker([s.lat, s.lon], { icon, title: `${s.name}: ${STATUS[s.status][1]}`, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
     m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
+    if (changed && CHANGED[s.status]) m.bindTooltip(`${CHANGED[s.status]}: ${s.name}`, { permanent: true, className: "change", direction: "right", offset: [22, 0], opacity: 1 });
     markers[s.id] = m;
   }
 }
@@ -157,7 +162,8 @@ function questionBox(c) {
     if (body.site_id === "" || body.change_type === "" || ("amount" in body && body.amount === null)) return showError(`Update ${c.id}: please fill in every answer first.`);
     send(body);
   };
-  return el("form", { class: "ask", onsubmit: submit, id: id("ask") }, ...c.questions.map((q) => el("p", {}, plain(q.text))),
+  return el("form", { class: "ask", onsubmit: submit, id: id("ask") },
+    el("ul", { class: "failed", "aria-label": "Checks not passed" }, ...c.checks.filter((k) => !k.passed).map(checkLine)), ...c.questions.map((q) => el("p", {}, plain(q.text))),
     fields.length ? el("div", { class: "fields" }, ...fields) : null,
     el("div", { class: "row" },
       fields.length ? el("button", {}, "Save answer") : null,
@@ -165,26 +171,46 @@ function questionBox(c) {
     !fields.length && !c.can_replace_earlier ? el("p", { class: "small" }, about.has("conflict") ? "Reject the update that is wrong." : "Reject this update to continue.") : null);
 }
 
+/* The site, change and time as separate facts. The server decides when a time is not confirmed. */
+function facts(c) {
+  const unit = c.amount != null && UNITS[c.change_type]?.[c.amount_unit];
+  const change = !c.change_type ? "Not clear" : CHANGES[c.change_type] + (unit ? `: ${c.amount}${unit.startsWith("%") ? "" : " "}${unit}` : "");
+  const at = (t, otherwise) => t ? clock(t) : otherwise;
+  const time = c.summary.endsWith("time not confirmed") ? null
+    : c.change_type === "hours_changed" ? `Open ${at(c.start_time, "usual opening")} to ${at(c.end_time, "usual closing")}`
+    : c.change_type === "reopened" ? `From ${clock(c.start_time || state.time)}`
+    : `${clock(c.start_time || state.time)} to ${at(c.end_time, "end of day")}`;
+  const fact = (label, value, open) => el("div", {}, el("dt", {}, label), el("dd", { class: open ? "open" : null }, value));
+  return el("dl", { class: "facts" }, fact("Change", change, !c.change_type), fact("Time", time || "Not confirmed", !time));
+}
+/* Passed checks fold away. Anything else stays in view, next to its question. */
+function checkLine(k) {
+  return el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`);
+}
+function passedChecks(c) {
+  const passed = c.checks.filter((k) => k.passed);
+  return passed.length ? el("details", { class: "checks" }, el("summary", {}, `${passed.length} check${passed.length > 1 ? "s" : ""} passed`), el("ul", {}, ...passed.map(checkLine))) : null;
+}
+
 function renderCard(c) {
   const pending = c.status === "pending", asking = c.questions.length > 0;
-  const title = el("h3", { id: `card-${c.id}`, tabindex: "-1" }, `Update ${c.id}. ${plain(c.summary)}`);
-  if (!pending) return el("article", { class: "card done", "aria-labelledby": `card-${c.id}` }, title, el("p", { class: "tag" }, { approved: "✓ Approved", rejected: "× Rejected", superseded: "Replaced by a later update" }[c.status]));
+  const title = el("h3", { id: `card-${c.id}`, tabindex: "-1" }, el("span", {}, `Update ${c.id} `), c.site_id ? siteName(c.site_id) : `“${c.site_text}”`);
+  if (!pending) return el("article", { class: "card done", "aria-labelledby": `card-${c.id}` }, title, el("p", {}, plain(c.summary.slice(c.summary.indexOf(": ") + 2)).replace(/^./, (x) => x.toUpperCase())), el("p", { class: "tag" }, { approved: "✓ Approved", rejected: "× Rejected", superseded: "Replaced by a later update" }[c.status]));
   const decide = async (verb, done) => {
     if (await act(`Saving…`, `/api/updates/${c.id}/${verb}`, {}, done)) {
       const next = state.cards.find((x) => x.status === "pending");
       (next ? $(`card-${next.id}`) : state.can_replan ? $("replan") : $("review-title")).focus();
     }
   };
-  return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title,
-    el("p", { class: "tag" }, `Read by ${c.source}`),
+  return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title, facts(c),
     c.backup_reader ? el("p", { class: "backup" }, "⚠ The AI was not available, so the simpler backup keyword parser read this message. Please check it carefully.") : null,
     quoted(c.message, c.quote_parts),
-    el("ul", { class: "checks", "aria-label": "Checks" }, ...c.checks.map((k) => el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`))),
     asking ? questionBox(c) : null,
+    passedChecks(c),
     el("div", { class: "row" },
       el("button", { class: "primary", "data-off": asking ? "yes" : "no", disabled: asking, "aria-label": `Approve update ${c.id}`, onclick: () => decide("approve", `Update ${c.id} approved. The plan has not changed yet.`) }, "Approve"),
       el("button", { "aria-label": `Reject update ${c.id}`, onclick: () => decide("reject", `Update ${c.id} rejected.`) }, "Reject")),
-    asking ? el("p", { class: "small" }, "Answer the question before approving.") : null);
+    el("p", { class: "small" }, `${asking ? "Answer the question before approving. " : ""}Read by ${c.source}.`));
 }
 
 function renderCards() {
@@ -226,17 +252,24 @@ function renderResult() {
     const what = name !== "oasis" ? { better: "Oasis is better", worse: "Oasis is worse", tie: "Tie with Oasis" }[r.against[name][key]] : null;
     return el("td", {}, show(key, r.strategies[name][key]), what ? el("small", {}, what) : null);
   };
-  const stage = (label, m) => el("div", {}, label, el("strong", {}, percent(m.weighted_unserved)), `of vulnerability-weighted need unserved. ${m.sites_open} sites running.`);
+  const bar = (kind, label, m) => el("li", { class: kind }, el("span", { class: "name" }, label, el("small", {}, `${m.sites_open} sites running`)),
+    el("span", { class: "track", "aria-hidden": "true" }, el("i", { style: `width:${100 * m.weighted_unserved}%` })), el("span", { class: "value" }, percent(m.weighted_unserved)));
+  const greedy = r.strategies.greedy, against = r.against.greedy.weighted_unserved;
   $("result-body").replaceChildren(
     el("p", { class: "verdict" }, verdict(r)),
-    el("div", { class: "flow" }, stage("Before the updates", r.before), stage("After, if nothing changes", keep), stage("After re-planning with Oasis", oasis)),
-    el("p", {}, `The solver’s answer is ${r.status === "optimal" ? "proven optimal under these assumptions" : "valid but not proven optimal"} (${r.seconds.toFixed(1)} seconds). It used ${r.changes_used} of ${r.change_limit} allowed site changes. Forced closures do not count.`),
-    el("div", { class: "changes", style: "margin-top:1rem" }, siteGroup("opened", "Opened", r.opened), siteGroup("closed_by_choice", "Closed by the re-plan", r.closed_by_choice), siteGroup("forced_closed", "Forced closed", r.forced_closed)),
+    el("figure", { class: "bars" },
+      el("figcaption", {}, el("strong", {}, "Need unserved, lower is better"), el("span", { class: "small" }, "Share of vulnerability-weighted need, noon to 9 PM, expected conditions. Simulated.")),
+      el("ul", {}, bar("before", "Before the updates", r.before), bar("keep", "Old plan, after the updates", keep), bar("oasis", "Oasis, after the updates", oasis)),
+      el("div", { class: "axis", "aria-hidden": "true" }, el("div", {}, ...[0, 25, 50, 75, 100].map((n) => el("span", { style: `left:${n}%` }, `${n}%`))))),
+    el("p", { class: "tie" }, el("strong", {}, { tie: "Tie with greedy repair. ", better: "Better than greedy repair. ", worse: "Worse than greedy repair. " }[against]),
+      `The simpler greedy method leaves ${percent(greedy.weighted_unserved)} unserved${r.same_plan_as_greedy ? " and chose the same sites" : ""}.`),
+    el("div", { class: "changes" }, siteGroup("opened", "Opened", r.opened), siteGroup("closed_by_choice", "Closed by the re-plan", r.closed_by_choice), siteGroup("forced_closed", "Forced closed", r.forced_closed)),
+    el("p", { class: "small solver" }, `The solver’s answer is ${r.status === "optimal" ? "proven optimal under these assumptions" : "valid but not proven optimal"} (${r.seconds.toFixed(1)} seconds). It used ${r.changes_used} of ${r.change_limit} allowed site changes. Forced closures do not count.`),
     el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Comparison table" }, el("table", {}, el("caption", {}, "Three ways to respond to the same updates, noon to 9 PM (simulated)"),
-      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Strategy"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", { class: "small", style: "display:block;font-weight:400" }, hint))), el("th", { scope: "col" }, "Sites changed"))),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Strategy"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", {}, hint))), el("th", { scope: "col" }, "Sites changed"))),
       el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)))))),
     ),
-    el("p", { class: "small", style: "margin-top:.6rem" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because about 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate site, and capacity is limited."));
+    el("p", { class: "small" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because about 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate site, and capacity is limited."));
 }
 
 function renderAssumptions() {
@@ -271,7 +304,7 @@ $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
 $("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); say("Sample message loaded. Choose Read message."); $("send").focus(); });
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready. Changed sites are ringed on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready. Changed sites are marked on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {
