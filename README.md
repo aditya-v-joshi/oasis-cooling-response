@@ -1,24 +1,83 @@
 # Oasis
 
-Oasis turns messy field updates into verified changes, then finds the least disruptive way to keep
-vulnerable Philadelphia neighborhoods covered during a heat emergency. It is a student project for an
-emergency planner to look at, **not for real emergency use**. Demand, capacity, staffing and disruptions
-are all simulated.
+**Simulated scenario. Not for real emergency use.**
 
-This project was built with Claude Code, an AI coding tool.
+Oasis turns messy field updates into verified changes, then finds the least disruptive way to keep vulnerable
+Philadelphia neighborhoods covered during a heat emergency. It is a student project for ForgeHacks December 2026
+(AI for Social Good), designed for an emergency planner, not for residents looking for a cooling site.
 
-## Run it on your computer
+## The problem
 
-With Python 3.12, from the project folder:
+During a heat emergency, cities open cooling sites. Then things change: an air conditioner breaks, staff do not
+arrive, a site closes early. That news often comes as informal messages. A planner has to work out what each message
+means, whether it is clear enough to act on, and which few changes would best protect the people most at risk.
 
-```bash
-python -m pip install -r requirements.txt
-python -m uvicorn --app-dir src app:app --port 8000
+## How it works
+
+1. **Read.** The planner pastes a message. An AI model turns it into proposed updates, each with an exact quote.
+2. **Check.** Ordinary code, not the AI, checks the quote, site, time, amount and conflicts with earlier updates. If
+   something is unclear, it asks a specific question.
+3. **Approve.** Nothing changes the plan until the planner clicks Approve. Every step is kept in an event history.
+4. **Re-plan.** An optimizer picks which sites to run, changing at most 3. Sites forced closed do not count toward the 3.
+5. **Compare.** The page shows Oasis beside two simpler choices, keeping the old plan and greedy repair, including ties.
+
+If the AI service is down, a simpler keyword parser reads the message and the page says so.
+
+```mermaid
+flowchart TD
+    M[Field message] --> R{AI available?}
+    R -->|yes| AI[AI reader]
+    R -->|no| K[Keyword parser, labeled]
+    AI --> C[Checks in code]
+    K --> C
+    C -->|unclear| Q[Question to planner]
+    Q --> C
+    C -->|clear| A{Planner approves?}
+    A -->|no| X[Rejected, plan unchanged]
+    A -->|yes| F[Approved facts]
+    D[(Tracts, population, sites, assumptions)] --> P
+    F --> P[Re-plan: keep old, greedy repair, Oasis optimizer]
+    P --> V[Map, changes and comparison table]
 ```
 
-Then open http://localhost:8000. Without a `HACKCLUB_AI_KEY` in `.env`, the app uses the keyword parser and says so.
+The server is Python with FastAPI. The optimizer is OR-Tools with the SCIP solver. The page is plain JavaScript with
+Leaflet. Each visitor has a separate plan, held in memory. The AI key stays on the server.
 
-## AI update evaluation
+### What the optimizer does
+
+It minimizes the share of vulnerability-weighted need left unserved, giving equal weight to the average and the worst
+of three scenarios: expected conditions, three chosen sites failing, and a demand spike in the most vulnerable quarter
+of tracts. It respects capacity, staff, opening hours, a site limit and the 1-mile limit. Among equally good plans, it
+picks the one with the fewest changes.
+
+## Results
+
+All results are simulated.
+
+### Planning
+
+In the main test (0.2% of residents seeking cooling per time block), two libraries close at noon and a third site drops
+to half capacity.
+
+| Noon to 9 PM | Vulnerability-weighted need unserved | All need unserved | Most vulnerable quarter served | Sites changed |
+|---|---|---|---|---|
+| Keep old plan | 65.4% | 68.0% | 64.7% | 0 |
+| Greedy repair | 62.7% | 65.2% | 65.7% | 2 |
+| Oasis | 62.7% | 65.2% | 65.7% | 2 |
+
+- **Oasis tied greedy repair in the main results.** Both chose the same sites. They also tied on all 30 fixed-seed
+  disruptions that were not used in planning. Both beat keeping the old plan in all 30.
+- At 0.1% demand the pattern was the same.
+- **At 0.4% demand, Oasis often did slightly worse than greedy repair** on those 30 disruptions. It lost 11 of 30 on
+  vulnerability-weighted need, by at most 0.9 percentage points, and 27 of 30 on serving the most vulnerable quarter,
+  by at most 2.7 points.
+
+The optimizer gives a proven best answer for its own planning goal. These results do not show that it beats a good
+simple rule. Full output: [data/results/comparison.txt](data/results/comparison.txt).
+
+### Reading messages
+
+On 15 held-out synthetic messages containing 17 updates, **the AI got 16/17 fully correct and the keyword parser 12/17**.
 
 The AI reader and a keyword parser read the same messages and go through the same code checks.
 
@@ -44,3 +103,87 @@ Held-out results: 15 messages, 17 expected updates, model `google/gemini-3.1-fla
 
 Every mistake is listed in [evaluation/held_out_results.txt](evaluation/held_out_results.txt). This is a
 small synthetic test, so it does not show how either reader would do on real field messages.
+
+## Data sources
+
+| Data | Source | Covers | Retrieved |
+|---|---|---|---|
+| Heat vulnerability by census tract | [OpenDataPhilly](https://opendataphilly.org/datasets/heat-vulnerability-by-census-tract/), City of Philadelphia | Historical, 2017 to 2019 | December 2026 |
+| Population by tract | U.S. Census Bureau, American Community Survey 5-year, table B01003 | 2015 to 2019 | December 25, 2026 |
+| Cooling sites and hours | [City heat emergency page](https://www.phila.gov/hhe) | The July 1 to 5, 2026 emergency | December 25, 2026 |
+| Site coordinates | U.S. Census Bureau geocoder | | December 2026 |
+| Background map | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | | Live |
+
+All 384 tracts matched. The city page lists 52 sites. Five temporary, mostly outdoor sites were left out, leaving 47
+candidates. Two addresses that looked wrong were corrected from official sources, recorded in
+[data/corrections.json](data/corrections.json). Details: [data/processed/data_report.txt](data/processed/data_report.txt).
+
+## Assumptions
+
+**All demand, capacity, staffing and disruptions are simulated.** The city page gives no capacity or staffing. These
+values were fixed before any comparison was run, and are in [data/assumptions.json](data/assumptions.json) with reasons.
+
+| Assumption | Value |
+|---|---|
+| Residents seeking cooling per time block | 0.2% (0.1% and 0.4% also tested) |
+| Vulnerability weight | 1 to 2, by score |
+| Distance limit | 1 mile, straight line from the tract center |
+| Places per block | Library 100, recreation center 80, older adult center 50, PHA community center 50, community partner 40, wellness center 40 |
+| Staff per site | Library 4, recreation center 4, older adult center 3, PHA community center 3, community partner 2, wellness center 3 |
+| Most sites open, total staff | 25 sites, 80 staff |
+| Most site changes per re-plan | 3 |
+| Balance of average and worst case | 0.5 |
+
+Missing staff reduce a site's capacity in proportion. That is also an assumption.
+
+## Limitations
+
+- About 32% of residents live in tracts whose center has no listed candidate site within 1 mile, straight line. No
+  choice among these sites can cover them in this model.
+- Distances are straight-line estimates from tract centers, not walking routes. People near a tract's edge may be
+  closer to or farther from a site than the model says.
+- Nobody has measured how many residents would seek cooling, so the percentages of need served are not predictions.
+- The vulnerability and population data are historical, and the site list is from one emergency in July 2026.
+- The scenario is a weekday at noon. Hours are handled in blocks: a site closed for part of a block counts as closed
+  for the whole block.
+- The message test is small and synthetic. No emergency planner has tested the app.
+- Sessions are kept in memory, so a server restart clears them.
+
+## Run it on your computer
+
+You need Python 3.12.
+
+```bash
+git clone https://github.com/aditya-v-joshi/oasis-cooling-response.git
+cd oasis-cooling-response
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn --app-dir src app:app --port 8000
+```
+
+On Windows, use `.venv\Scripts\activate` instead of the `source` line. Then open http://localhost:8000.
+
+The AI reader needs a [Hack Club AI](https://ai.hackclub.com) key in a file named `.env`, which Git ignores:
+
+```
+HACKCLUB_AI_KEY=your-key-here
+```
+
+Without a key, the app uses the keyword parser and says so.
+
+Run the tests with `python -m pytest`. Repeat the comparison with `python src/run_comparison.py`.
+
+## Related work
+
+[HeatSafeNet](https://github.com/Phoenix275/HeatSafeNet) is closely related work. It chooses where to put
+cooling centers in the Houston and Phoenix areas, using weighted risk scores, travel times and an optimizer. Oasis looks
+at a later step: changing a plan already in use when field updates arrive, with a limit on how much can change. Oasis is
+not the first or only tool in this area, and it does not replace the City of Philadelphia's own system.
+
+## AI use
+
+- **In the app:** `google/gemini-3.1-flash-lite`, through Hack Club AI, reads field messages. It does not choose sites
+  or approve anything.
+- **Building it:** Claude Code, an AI coding tool, wrote most of the code, tests and documentation, directed by the
+  student builder. Claude also wrote the synthetic test messages.
