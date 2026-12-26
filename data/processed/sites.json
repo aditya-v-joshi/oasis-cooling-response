@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "parkway-central-library",
+  "name": "Parkway Central Library",
+  "address": "1901 Vine St.",
+  "zip": "19103",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.95915679834,
+  "lon": -75.170402651496,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101012500",
+  "geocode_matched_address": "1901 VINE ST, PHILADELPHIA, PA, 19103"
+ },
+ {
+  "id": "joseph-e-coleman",
+  "name": "Joseph E. Coleman",
+  "address": "68 W. Chelten Ave.",
+  "zip": "19144",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.034616219431,
+  "lon": -75.175866070837,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101024100",
+  "geocode_matched_address": "68 W CHELTEN AVE, PHILADELPHIA, PA, 19144"
+ },
+ {
+  "id": "fox-chase-library",
+  "name": "Fox Chase Library",
+  "address": "501 Rhawn St.",
+  "zip": "19111",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.076595945688,
+  "lon": -75.082406096519,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101034100",
+  "geocode_matched_address": "501 RHAWN ST, PHILADELPHIA, PA, 19111"
+ },
+ {
+  "id": "frankford-library",
+  "name": "Frankford Library",
+  "address": "4634 Frankford Ave.",
+  "zip": "19124",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.015611133225,
+  "lon": -75.084842029538,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101030000",
+  "geocode_matched_address": "4634 FRANKFORD AVE, PHILADELPHIA, PA, 19124"
+ },
+ {
+  "id": "haddington",
+  "name": "Haddington",
+  "address": "446 N. 65th St.",
+  "zip": "19148",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.970060866908,
+  "lon": -75.249418857486,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101010000",
+  "geocode_matched_address": "446 N 65TH ST, PHILADELPHIA, PA, 19151"
+ },
+ {
+  "id": "independence",
+  "name": "Independence",
+  "address": "18 S. 7th St.",
+  "zip": "19106",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.950033611638,
+  "lon": -75.15227404236,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101000500",
+  "geocode_matched_address": "18 S 7TH ST, PHILADELPHIA, PA, 19106"
+ },
+ {
+  "id": "lillian-marrero-library",
+  "name": "Lillian Marrero Library",
+  "address": "2228 Cottman Ave.",
+  "zip": "19149",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.048572421161,
+  "lon": -75.061478559177,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101031401",
+  "geocode_matched_address": "2228 COTTMAN AVE, PHILADELPHIA, PA, 19149"
+ },
+ {
+  "id": "logan-library",
+  "name": "Logan Library",
+  "address": "1333 Wagner Ave.",
+  "zip": "19141",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.031912870757,
+  "lon": -75.144606949711,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101028200",
+  "geocode_matched_address": "1333 WAGNER AVE, PHILADELPHIA, PA, 19141"
+ },
+ {
+  "id": "south-philadelphia-library",
+  "name": "South Philadelphia Library",
+  "address": "1700 S. Broad St.",
+  "zip": "19145",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.929208898063,
+  "lon": -75.168774968535,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101003001",
+  "geocode_matched_address": "1700 S BROAD ST, PHILADELPHIA, PA, 19145"
+ },
+ {
+  "id": "northeast-regional-library",
+  "name": "Northeast Regional Library",
+  "address": "2228 Cottman Ave.",
+  "zip": "19149",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.048572421161,
+  "lon": -75.061478559177,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101031401",
+  "geocode_matched_address": "2228 COTTMAN AVE, PHILADELPHIA, PA, 19149"
+ },
+ {
+  "id": "blackwell-regional-library",
+  "name": "Blackwell Regional Library",
+  "address": "125 S. 52nd St.",
+  "zip": "19139",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.957648147894,
+  "lon": -75.22528939982,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101008500",
+  "geocode_matched_address": "125 S 52ND ST, PHILADELPHIA, PA, 19139"
+ },
+ {
+  "id": "walnut-st-west",
+  "name": "Walnut St. West",
+  "address": "201 S. 40th St.",
+  "zip": "19143",
+  "category": "library",
+  "weekday_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "09:00",
+   "19:00"
+  ],
+  "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.954046470455,
+  "lon": -75.202526852143,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101008802",
+  "geocode_matched_address": "201 S 40TH ST, PHILADELPHIA, PA, 19104"
+ },
+ {
+  "id": "east-passyunk-rec-center",
+  "name": "East Passyunk Rec Center",
+  "address": "1025 Mifflin St.",
+  "zip": "19148",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.926122144101,
+  "lon": -75.163416008752,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101002802",
+  "geocode_matched_address": "1025 MIFFLIN ST, PHILADELPHIA, PA, 19148"
+ },
+ {
+  "id": "barry-playground",
+  "name": "Barry Playground",
+  "address": "1800 Johnston St.",
+  "zip": "19145",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.916269271717,
+  "lon": -75.178094276907,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101003800",
+  "geocode_matched_address": "1800 JOHNSTON ST, PHILADELPHIA, PA, 19145"
+ },
+ {
+  "id": "smith-rec-center",
+  "name": "Smith Rec Center",
+  "address": "2100 S. 24th St.",
+  "zip": "19145",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.926475231383,
+  "lon": -75.186438356878,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101003600",
+  "geocode_matched_address": "2100 S 24TH ST, PHILADELPHIA, PA, 19145"
+ },
+ {
+  "id": "west-mill-creek-playground",
+  "name": "West Mill Creek Playground",
+  "address": "5100 Parrish St.",
+  "zip": "19139",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.9667840594,
+  "lon": -75.222922984758,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101010300",
+  "geocode_matched_address": "5100 PARRISH ST, PHILADELPHIA, PA, 19139"
+ },
+ {
+  "id": "8th-and-diamond-playground",
+  "name": "8th and Diamond Playground",
+  "address": "800 Diamond St.",
+  "zip": "19122",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.98349149576,
+  "lon": -75.147706598221,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101037700",
+  "geocode_matched_address": "800 DIAMOND ST, PHILADELPHIA, PA, 19122"
+ },
+ {
+  "id": "penrose-rec-center",
+  "name": "Penrose Rec Center",
+  "address": "1101 W. Susquehanna Ave.",
+  "zip": "19122",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.985766003277,
+  "lon": -75.151761401866,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101016600",
+  "geocode_matched_address": "1101 W SUSQUEHANNA AVE, PHILADELPHIA, PA, 19122"
+ },
+ {
+  "id": "dendy-rec-center",
+  "name": "Dendy Rec Center",
+  "address": "1555 N. 10th St.",
+  "zip": "19122",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.975727902858,
+  "lon": -75.1513726842,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101014500",
+  "geocode_matched_address": "1555 N 10TH ST, PHILADELPHIA, PA, 19122"
+ },
+ {
+  "id": "mlk-rec-center",
+  "name": "MLK Rec Center",
+  "address": "2101 Cecil B. Moore Ave.",
+  "zip": "19121",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.98022138572,
+  "lon": -75.16934767,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101014800",
+  "geocode_matched_address": "2101 CECIL B MOORE AVE, PHILADELPHIA, PA, 19121"
+ },
+ {
+  "id": "mander-rec-center",
+  "name": "Mander Rec Center",
+  "address": "2140 N. 33rd St.",
+  "zip": "19121",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.989317677595,
+  "lon": -75.18698917306,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101980000",
+  "geocode_matched_address": "2140 N 33RD ST, PHILADELPHIA, PA, 19132"
+ },
+ {
+  "id": "nelson-rec-center",
+  "name": "Nelson Rec Center",
+  "address": "2500 N. 3rd St.",
+  "zip": "19133",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.988700754446,
+  "lon": -75.138074811884,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101016300",
+  "geocode_matched_address": "2500 N 3RD ST, PHILADELPHIA, PA, 19133"
+ },
+ {
+  "id": "waterloo-playground",
+  "name": "Waterloo Playground",
+  "address": "2501 N. Howard St.",
+  "zip": "19133",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.987984358107,
+  "lon": -75.132523179426,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101016300",
+  "geocode_matched_address": "2501 N HOWARD ST, PHILADELPHIA, PA, 19133"
+ },
+ {
+  "id": "pleasant-playground",
+  "name": "Pleasant Playground",
+  "address": "6757 Chew Ave.",
+  "zip": "19119",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.056680341512,
+  "lon": -75.182930121312,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101025300",
+  "geocode_matched_address": "6757 CHEW AVE, PHILADELPHIA, PA, 19119"
+ },
+ {
+  "id": "lonnie-young-rec-center",
+  "name": "Lonnie Young Rec Center",
+  "address": "1100 E. Chelten Ave.",
+  "zip": "19138",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.049673489843,
+  "lon": -75.160422894721,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101024900",
+  "geocode_matched_address": "1100 E CHELTEN AVE, PHILADELPHIA, PA, 19138"
+ },
+ {
+  "id": "stenton-park",
+  "name": "Stenton Park",
+  "address": "4600 N. 16th St.",
+  "zip": "19140",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.023445998276,
+  "lon": -75.151532365315,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101028000",
+  "geocode_matched_address": "4600 N 16TH ST, PHILADELPHIA, PA, 19140"
+ },
+ {
+  "id": "mccreesh-playground",
+  "name": "McCreesh Playground",
+  "address": "6744 Regent St.",
+  "zip": "19142",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.927024317965,
+  "lon": -75.239408544741,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101006400",
+  "geocode_matched_address": "6744 REGENT ST, PHILADELPHIA, PA, 19142"
+ },
+ {
+  "id": "stinger-rec-center",
+  "name": "Stinger Rec Center",
+  "address": "1400 S. 32nd St.",
+  "zip": "19146",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.936630409304,
+  "lon": -75.197097540344,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101003300",
+  "geocode_matched_address": "1400 S 32ND ST, PHILADELPHIA, PA, 19146"
+ },
+ {
+  "id": "pelbano-rec-center",
+  "name": "Pelbano Rec Center",
+  "address": "2138 Solly Ave.",
+  "zip": "19152",
+  "category": "recreation_center",
+  "weekday_hours": [
+   "16:00",
+   "21:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.062668347574,
+  "lon": -75.051097154316,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101033400",
+  "geocode_matched_address": "2138 SOLLY AVE, PHILADELPHIA, PA, 19152"
+ },
+ {
+  "id": "juniata-older-adult-center",
+  "name": "Juniata Older Adult Center",
+  "address": "1251 E. Sedgeley Ave.",
+  "zip": "19134",
+  "category": "older_adult_center",
+  "weekday_hours": [
+   "16:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.003302690997,
+  "lon": -75.10477351697,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101019100",
+  "geocode_matched_address": "1251 E SEDGLEY AVE, PHILADELPHIA, PA, 19134"
+ },
+ {
+  "id": "mann-older-adult-center",
+  "name": "Mann Older Adult Center",
+  "address": "3201 N. 5th St.",
+  "zip": "19140",
+  "category": "older_adult_center",
+  "weekday_hours": [
+   "16:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.999789981935,
+  "lon": -75.138437842958,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101019501",
+  "geocode_matched_address": "3201 N 5TH ST, PHILADELPHIA, PA, 19140"
+ },
+ {
+  "id": "south-philadelphia-older-adult-center",
+  "name": "South Philadelphia Older Adult Center",
+  "address": "1430 E. Passyunk Ave.",
+  "zip": "19147",
+  "category": "older_adult_center",
+  "weekday_hours": [
+   "16:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.931568674322,
+  "lon": -75.161459650277,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101002900",
+  "geocode_matched_address": "1430 E PASSYUNK AVE, PHILADELPHIA, PA, 19147"
+ },
+ {
+  "id": "west-oak-lane-older-adult-center",
+  "name": "West Oak Lane Older Adult Center",
+  "address": "7210 Ogontz Ave.",
+  "zip": "19138",
+  "category": "older_adult_center",
+  "weekday_hours": [
+   "16:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "12:00",
+   "17:00"
+  ],
+  "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.064343019013,
+  "lon": -75.153743490347,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101026302",
+  "geocode_matched_address": "7210 OGONTZ AVE, PHILADELPHIA, PA, 19138"
+ },
+ {
+  "id": "katie-b-jackson-community-center",
+  "name": "Katie B. Jackson Community Center",
+  "address": "400 N. 50th St.",
+  "zip": "19139",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.96427244486,
+  "lon": -75.22017535998,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101010400",
+  "geocode_matched_address": "400 N 50TH ST, PHILADELPHIA, PA, 19139"
+ },
+ {
+  "id": "gladys-b-jacobs-community-center",
+  "name": "Gladys B. Jacobs Community Center",
+  "address": "1100 Fairmount Ave.",
+  "zip": "19123",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.965674024772,
+  "lon": -75.155354975088,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101013200",
+  "geocode_matched_address": "1100 FAIRMOUNT AVE, PHILADELPHIA, PA, 19123"
+ },
+ {
+  "id": "john-f-street-community-center",
+  "name": "John F. Street Community Center",
+  "address": "1100 Poplar St.",
+  "zip": "19123",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.969086068621,
+  "lon": -75.155423093611,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101013200",
+  "geocode_matched_address": "1100 POPLAR ST, PHILADELPHIA, PA, 19123"
+ },
+ {
+  "id": "johnson-homes-community-center",
+  "name": "Johnson Homes Community Center",
+  "address": "2500 W. Norris St.",
+  "zip": "19121",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.985461390671,
+  "lon": -75.174782297434,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101015102",
+  "geocode_matched_address": "2500 W NORRIS ST, PHILADELPHIA, PA, 19121"
+ },
+ {
+  "id": "germantown-house",
+  "name": "Germantown House",
+  "address": "467 Wayne Ave.",
+  "zip": "19144",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": null,
+  "lon": null,
+  "geocode_status": "No_Match",
+  "geocode_match_type": null,
+  "tract": null,
+  "geocode_matched_address": null
+ },
+ {
+  "id": "holmecrest-community-center",
+  "name": "Holmecrest Community Center",
+  "address": "8133 Erdrick St.",
+  "zip": "19136",
+  "category": "pha_community_center",
+  "weekday_hours": [
+   "09:00",
+   "17:00"
+  ],
+  "weekend_hours": null,
+  "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 40.041699777357,
+  "lon": -75.022907384148,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101032900",
+  "geocode_matched_address": "8133 ERDRICK ST, PHILADELPHIA, PA, 19136"
+ },
+ {
+  "id": "african-cultural-alliance-of-north-america-acana",
+  "name": "African Cultural Alliance of North America (ACANA)",
+  "address": "5530 Chester Ave.",
+  "zip": "19143",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a. m – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.938182350388,
+  "lon": -75.224951121523,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101007101",
+  "geocode_matched_address": "5530 CHESTER AVE, PHILADELPHIA, PA, 19143"
+ },
+ {
+  "id": "rising-hope-for-change",
+  "name": "Rising Hope for Change",
+  "address": "1628 S. 58th St.",
+  "zip": "19142",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a. m – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.938366480569,
+  "lon": -75.231754383362,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101006500",
+  "geocode_matched_address": "1628 S 58TH ST, PHILADELPHIA, PA, 19143"
+ },
+ {
+  "id": "prevention-point-philadelphia",
+  "name": "Prevention Point Philadelphia",
+  "address": "2913 – 2915 Kensington Ave.",
+  "zip": "19134",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a.m. – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.992896434691,
+  "lon": -75.11978190844,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101017800",
+  "geocode_matched_address": "2913 KENSINGTON AVE, PHILADELPHIA, PA, 19134"
+ },
+ {
+  "id": "inn-of-amazing-mercy",
+  "name": "Inn of Amazing Mercy",
+  "address": "115 E. Huntingdon Ave.",
+  "zip": "19125",
+  "category": "community_partner",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "10 a.m. – 8 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.989245115638,
+  "lon": -75.13042029356,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101016300",
+  "geocode_matched_address": "115 E HUNTINGDON ST, PHILADELPHIA, PA, 19125"
+ },
+ {
+  "id": "broad-street-love",
+  "name": "Broad Street Love",
+  "address": "315 S. Broad St.",
+  "zip": "19107",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a.m. – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.946150895114,
+  "lon": -75.164791916273,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101001101",
+  "geocode_matched_address": "315 S BROAD ST, PHILADELPHIA, PA, 19107"
+ },
+ {
+  "id": "philadelphia-masjid",
+  "name": "Philadelphia Masjid",
+  "address": "5700 Wyalusing Ave.",
+  "zip": "19131",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a.m. – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.968599551416,
+  "lon": -75.233924085408,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101010200",
+  "geocode_matched_address": "5700 WYALUSING AVE, PHILADELPHIA, PA, 19131"
+ },
+ {
+  "id": "pax-center-philadelphia",
+  "name": "Pax Center Philadelphia",
+  "address": "2300 S. 18th St.",
+  "zip": "19145",
+  "category": "community_partner",
+  "weekday_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "weekend_hours": [
+   "11:00",
+   "19:00"
+  ],
+  "hours_source_text": "11 a.m. – 7 p.m.",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.922659824439,
+  "lon": -75.17672385705,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101003800",
+  "geocode_matched_address": "2300 S 18TH ST, PHILADELPHIA, PA, 19145"
+ },
+ {
+  "id": "kensington-wellness-center",
+  "name": "Kensington Wellness Center",
+  "address": "265 E. Lehigh Ave (Entrance on B St.)",
+  "zip": "19125",
+  "category": "wellness_center",
+  "weekday_hours": [
+   "00:00",
+   "24:00"
+  ],
+  "weekend_hours": [
+   "00:00",
+   "24:00"
+  ],
+  "hours_source_text": "24 hours per day for the duration of the Heat Health Emergency",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.990533550757,
+  "lon": -75.127715465513,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101017601",
+  "geocode_matched_address": "265 E LEHIGH AVE, PHILADELPHIA, PA, 19125"
+ },
+ {
+  "id": "love-park",
+  "name": "Love Park",
+  "address": "1501 John F Kennedy Blvd.",
+  "zip": "19102",
+  "category": "hospitality_hub",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.953673623321,
+  "lon": -75.165125002016,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101000402",
+  "geocode_matched_address": "1501 JOHN F KENNEDY BLVD, PHILADELPHIA, PA, 19102"
+ },
+ {
+  "id": "logan-circle",
+  "name": "Logan Circle",
+  "address": "200 N. 19th St.",
+  "zip": "19103",
+  "category": "hospitality_hub",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": null,
+  "lon": null,
+  "geocode_status": "Rejected: geocoder offered 200 S 19TH ST, PHILADELPHIA, PA, 19103",
+  "geocode_match_type": null,
+  "tract": null,
+  "geocode_matched_address": null
+ },
+ {
+  "id": "eakins-oval",
+  "name": "Eakins Oval",
+  "address": "2451 Benjamin Franklin Pkwy.",
+  "zip": "19130",
+  "category": "hospitality_hub",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": null,
+  "lon": null,
+  "geocode_status": "No_Match",
+  "geocode_match_type": null,
+  "tract": null,
+  "geocode_matched_address": null
+ },
+ {
+  "id": "lloyd-hall",
+  "name": "Lloyd Hall",
+  "address": "1 Boathouse Row, Kelly Dr.",
+  "zip": "19130",
+  "category": "hospitality_hub",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": 39.969364221731,
+  "lon": -75.184807840633,
+  "geocode_status": "Match",
+  "geocode_match_type": "Non_Exact",
+  "tract": "42101980000",
+  "geocode_matched_address": "1 BOATHOUSE ROW, PHILADELPHIA, PA, 19130"
+ },
+ {
+  "id": "lemon-hill",
+  "name": "Lemon Hill",
+  "address": "Sedgley Dr. & N. Lemon Hill Dr.",
+  "zip": "19130",
+  "category": "hospitality_hub",
+  "weekday_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "weekend_hours": [
+   "10:00",
+   "20:00"
+  ],
+  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
+  "source": "https://www.phila.gov/hhe",
+  "snapshot": "hhe_2026-12-25.html",
+  "lat": null,
+  "lon": null,
+  "geocode_status": "No_Match",
+  "geocode_match_type": null,
+  "tract": null,
+  "geocode_matched_address": null
+ }
+]

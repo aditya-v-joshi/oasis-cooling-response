@@ -1,0 +1,3074 @@
+[
+ {
+  "geoid": "42101002100",
+  "name": "21",
+  "hvi_score": 0.63922385,
+  "population": null,
+  "centroid_lat": 39.937231070214224,
+  "centroid_lon": -75.17689819687163
+ },
+ {
+  "geoid": "42101002200",
+  "name": "22",
+  "hvi_score": -1.76931792,
+  "population": null,
+  "centroid_lat": 39.936420496973675,
+  "centroid_lon": -75.17039504362188
+ },
+ {
+  "geoid": "42101002300",
+  "name": "23",
+  "hvi_score": -4.36277917,
+  "population": null,
+  "centroid_lat": 39.934831237193144,
+  "centroid_lon": -75.16298289912051
+ },
+ {
+  "geoid": "42101002400",
+  "name": "24",
+  "hvi_score": -4.46261617,
+  "population": null,
+  "centroid_lat": 39.936772887066326,
+  "centroid_lon": -75.15951297284832
+ },
+ {
+  "geoid": "42101034803",
+  "name": "348.03",
+  "hvi_score": -5.68446842,
+  "population": null,
+  "centroid_lat": 40.06168792676182,
+  "centroid_lon": -75.00277056859042
+ },
+ {
+  "geoid": "42101034702",
+  "name": "347.02",
+  "hvi_score": -5.31161108,
+  "population": null,
+  "centroid_lat": 40.05705290392623,
+  "centroid_lon": -75.02831232016011
+ },
+ {
+  "geoid": "42101000401",
+  "name": "4.01",
+  "hvi_score": -2.83314834,
+  "population": null,
+  "centroid_lat": 39.95416306823707,
+  "centroid_lon": -75.17660264963499
+ },
+ {
+  "geoid": "42101036202",
+  "name": "362.02",
+  "hvi_score": -5.1634878,
+  "population": null,
+  "centroid_lat": 40.08425529741102,
+  "centroid_lon": -74.9788013879931
+ },
+ {
+  "geoid": "42101003800",
+  "name": "38",
+  "hvi_score": -4.41885758,
+  "population": null,
+  "centroid_lat": 39.91847372129747,
+  "centroid_lon": -75.18313772989588
+ },
+ {
+  "geoid": "42101008302",
+  "name": "83.02",
+  "hvi_score": 4.33527635,
+  "population": null,
+  "centroid_lat": 39.95670763632921,
+  "centroid_lon": -75.24144071230467
+ },
+ {
+  "geoid": "42101017602",
+  "name": "176.02",
+  "hvi_score": 5.65296057,
+  "population": null,
+  "centroid_lat": 39.99672944101474,
+  "centroid_lon": -75.13053857324668
+ },
+ {
+  "geoid": "42101001002",
+  "name": "10.02",
+  "hvi_score": -7.19923183,
+  "population": null,
+  "centroid_lat": 39.94501391269059,
+  "centroid_lon": -75.14662208570117
+ },
+ {
+  "geoid": "42101001001",
+  "name": "10.01",
+  "hvi_score": -5.63483554,
+  "population": null,
+  "centroid_lat": 39.94568172232347,
+  "centroid_lon": -75.1516047103006
+ },
+ {
+  "geoid": "42101000402",
+  "name": "4.02",
+  "hvi_score": -4.64425806,
+  "population": null,
+  "centroid_lat": 39.953306877669554,
+  "centroid_lon": -75.16869843467903
+ },
+ {
+  "geoid": "42101019000",
+  "name": "190",
+  "hvi_score": 0.81180068,
+  "population": null,
+  "centroid_lat": 40.00925731420409,
+  "centroid_lon": -75.09850990581681
+ },
+ {
+  "geoid": "42101019100",
+  "name": "191",
+  "hvi_score": 1.44719978,
+  "population": null,
+  "centroid_lat": 40.009684543687406,
+  "centroid_lon": -75.10684063166906
+ },
+ {
+  "geoid": "42101019200",
+  "name": "192",
+  "hvi_score": 3.06055838,
+  "population": null,
+  "centroid_lat": 40.000648786474144,
+  "centroid_lon": -75.1150676884501
+ },
+ {
+  "geoid": "42101019700",
+  "name": "197",
+  "hvi_score": 5.06828282,
+  "population": null,
+  "centroid_lat": 40.016287580376286,
+  "centroid_lon": -75.1379408542443
+ },
+ {
+  "geoid": "42101019800",
+  "name": "198",
+  "hvi_score": 6.14958263,
+  "population": null,
+  "centroid_lat": 40.01073459228962,
+  "centroid_lon": -75.14215039080113
+ },
+ {
+  "geoid": "42101019900",
+  "name": "199",
+  "hvi_score": 5.44763124,
+  "population": null,
+  "centroid_lat": 40.00486104607592,
+  "centroid_lon": -75.1435489553477
+ },
+ {
+  "geoid": "42101020000",
+  "name": "200",
+  "hvi_score": 6.83660642,
+  "population": null,
+  "centroid_lat": 40.0025390473683,
+  "centroid_lon": -75.15090220534356
+ },
+ {
+  "geoid": "42101020200",
+  "name": "202",
+  "hvi_score": 6.26712813,
+  "population": null,
+  "centroid_lat": 40.00813781154658,
+  "centroid_lon": -75.16216356003568
+ },
+ {
+  "geoid": "42101020300",
+  "name": "203",
+  "hvi_score": 6.31553839,
+  "population": null,
+  "centroid_lat": 40.012591856030454,
+  "centroid_lon": -75.14959520277002
+ },
+ {
+  "geoid": "42101020400",
+  "name": "204",
+  "hvi_score": 4.387879,
+  "population": null,
+  "centroid_lat": 40.0198311142602,
+  "centroid_lon": -75.1525145565325
+ },
+ {
+  "geoid": "42101020500",
+  "name": "205",
+  "hvi_score": 5.193561,
+  "population": null,
+  "centroid_lat": 40.01588341990609,
+  "centroid_lon": -75.16436337174873
+ },
+ {
+  "geoid": "42101002500",
+  "name": "25",
+  "hvi_score": -3.42750964,
+  "population": null,
+  "centroid_lat": 39.93430561899502,
+  "centroid_lon": -75.14980532175393
+ },
+ {
+  "geoid": "42101002900",
+  "name": "29",
+  "hvi_score": -3.86799758,
+  "population": null,
+  "centroid_lat": 39.930708184512866,
+  "centroid_lon": -75.16557524284224
+ },
+ {
+  "geoid": "42101010200",
+  "name": "102",
+  "hvi_score": 6.23263336,
+  "population": null,
+  "centroid_lat": 39.968092486751445,
+  "centroid_lon": -75.23167288392506
+ },
+ {
+  "geoid": "42101010300",
+  "name": "103",
+  "hvi_score": 4.15238754,
+  "population": null,
+  "centroid_lat": 39.96784181316752,
+  "centroid_lon": -75.22544194939337
+ },
+ {
+  "geoid": "42101010400",
+  "name": "104",
+  "hvi_score": 5.50361611,
+  "population": null,
+  "centroid_lat": 39.96550552502993,
+  "centroid_lon": -75.21912405192812
+ },
+ {
+  "geoid": "42101010500",
+  "name": "105",
+  "hvi_score": 8.16633932,
+  "population": null,
+  "centroid_lat": 39.966574905854365,
+  "centroid_lon": -75.21420428554612
+ },
+ {
+  "geoid": "42101010600",
+  "name": "106",
+  "hvi_score": 5.855747,
+  "population": null,
+  "centroid_lat": 39.96464236037163,
+  "centroid_lon": -75.20792396661346
+ },
+ {
+  "geoid": "42101010700",
+  "name": "107",
+  "hvi_score": 5.54068649,
+  "population": null,
+  "centroid_lat": 39.968757141734265,
+  "centroid_lon": -75.20694714322194
+ },
+ {
+  "geoid": "42101010800",
+  "name": "108",
+  "hvi_score": 4.00375609,
+  "population": null,
+  "centroid_lat": 39.96603077328654,
+  "centroid_lon": -75.19899177954939
+ },
+ {
+  "geoid": "42101010900",
+  "name": "109",
+  "hvi_score": 3.86573953,
+  "population": null,
+  "centroid_lat": 39.96493836883716,
+  "centroid_lon": -75.19176765254953
+ },
+ {
+  "geoid": "42101016000",
+  "name": "160",
+  "hvi_score": -5.63139428,
+  "population": null,
+  "centroid_lat": 39.97939056206262,
+  "centroid_lon": -75.1231930852097
+ },
+ {
+  "geoid": "42101011000",
+  "name": "110",
+  "hvi_score": 6.14588755,
+  "population": null,
+  "centroid_lat": 39.9737385222549,
+  "centroid_lon": -75.20629781485579
+ },
+ {
+  "geoid": "42101011100",
+  "name": "111",
+  "hvi_score": 4.55289406,
+  "population": null,
+  "centroid_lat": 39.97520987081536,
+  "centroid_lon": -75.22157716209126
+ },
+ {
+  "geoid": "42101011200",
+  "name": "112",
+  "hvi_score": 3.56234585,
+  "population": null,
+  "centroid_lat": 39.97361368911503,
+  "centroid_lon": -75.23365604819291
+ },
+ {
+  "geoid": "42101011300",
+  "name": "113",
+  "hvi_score": 3.4473866,
+  "population": null,
+  "centroid_lat": 39.97866504486932,
+  "centroid_lon": -75.23533753992632
+ },
+ {
+  "geoid": "42101011400",
+  "name": "114",
+  "hvi_score": 2.64533468,
+  "population": null,
+  "centroid_lat": 39.98074843005729,
+  "centroid_lon": -75.24402067156326
+ },
+ {
+  "geoid": "42101015700",
+  "name": "157",
+  "hvi_score": -1.65742845,
+  "population": null,
+  "centroid_lat": 39.97805582726525,
+  "centroid_lon": -75.1355266234326
+ },
+ {
+  "geoid": "42101015800",
+  "name": "158",
+  "hvi_score": -6.43915309,
+  "population": null,
+  "centroid_lat": 39.973586829926596,
+  "centroid_lon": -75.12943533242174
+ },
+ {
+  "geoid": "42101001400",
+  "name": "14",
+  "hvi_score": -4.00174506,
+  "population": null,
+  "centroid_lat": 39.942953203554566,
+  "centroid_lon": -75.17159584211403
+ },
+ {
+  "geoid": "42101016100",
+  "name": "161",
+  "hvi_score": -1.51715542,
+  "population": null,
+  "centroid_lat": 39.98446688497784,
+  "centroid_lon": -75.12752753596843
+ },
+ {
+  "geoid": "42101016200",
+  "name": "162",
+  "hvi_score": 5.67834684,
+  "population": null,
+  "centroid_lat": 39.984029225688566,
+  "centroid_lon": -75.13842458631959
+ },
+ {
+  "geoid": "42101016300",
+  "name": "163",
+  "hvi_score": 6.15582963,
+  "population": null,
+  "centroid_lat": 39.988515537653356,
+  "centroid_lon": -75.13391817628755
+ },
+ {
+  "geoid": "42101016400",
+  "name": "164",
+  "hvi_score": 5.2485502,
+  "population": null,
+  "centroid_lat": 39.9896532917457,
+  "centroid_lon": -75.14316889928998
+ },
+ {
+  "geoid": "42101016500",
+  "name": "165",
+  "hvi_score": 7.45237966,
+  "population": null,
+  "centroid_lat": 39.98906462899902,
+  "centroid_lon": -75.14917505594069
+ },
+ {
+  "geoid": "42101020600",
+  "name": "206",
+  "hvi_score": -3.10798444,
+  "population": null,
+  "centroid_lat": 40.01902962454425,
+  "centroid_lon": -75.18253465409424
+ },
+ {
+  "geoid": "42101001300",
+  "name": "13",
+  "hvi_score": -5.3838022,
+  "population": null,
+  "centroid_lat": 39.94280986051955,
+  "centroid_lon": -75.18449115493094
+ },
+ {
+  "geoid": "42101001500",
+  "name": "15",
+  "hvi_score": -5.68063522,
+  "population": null,
+  "centroid_lat": 39.94191315214081,
+  "centroid_lon": -75.15911881189851
+ },
+ {
+  "geoid": "42101001600",
+  "name": "16",
+  "hvi_score": -8.14584427,
+  "population": null,
+  "centroid_lat": 39.94026404247991,
+  "centroid_lon": -75.14831499094672
+ },
+ {
+  "geoid": "42101001700",
+  "name": "17",
+  "hvi_score": -8.14947144,
+  "population": null,
+  "centroid_lat": 39.93776878524284,
+  "centroid_lon": -75.1483144952501
+ },
+ {
+  "geoid": "42101001800",
+  "name": "18",
+  "hvi_score": -5.39065542,
+  "population": null,
+  "centroid_lat": 39.94000925096053,
+  "centroid_lon": -75.15931195127925
+ },
+ {
+  "geoid": "42101001900",
+  "name": "19",
+  "hvi_score": -6.25537452,
+  "population": null,
+  "centroid_lat": 39.94005488392063,
+  "centroid_lon": -75.17222995471457
+ },
+ {
+  "geoid": "42101002000",
+  "name": "20",
+  "hvi_score": 1.47337343,
+  "population": null,
+  "centroid_lat": 39.938151037729774,
+  "centroid_lon": -75.18431733796744
+ },
+ {
+  "geoid": "42101003100",
+  "name": "31",
+  "hvi_score": 1.92836717,
+  "population": null,
+  "centroid_lat": 39.93235255272487,
+  "centroid_lon": -75.17796014259076
+ },
+ {
+  "geoid": "42101010000",
+  "name": "100",
+  "hvi_score": 2.22400279,
+  "population": null,
+  "centroid_lat": 39.971093442241504,
+  "centroid_lon": -75.25037359540002
+ },
+ {
+  "geoid": "42101010100",
+  "name": "101",
+  "hvi_score": 2.66975818,
+  "population": null,
+  "centroid_lat": 39.972149364284746,
+  "centroid_lon": -75.24253197505925
+ },
+ {
+  "geoid": "42101005000",
+  "name": "50",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.889800004039394,
+  "centroid_lon": -75.1693347496069
+ },
+ {
+  "geoid": "42101005400",
+  "name": "54",
+  "hvi_score": -0.13232393,
+  "population": null,
+  "centroid_lat": 39.887859877884026,
+  "centroid_lon": -75.25536360766917
+ },
+ {
+  "geoid": "42101030502",
+  "name": "305.02",
+  "hvi_score": 1.85237506,
+  "population": null,
+  "centroid_lat": 40.04572880239203,
+  "centroid_lon": -75.10466480293408
+ },
+ {
+  "geoid": "42101028800",
+  "name": "288",
+  "hvi_score": 4.18299397,
+  "population": null,
+  "centroid_lat": 40.02228850633627,
+  "centroid_lon": -75.12407949897687
+ },
+ {
+  "geoid": "42101005500",
+  "name": "55",
+  "hvi_score": 0.3286635,
+  "population": null,
+  "centroid_lat": 39.906902400497096,
+  "centroid_lon": -75.24750053239674
+ },
+ {
+  "geoid": "42101005600",
+  "name": "56",
+  "hvi_score": 3.99302754,
+  "population": null,
+  "centroid_lat": 39.898841890933745,
+  "centroid_lon": -75.24473685700363
+ },
+ {
+  "geoid": "42101006000",
+  "name": "60",
+  "hvi_score": 3.4491287,
+  "population": null,
+  "centroid_lat": 39.91154656688056,
+  "centroid_lon": -75.23813480749669
+ },
+ {
+  "geoid": "42101006100",
+  "name": "61",
+  "hvi_score": 1.69894745,
+  "population": null,
+  "centroid_lat": 39.915038224516664,
+  "centroid_lon": -75.22878918797117
+ },
+ {
+  "geoid": "42101006200",
+  "name": "62",
+  "hvi_score": 3.11958731,
+  "population": null,
+  "centroid_lat": 39.91942269766044,
+  "centroid_lon": -75.23352827574135
+ },
+ {
+  "geoid": "42101006300",
+  "name": "63",
+  "hvi_score": 3.77470859,
+  "population": null,
+  "centroid_lat": 39.921094070241836,
+  "centroid_lon": -75.23997840694902
+ },
+ {
+  "geoid": "42101029000",
+  "name": "290",
+  "hvi_score": 3.04227399,
+  "population": null,
+  "centroid_lat": 40.03030570921955,
+  "centroid_lon": -75.11677607933245
+ },
+ {
+  "geoid": "42101033600",
+  "name": "336",
+  "hvi_score": -3.39337572,
+  "population": null,
+  "centroid_lat": 40.061503240758725,
+  "centroid_lon": -75.0592201295953
+ },
+ {
+  "geoid": "42101033800",
+  "name": "338",
+  "hvi_score": -3.26311024,
+  "population": null,
+  "centroid_lat": 40.062657385407036,
+  "centroid_lon": -75.0736466087477
+ },
+ {
+  "geoid": "42101033900",
+  "name": "339",
+  "hvi_score": -3.03022645,
+  "population": null,
+  "centroid_lat": 40.06858904674798,
+  "centroid_lon": -75.08737668752356
+ },
+ {
+  "geoid": "42101000902",
+  "name": "9.02",
+  "hvi_score": -3.09328461,
+  "population": null,
+  "centroid_lat": 39.947169007916145,
+  "centroid_lon": -75.15664187229879
+ },
+ {
+  "geoid": "42101029100",
+  "name": "291",
+  "hvi_score": 4.77612569,
+  "population": null,
+  "centroid_lat": 40.03614147651784,
+  "centroid_lon": -75.10746153858419
+ },
+ {
+  "geoid": "42101033500",
+  "name": "335",
+  "hvi_score": 0.16544898,
+  "population": null,
+  "centroid_lat": 40.05461101822543,
+  "centroid_lon": -75.06487074572195
+ },
+ {
+  "geoid": "42101000901",
+  "name": "9.01",
+  "hvi_score": -4.59719108,
+  "population": null,
+  "centroid_lat": 39.94789618828702,
+  "centroid_lon": -75.16230307524695
+ },
+ {
+  "geoid": "42101034000",
+  "name": "340",
+  "hvi_score": -3.61475994,
+  "population": null,
+  "centroid_lat": 40.07112209042591,
+  "centroid_lon": -75.07340147516972
+ },
+ {
+  "geoid": "42101034100",
+  "name": "341",
+  "hvi_score": -5.31871526,
+  "population": null,
+  "centroid_lat": 40.076424633105354,
+  "centroid_lon": -75.08072392155538
+ },
+ {
+  "geoid": "42101034200",
+  "name": "342",
+  "hvi_score": -2.74743848,
+  "population": null,
+  "centroid_lat": 40.08254183155044,
+  "centroid_lon": -75.07205218208284
+ },
+ {
+  "geoid": "42101016901",
+  "name": "169.01",
+  "hvi_score": 4.3998775,
+  "population": null,
+  "centroid_lat": 39.993061817615214,
+  "centroid_lon": -75.17584195230573
+ },
+ {
+  "geoid": "42101020700",
+  "name": "207",
+  "hvi_score": -5.93562653,
+  "population": null,
+  "centroid_lat": 40.01283996093856,
+  "centroid_lon": -75.19394978900188
+ },
+ {
+  "geoid": "42101020800",
+  "name": "208",
+  "hvi_score": -2.96694374,
+  "population": null,
+  "centroid_lat": 40.021415046532994,
+  "centroid_lon": -75.19348499388306
+ },
+ {
+  "geoid": "42101020900",
+  "name": "209",
+  "hvi_score": -7.28989168,
+  "population": null,
+  "centroid_lat": 40.018120639836845,
+  "centroid_lon": -75.20932478401232
+ },
+ {
+  "geoid": "42101021000",
+  "name": "210",
+  "hvi_score": -6.10906104,
+  "population": null,
+  "centroid_lat": 40.024268362935615,
+  "centroid_lon": -75.21490516461782
+ },
+ {
+  "geoid": "42101021100",
+  "name": "211",
+  "hvi_score": -6.2309986,
+  "population": null,
+  "centroid_lat": 40.02640911713862,
+  "centroid_lon": -75.2064889513502
+ },
+ {
+  "geoid": "42101021200",
+  "name": "212",
+  "hvi_score": -6.1590472,
+  "population": null,
+  "centroid_lat": 40.03484849199296,
+  "centroid_lon": -75.21253656180144
+ },
+ {
+  "geoid": "42101021300",
+  "name": "213",
+  "hvi_score": -7.00832231,
+  "population": null,
+  "centroid_lat": 40.032243400501635,
+  "centroid_lon": -75.21812013572762
+ },
+ {
+  "geoid": "42101021400",
+  "name": "214",
+  "hvi_score": -6.58957145,
+  "population": null,
+  "centroid_lat": 40.02837227909554,
+  "centroid_lon": -75.22405988496101
+ },
+ {
+  "geoid": "42101021500",
+  "name": "215",
+  "hvi_score": -7.95001958,
+  "population": null,
+  "centroid_lat": 40.0350374386865,
+  "centroid_lon": -75.22847409387934
+ },
+ {
+  "geoid": "42101012204",
+  "name": "122.04",
+  "hvi_score": 1.48796218,
+  "population": null,
+  "centroid_lat": 40.000821428530415,
+  "centroid_lon": -75.21323694380389
+ },
+ {
+  "geoid": "42101012203",
+  "name": "122.03",
+  "hvi_score": -0.93795401,
+  "population": null,
+  "centroid_lat": 40.00747644130586,
+  "centroid_lon": -75.20934576272998
+ },
+ {
+  "geoid": "42101013602",
+  "name": "136.02",
+  "hvi_score": -5.71924044,
+  "population": null,
+  "centroid_lat": 39.97158086702696,
+  "centroid_lon": -75.17981192953184
+ },
+ {
+  "geoid": "42101034501",
+  "name": "345.01",
+  "hvi_score": 1.11866576,
+  "population": null,
+  "centroid_lat": 40.074921132689475,
+  "centroid_lon": -75.03921175570784
+ },
+ {
+  "geoid": "42101034502",
+  "name": "345.02",
+  "hvi_score": -2.07154669,
+  "population": null,
+  "centroid_lat": 40.0814292035456,
+  "centroid_lon": -75.0384743814565
+ },
+ {
+  "geoid": "42101001102",
+  "name": "11.02",
+  "hvi_score": -5.44414009,
+  "population": null,
+  "centroid_lat": 39.944274956434164,
+  "centroid_lon": -75.15669884618522
+ },
+ {
+  "geoid": "42101017201",
+  "name": "172.01",
+  "hvi_score": 4.57466282,
+  "population": null,
+  "centroid_lat": 39.99940684049032,
+  "centroid_lon": -75.16861745939849
+ },
+ {
+  "geoid": "42101017202",
+  "name": "172.02",
+  "hvi_score": 6.12417509,
+  "population": null,
+  "centroid_lat": 39.99867638494668,
+  "centroid_lon": -75.1742088745188
+ },
+ {
+  "geoid": "42101027401",
+  "name": "274.01",
+  "hvi_score": 3.1936553,
+  "population": null,
+  "centroid_lat": 40.038614707846726,
+  "centroid_lon": -75.12865214566808
+ },
+ {
+  "geoid": "42101020101",
+  "name": "201.01",
+  "hvi_score": 5.08683161,
+  "population": null,
+  "centroid_lat": 40.00369215677114,
+  "centroid_lon": -75.15530993466362
+ },
+ {
+  "geoid": "42101020102",
+  "name": "201.02",
+  "hvi_score": 3.86914492,
+  "population": null,
+  "centroid_lat": 40.01115122761903,
+  "centroid_lon": -75.15457032981173
+ },
+ {
+  "geoid": "42101031101",
+  "name": "311.01",
+  "hvi_score": 2.80558145,
+  "population": null,
+  "centroid_lat": 40.0422591570013,
+  "centroid_lon": -75.07854773579132
+ },
+ {
+  "geoid": "42101031102",
+  "name": "311.02",
+  "hvi_score": 1.89165657,
+  "population": null,
+  "centroid_lat": 40.03709419210851,
+  "centroid_lon": -75.08337745761212
+ },
+ {
+  "geoid": "42101019502",
+  "name": "195.02",
+  "hvi_score": 4.34101113,
+  "population": null,
+  "centroid_lat": 40.003412410803094,
+  "centroid_lon": -75.1300471974716
+ },
+ {
+  "geoid": "42101019501",
+  "name": "195.01",
+  "hvi_score": 5.06818721,
+  "population": null,
+  "centroid_lat": 40.00043972891075,
+  "centroid_lon": -75.1316258268966
+ },
+ {
+  "geoid": "42101028901",
+  "name": "289.01",
+  "hvi_score": 2.50985308,
+  "population": null,
+  "centroid_lat": 40.017098235645896,
+  "centroid_lon": -75.11513208616464
+ },
+ {
+  "geoid": "42101028902",
+  "name": "289.02",
+  "hvi_score": 3.10015333,
+  "population": null,
+  "centroid_lat": 40.02210524760775,
+  "centroid_lon": -75.11179141647743
+ },
+ {
+  "geoid": "42101033101",
+  "name": "331.01",
+  "hvi_score": -5.56604056,
+  "population": null,
+  "centroid_lat": 40.04031868386214,
+  "centroid_lon": -75.03795333396343
+ },
+ {
+  "geoid": "42101033102",
+  "name": "331.02",
+  "hvi_score": -3.44987343,
+  "population": null,
+  "centroid_lat": 40.04518922843449,
+  "centroid_lon": -75.02712413879397
+ },
+ {
+  "geoid": "42101031501",
+  "name": "315.01",
+  "hvi_score": -3.64443872,
+  "population": null,
+  "centroid_lat": 40.03660157813269,
+  "centroid_lon": -75.04816676948245
+ },
+ {
+  "geoid": "42101016600",
+  "name": "166",
+  "hvi_score": 1.95462514,
+  "population": null,
+  "centroid_lat": 39.98905848232058,
+  "centroid_lon": -75.15360896932057
+ },
+ {
+  "geoid": "42101016800",
+  "name": "168",
+  "hvi_score": 4.94491413,
+  "population": null,
+  "centroid_lat": 39.99179147348615,
+  "centroid_lon": -75.16765682020618
+ },
+ {
+  "geoid": "42101003901",
+  "name": "39.01",
+  "hvi_score": -1.78685826,
+  "population": null,
+  "centroid_lat": 39.923835878660704,
+  "centroid_lon": -75.1732883605898
+ },
+ {
+  "geoid": "42101016902",
+  "name": "169.02",
+  "hvi_score": 6.54923542,
+  "population": null,
+  "centroid_lat": 39.993995368397776,
+  "centroid_lon": -75.1831962754162
+ },
+ {
+  "geoid": "42101009400",
+  "name": "94",
+  "hvi_score": 6.75932667,
+  "population": null,
+  "centroid_lat": 39.96328019627828,
+  "centroid_lon": -75.23224682495517
+ },
+ {
+  "geoid": "42101009500",
+  "name": "95",
+  "hvi_score": 5.17092072,
+  "population": null,
+  "centroid_lat": 39.96588042111683,
+  "centroid_lon": -75.23791659074678
+ },
+ {
+  "geoid": "42101009600",
+  "name": "96",
+  "hvi_score": 4.32985139,
+  "population": null,
+  "centroid_lat": 39.96554919425623,
+  "centroid_lon": -75.24351009484289
+ },
+ {
+  "geoid": "42101013800",
+  "name": "138",
+  "hvi_score": 2.68470698,
+  "population": null,
+  "centroid_lat": 39.97646003597506,
+  "centroid_lon": -75.1771799610551
+ },
+ {
+  "geoid": "42101013900",
+  "name": "139",
+  "hvi_score": 4.08491594,
+  "population": null,
+  "centroid_lat": 39.975065850189985,
+  "centroid_lon": -75.1711872807734
+ },
+ {
+  "geoid": "42101014000",
+  "name": "140",
+  "hvi_score": 1.20738929,
+  "population": null,
+  "centroid_lat": 39.97354456565105,
+  "centroid_lon": -75.16309874508218
+ },
+ {
+  "geoid": "42101014100",
+  "name": "141",
+  "hvi_score": 4.49338077,
+  "population": null,
+  "centroid_lat": 39.97088663465292,
+  "centroid_lon": -75.15245838762831
+ },
+ {
+  "geoid": "42101014200",
+  "name": "142",
+  "hvi_score": -7.34782204,
+  "population": null,
+  "centroid_lat": 39.96541280437368,
+  "centroid_lon": -75.13649045818087
+ },
+ {
+  "geoid": "42101014300",
+  "name": "143",
+  "hvi_score": -4.82698688,
+  "population": null,
+  "centroid_lat": 39.96793761080261,
+  "centroid_lon": -75.12625594376604
+ },
+ {
+  "geoid": "42101014400",
+  "name": "144",
+  "hvi_score": 0.10305075,
+  "population": null,
+  "centroid_lat": 39.97223818368367,
+  "centroid_lon": -75.14009795292543
+ },
+ {
+  "geoid": "42101014500",
+  "name": "145",
+  "hvi_score": 4.02905455,
+  "population": null,
+  "centroid_lat": 39.97608104629233,
+  "centroid_lon": -75.1484218229877
+ },
+ {
+  "geoid": "42101014600",
+  "name": "146",
+  "hvi_score": 0.5199169,
+  "population": null,
+  "centroid_lat": 39.9764399805535,
+  "centroid_lon": -75.15470194329559
+ },
+ {
+  "geoid": "42101014700",
+  "name": "147",
+  "hvi_score": -0.21318241,
+  "population": null,
+  "centroid_lat": 39.978557744502005,
+  "centroid_lon": -75.16202856869633
+ },
+ {
+  "geoid": "42101014800",
+  "name": "148",
+  "hvi_score": 8.1449934,
+  "population": null,
+  "centroid_lat": 39.980214266901605,
+  "centroid_lon": -75.16916398359355
+ },
+ {
+  "geoid": "42101014900",
+  "name": "149",
+  "hvi_score": 6.9292799,
+  "population": null,
+  "centroid_lat": 39.981659801976946,
+  "centroid_lon": -75.18040580337615
+ },
+ {
+  "geoid": "42101015200",
+  "name": "152",
+  "hvi_score": 5.88843074,
+  "population": null,
+  "centroid_lat": 39.985453616130094,
+  "centroid_lon": -75.17003618958245
+ },
+ {
+  "geoid": "42101015300",
+  "name": "153",
+  "hvi_score": 0.11578412,
+  "population": null,
+  "centroid_lat": 39.98377390511919,
+  "centroid_lon": -75.16088754489778
+ },
+ {
+  "geoid": "42101015600",
+  "name": "156",
+  "hvi_score": 3.13279226,
+  "population": null,
+  "centroid_lat": 39.979016072107676,
+  "centroid_lon": -75.14189372651094
+ },
+ {
+  "geoid": "42101024300",
+  "name": "243",
+  "hvi_score": 2.63737427,
+  "population": null,
+  "centroid_lat": 40.02159497127832,
+  "centroid_lon": -75.17104005859015
+ },
+ {
+  "geoid": "42101024400",
+  "name": "244",
+  "hvi_score": 3.39047676,
+  "population": null,
+  "centroid_lat": 40.02483810682134,
+  "centroid_lon": -75.16389521573352
+ },
+ {
+  "geoid": "42101024500",
+  "name": "245",
+  "hvi_score": 6.42501621,
+  "population": null,
+  "centroid_lat": 40.03333593847227,
+  "centroid_lon": -75.16204137510607
+ },
+ {
+  "geoid": "42101024600",
+  "name": "246",
+  "hvi_score": 4.58113627,
+  "population": null,
+  "centroid_lat": 40.03855850286768,
+  "centroid_lon": -75.17199526188858
+ },
+ {
+  "geoid": "42101024700",
+  "name": "247",
+  "hvi_score": 3.36539172,
+  "population": null,
+  "centroid_lat": 40.041712112734714,
+  "centroid_lon": -75.1645321800685
+ },
+ {
+  "geoid": "42101024800",
+  "name": "248",
+  "hvi_score": 2.59541402,
+  "population": null,
+  "centroid_lat": 40.04685402084973,
+  "centroid_lon": -75.1668847261367
+ },
+ {
+  "geoid": "42101024900",
+  "name": "249",
+  "hvi_score": 5.41904008,
+  "population": null,
+  "centroid_lat": 40.0511105004208,
+  "centroid_lon": -75.16011910517196
+ },
+ {
+  "geoid": "42101025200",
+  "name": "252",
+  "hvi_score": 3.91752796,
+  "population": null,
+  "centroid_lat": 40.04684485827816,
+  "centroid_lon": -75.17716158556264
+ },
+ {
+  "geoid": "42101025300",
+  "name": "253",
+  "hvi_score": 1.8319051,
+  "population": null,
+  "centroid_lat": 40.05422921508537,
+  "centroid_lon": -75.18222289140597
+ },
+ {
+  "geoid": "42101025400",
+  "name": "254",
+  "hvi_score": 0.88853604,
+  "population": null,
+  "centroid_lat": 40.06042970210887,
+  "centroid_lon": -75.1760746704249
+ },
+ {
+  "geoid": "42101025500",
+  "name": "255",
+  "hvi_score": -1.6571005,
+  "population": null,
+  "centroid_lat": 40.06258944761062,
+  "centroid_lon": -75.18406646810416
+ },
+ {
+  "geoid": "42101025600",
+  "name": "256",
+  "hvi_score": -3.85072392,
+  "population": null,
+  "centroid_lat": 40.06709422933064,
+  "centroid_lon": -75.18940919370085
+ },
+ {
+  "geoid": "42101028300",
+  "name": "283",
+  "hvi_score": 4.44490841,
+  "population": null,
+  "centroid_lat": 40.026060023351135,
+  "centroid_lon": -75.14385524472623
+ },
+ {
+  "geoid": "42101028400",
+  "name": "284",
+  "hvi_score": 3.25400324,
+  "population": null,
+  "centroid_lat": 40.0251702294134,
+  "centroid_lon": -75.13820749554101
+ },
+ {
+  "geoid": "42101028500",
+  "name": "285",
+  "hvi_score": 4.33666991,
+  "population": null,
+  "centroid_lat": 40.028597965888,
+  "centroid_lon": -75.13379742149233
+ },
+ {
+  "geoid": "42101028600",
+  "name": "286",
+  "hvi_score": 3.64016009,
+  "population": null,
+  "centroid_lat": 40.02859040255566,
+  "centroid_lon": -75.12764172483499
+ },
+ {
+  "geoid": "42101028700",
+  "name": "287",
+  "hvi_score": 2.28152959,
+  "population": null,
+  "centroid_lat": 40.02179476553782,
+  "centroid_lon": -75.13156883674479
+ },
+ {
+  "geoid": "42101980200",
+  "name": "9802",
+  "hvi_score": -0.59510669,
+  "population": null,
+  "centroid_lat": 40.069947073694834,
+  "centroid_lon": -75.04916306537353
+ },
+ {
+  "geoid": "42101034400",
+  "name": "344",
+  "hvi_score": -4.99675927,
+  "population": null,
+  "centroid_lat": 40.09394909909735,
+  "centroid_lon": -75.05484665896684
+ },
+ {
+  "geoid": "42101034600",
+  "name": "346",
+  "hvi_score": -1.70593847,
+  "population": null,
+  "centroid_lat": 40.07225905265638,
+  "centroid_lon": -75.02459668709153
+ },
+ {
+  "geoid": "42101006400",
+  "name": "64",
+  "hvi_score": 2.07764358,
+  "population": null,
+  "centroid_lat": 39.92549667518431,
+  "centroid_lon": -75.24205782191794
+ },
+ {
+  "geoid": "42101012100",
+  "name": "121",
+  "hvi_score": 1.73727201,
+  "population": null,
+  "centroid_lat": 39.995960751968965,
+  "centroid_lon": -75.22263859272486
+ },
+ {
+  "geoid": "42101013500",
+  "name": "135",
+  "hvi_score": -4.15433836,
+  "population": null,
+  "centroid_lat": 39.96936606570989,
+  "centroid_lon": -75.17003956520254
+ },
+ {
+  "geoid": "42101006500",
+  "name": "65",
+  "hvi_score": 3.46478903,
+  "population": null,
+  "centroid_lat": 39.93662848483904,
+  "centroid_lon": -75.23651522909756
+ },
+ {
+  "geoid": "42101006600",
+  "name": "66",
+  "hvi_score": 6.82149103,
+  "population": null,
+  "centroid_lat": 39.92932477573878,
+  "centroid_lon": -75.22984511131594
+ },
+ {
+  "geoid": "42101012500",
+  "name": "125",
+  "hvi_score": -4.59221175,
+  "population": null,
+  "centroid_lat": 39.961379200957964,
+  "centroid_lon": -75.17181872772889
+ },
+ {
+  "geoid": "42101003200",
+  "name": "32",
+  "hvi_score": 3.64611538,
+  "population": null,
+  "centroid_lat": 39.93331066026216,
+  "centroid_lon": -75.18542153117183
+ },
+ {
+  "geoid": "42101036301",
+  "name": "363.01",
+  "hvi_score": -4.16559341,
+  "population": null,
+  "centroid_lat": 40.0898781595493,
+  "centroid_lon": -74.96545864023939
+ },
+ {
+  "geoid": "42101013100",
+  "name": "131",
+  "hvi_score": 0.25182253,
+  "population": null,
+  "centroid_lat": 39.9651402723586,
+  "centroid_lon": -75.15074058240185
+ },
+ {
+  "geoid": "42101013200",
+  "name": "132",
+  "hvi_score": 3.78086753,
+  "population": null,
+  "centroid_lat": 39.96621381053991,
+  "centroid_lon": -75.15713620937669
+ },
+ {
+  "geoid": "42101013300",
+  "name": "133",
+  "hvi_score": -1.57147599,
+  "population": null,
+  "centroid_lat": 39.9666222781638,
+  "centroid_lon": -75.16294825919698
+ },
+ {
+  "geoid": "42101036400",
+  "name": "364",
+  "hvi_score": 2.21460479,
+  "population": null,
+  "centroid_lat": 40.11297682628432,
+  "centroid_lon": -74.98679302578687
+ },
+ {
+  "geoid": "42101036600",
+  "name": "366",
+  "hvi_score": -5.74998903,
+  "population": null,
+  "centroid_lat": 39.94468243587329,
+  "centroid_lon": -75.13895057309206
+ },
+ {
+  "geoid": "42101030501",
+  "name": "305.01",
+  "hvi_score": 2.06606996,
+  "population": null,
+  "centroid_lat": 40.042825968040304,
+  "centroid_lon": -75.09943758012943
+ },
+ {
+  "geoid": "42101013700",
+  "name": "137",
+  "hvi_score": 1.71596109,
+  "population": null,
+  "centroid_lat": 39.97728468899867,
+  "centroid_lon": -75.18423493038023
+ },
+ {
+  "geoid": "42101017000",
+  "name": "170",
+  "hvi_score": -0.17989224,
+  "population": null,
+  "centroid_lat": 40.0077202612553,
+  "centroid_lon": -75.18179556710056
+ },
+ {
+  "geoid": "42101017100",
+  "name": "171",
+  "hvi_score": 3.79060398,
+  "population": null,
+  "centroid_lat": 40.00275345015967,
+  "centroid_lon": -75.17632693913032
+ },
+ {
+  "geoid": "42101029300",
+  "name": "293",
+  "hvi_score": 3.26336278,
+  "population": null,
+  "centroid_lat": 40.01376398627686,
+  "centroid_lon": -75.09176837197802
+ },
+ {
+  "geoid": "42101029200",
+  "name": "292",
+  "hvi_score": 0.6965317,
+  "population": null,
+  "centroid_lat": 40.023857603026734,
+  "centroid_lon": -75.10087349277654
+ },
+ {
+  "geoid": "42101029400",
+  "name": "294",
+  "hvi_score": 5.05721919,
+  "population": null,
+  "centroid_lat": 40.009488378476334,
+  "centroid_lon": -75.08547469147068
+ },
+ {
+  "geoid": "42101029800",
+  "name": "298",
+  "hvi_score": 1.52665878,
+  "population": null,
+  "centroid_lat": 40.0159589234628,
+  "centroid_lon": -75.06779672074327
+ },
+ {
+  "geoid": "42101033300",
+  "name": "333",
+  "hvi_score": -1.38623476,
+  "population": null,
+  "centroid_lat": 40.055221850343955,
+  "centroid_lon": -75.04392185521489
+ },
+ {
+  "geoid": "42101033400",
+  "name": "334",
+  "hvi_score": -0.03602686,
+  "population": null,
+  "centroid_lat": 40.05354468145932,
+  "centroid_lon": -75.05294934867536
+ },
+ {
+  "geoid": "42101000600",
+  "name": "6",
+  "hvi_score": -6.59014617,
+  "population": null,
+  "centroid_lat": 39.94939387916572,
+  "centroid_lon": -75.15833751047361
+ },
+ {
+  "geoid": "42101000700",
+  "name": "7",
+  "hvi_score": -4.79239943,
+  "population": null,
+  "centroid_lat": 39.95119282448028,
+  "centroid_lon": -75.17282001076586
+ },
+ {
+  "geoid": "42101003300",
+  "name": "33",
+  "hvi_score": 2.34574849,
+  "population": null,
+  "centroid_lat": 39.93833883585346,
+  "centroid_lon": -75.19622811953886
+ },
+ {
+  "geoid": "42101003600",
+  "name": "36",
+  "hvi_score": 5.02174378,
+  "population": null,
+  "centroid_lat": 39.92793306252829,
+  "centroid_lon": -75.19202429070252
+ },
+ {
+  "geoid": "42101003701",
+  "name": "37.01",
+  "hvi_score": 1.94928746,
+  "population": null,
+  "centroid_lat": 39.927682422770026,
+  "centroid_lon": -75.180668461673
+ },
+ {
+  "geoid": "42101003702",
+  "name": "37.02",
+  "hvi_score": 1.69042358,
+  "population": null,
+  "centroid_lat": 39.92453741621911,
+  "centroid_lon": -75.18243791360644
+ },
+ {
+  "geoid": "42101004101",
+  "name": "41.01",
+  "hvi_score": 4.6,
+  "population": null,
+  "centroid_lat": 39.922970688358355,
+  "centroid_lon": -75.15897679230385
+ },
+ {
+  "geoid": "42101004002",
+  "name": "40.02",
+  "hvi_score": -3.32417016,
+  "population": null,
+  "centroid_lat": 39.918903983057156,
+  "centroid_lon": -75.16741881776439
+ },
+ {
+  "geoid": "42101003902",
+  "name": "39.02",
+  "hvi_score": -4.6506281,
+  "population": null,
+  "centroid_lat": 39.91672584558481,
+  "centroid_lon": -75.17441403046566
+ },
+ {
+  "geoid": "42101004001",
+  "name": "40.01",
+  "hvi_score": -2.07256281,
+  "population": null,
+  "centroid_lat": 39.92381307710728,
+  "centroid_lon": -75.1662133589959
+ },
+ {
+  "geoid": "42101004102",
+  "name": "41.02",
+  "hvi_score": 2.31169899,
+  "population": null,
+  "centroid_lat": 39.917952149430626,
+  "centroid_lon": -75.16006559887269
+ },
+ {
+  "geoid": "42101004202",
+  "name": "42.02",
+  "hvi_score": -1.5976083,
+  "population": null,
+  "centroid_lat": 39.91686665715723,
+  "centroid_lon": -75.15163082948152
+ },
+ {
+  "geoid": "42101030700",
+  "name": "307",
+  "hvi_score": -1.2010623,
+  "population": null,
+  "centroid_lat": 40.057336207469326,
+  "centroid_lon": -75.08856108168074
+ },
+ {
+  "geoid": "42101030800",
+  "name": "308",
+  "hvi_score": -2.43926329,
+  "population": null,
+  "centroid_lat": 40.054793062052774,
+  "centroid_lon": -75.08190818711373
+ },
+ {
+  "geoid": "42101030900",
+  "name": "309",
+  "hvi_score": 0.72747124,
+  "population": null,
+  "centroid_lat": 40.04377404197055,
+  "centroid_lon": -75.08519361006329
+ },
+ {
+  "geoid": "42101031000",
+  "name": "310",
+  "hvi_score": -0.09929078,
+  "population": null,
+  "centroid_lat": 40.049738586851845,
+  "centroid_lon": -75.0744569362653
+ },
+ {
+  "geoid": "42101031200",
+  "name": "312",
+  "hvi_score": 1.93575128,
+  "population": null,
+  "centroid_lat": 40.03542955887656,
+  "centroid_lon": -75.07745751131507
+ },
+ {
+  "geoid": "42101031300",
+  "name": "313",
+  "hvi_score": 1.76486675,
+  "population": null,
+  "centroid_lat": 40.039328347499946,
+  "centroid_lon": -75.06981678508306
+ },
+ {
+  "geoid": "42101031600",
+  "name": "316",
+  "hvi_score": -1.80532824,
+  "population": null,
+  "centroid_lat": 40.03262223932056,
+  "centroid_lon": -75.05907450802091
+ },
+ {
+  "geoid": "42101031700",
+  "name": "317",
+  "hvi_score": -1.20120269,
+  "population": null,
+  "centroid_lat": 40.03061436885632,
+  "centroid_lon": -75.0684016833401
+ },
+ {
+  "geoid": "42101033702",
+  "name": "337.02",
+  "hvi_score": -2.50833257,
+  "population": null,
+  "centroid_lat": 40.07074249127376,
+  "centroid_lon": -75.0579437161197
+ },
+ {
+  "geoid": "42101031502",
+  "name": "315.02",
+  "hvi_score": -0.34715561,
+  "population": null,
+  "centroid_lat": 40.03927528126895,
+  "centroid_lon": -75.05487125598334
+ },
+ {
+  "geoid": "42101031401",
+  "name": "314.01",
+  "hvi_score": 1.64234557,
+  "population": null,
+  "centroid_lat": 40.04572305367392,
+  "centroid_lon": -75.06657556810073
+ },
+ {
+  "geoid": "42101036303",
+  "name": "363.03",
+  "hvi_score": -6.4361233,
+  "population": null,
+  "centroid_lat": 40.105111892209216,
+  "centroid_lon": -74.97036077207201
+ },
+ {
+  "geoid": "42101034701",
+  "name": "347.01",
+  "hvi_score": -2.38796713,
+  "population": null,
+  "centroid_lat": 40.06523799089897,
+  "centroid_lon": -75.03310358050979
+ },
+ {
+  "geoid": "42101034802",
+  "name": "348.02",
+  "hvi_score": -3.20515423,
+  "population": null,
+  "centroid_lat": 40.06392209302547,
+  "centroid_lon": -75.01393770544719
+ },
+ {
+  "geoid": "42101031402",
+  "name": "314.02",
+  "hvi_score": 4.56,
+  "population": null,
+  "centroid_lat": 40.04328885111848,
+  "centroid_lon": -75.06028848564813
+ },
+ {
+  "geoid": "42101016701",
+  "name": "167.01",
+  "hvi_score": 4.78018553,
+  "population": null,
+  "centroid_lat": 39.99120574581204,
+  "centroid_lon": -75.16190446596858
+ },
+ {
+  "geoid": "42101016702",
+  "name": "167.02",
+  "hvi_score": 5.02673057,
+  "population": null,
+  "centroid_lat": 39.9904274709498,
+  "centroid_lon": -75.15782019688302
+ },
+ {
+  "geoid": "42101017300",
+  "name": "173",
+  "hvi_score": 6.67063689,
+  "population": null,
+  "centroid_lat": 39.99858007468764,
+  "centroid_lon": -75.16093644868552
+ },
+ {
+  "geoid": "42101017400",
+  "name": "174",
+  "hvi_score": 5.50620408,
+  "population": null,
+  "centroid_lat": 39.996223443374525,
+  "centroid_lon": -75.15036121412103
+ },
+ {
+  "geoid": "42101017500",
+  "name": "175",
+  "hvi_score": 6.06518313,
+  "population": null,
+  "centroid_lat": 39.99744543424395,
+  "centroid_lon": -75.14278448868495
+ },
+ {
+  "geoid": "42101017800",
+  "name": "178",
+  "hvi_score": 2.44417458,
+  "population": null,
+  "centroid_lat": 39.99138268493048,
+  "centroid_lon": -75.11730890948455
+ },
+ {
+  "geoid": "42101017900",
+  "name": "179",
+  "hvi_score": 0.40420539,
+  "population": null,
+  "centroid_lat": 39.98706280880982,
+  "centroid_lon": -75.11393664158162
+ },
+ {
+  "geoid": "42101018300",
+  "name": "183",
+  "hvi_score": -6.26284237,
+  "population": null,
+  "centroid_lat": 39.99559613906895,
+  "centroid_lon": -75.0748417269221
+ },
+ {
+  "geoid": "42101018400",
+  "name": "184",
+  "hvi_score": -5.32470007,
+  "population": null,
+  "centroid_lat": 39.99842105178336,
+  "centroid_lon": -75.06488498746543
+ },
+ {
+  "geoid": "42101018800",
+  "name": "188",
+  "hvi_score": 3.08242923,
+  "population": null,
+  "centroid_lat": 39.99737540047587,
+  "centroid_lon": -75.10583318053027
+ },
+ {
+  "geoid": "42101008200",
+  "name": "82",
+  "hvi_score": 3.19911036,
+  "population": null,
+  "centroid_lat": 39.94897626585014,
+  "centroid_lon": -75.24536856582527
+ },
+ {
+  "geoid": "42101021600",
+  "name": "216",
+  "hvi_score": -6.06767138,
+  "population": null,
+  "centroid_lat": 40.04100985919516,
+  "centroid_lon": -75.23874148899422
+ },
+ {
+  "geoid": "42101024100",
+  "name": "241",
+  "hvi_score": 6.17502225,
+  "population": null,
+  "centroid_lat": 40.03328300612749,
+  "centroid_lon": -75.17592044922685
+ },
+ {
+  "geoid": "42101024200",
+  "name": "242",
+  "hvi_score": 3.86247921,
+  "population": null,
+  "centroid_lat": 40.02852064555995,
+  "centroid_lon": -75.16971145934305
+ },
+ {
+  "geoid": "42101004201",
+  "name": "42.01",
+  "hvi_score": -3.7052089,
+  "population": null,
+  "centroid_lat": 39.921964973420316,
+  "centroid_lon": -75.15126685180465
+ },
+ {
+  "geoid": "42101007900",
+  "name": "79",
+  "hvi_score": -4.28681928,
+  "population": null,
+  "centroid_lat": 39.950472565377545,
+  "centroid_lon": -75.21826011801436
+ },
+ {
+  "geoid": "42101008000",
+  "name": "80",
+  "hvi_score": 2.33363595,
+  "population": null,
+  "centroid_lat": 39.95067073036119,
+  "centroid_lon": -75.22684564983075
+ },
+ {
+  "geoid": "42101017601",
+  "name": "176.01",
+  "hvi_score": 7.18890088,
+  "population": null,
+  "centroid_lat": 39.993943808034246,
+  "centroid_lon": -75.13434630175098
+ },
+ {
+  "geoid": "42101011700",
+  "name": "117",
+  "hvi_score": -2.94766608,
+  "population": null,
+  "centroid_lat": 39.99191718368909,
+  "centroid_lon": -75.24044801010811
+ },
+ {
+  "geoid": "42101008301",
+  "name": "83.01",
+  "hvi_score": 5.10387584,
+  "population": null,
+  "centroid_lat": 39.95775348434484,
+  "centroid_lon": -75.24658418362485
+ },
+ {
+  "geoid": "42101008400",
+  "name": "84",
+  "hvi_score": 3.97728947,
+  "population": null,
+  "centroid_lat": 39.957999181807985,
+  "centroid_lon": -75.23547102164333
+ },
+ {
+  "geoid": "42101008500",
+  "name": "85",
+  "hvi_score": 4.42433583,
+  "population": null,
+  "centroid_lat": 39.95689155251191,
+  "centroid_lon": -75.22654173767744
+ },
+ {
+  "geoid": "42101009000",
+  "name": "90",
+  "hvi_score": -4.43436056,
+  "population": null,
+  "centroid_lat": 39.95952257700387,
+  "centroid_lon": -75.19062831495629
+ },
+ {
+  "geoid": "42101009100",
+  "name": "91",
+  "hvi_score": 2.15760116,
+  "population": null,
+  "centroid_lat": 39.95942738544797,
+  "centroid_lon": -75.1977270806478
+ },
+ {
+  "geoid": "42101009200",
+  "name": "92",
+  "hvi_score": 2.98769394,
+  "population": null,
+  "centroid_lat": 39.960170179274996,
+  "centroid_lon": -75.20747507267184
+ },
+ {
+  "geoid": "42101009300",
+  "name": "93",
+  "hvi_score": 3.53782131,
+  "population": null,
+  "centroid_lat": 39.96229802526162,
+  "centroid_lon": -75.22403521329109
+ },
+ {
+  "geoid": "42101006700",
+  "name": "67",
+  "hvi_score": 3.41372228,
+  "population": null,
+  "centroid_lat": 39.92425116693231,
+  "centroid_lon": -75.22428365811082
+ },
+ {
+  "geoid": "42101006900",
+  "name": "69",
+  "hvi_score": 5.55742973,
+  "population": null,
+  "centroid_lat": 39.93089153543434,
+  "centroid_lon": -75.21460409717939
+ },
+ {
+  "geoid": "42101007000",
+  "name": "70",
+  "hvi_score": 3.60845026,
+  "population": null,
+  "centroid_lat": 39.93519537635976,
+  "centroid_lon": -75.221473255994
+ },
+ {
+  "geoid": "42101007200",
+  "name": "72",
+  "hvi_score": 5.17391425,
+  "population": null,
+  "centroid_lat": 39.94464627420043,
+  "centroid_lon": -75.23321971279935
+ },
+ {
+  "geoid": "42101007300",
+  "name": "73",
+  "hvi_score": 2.06146756,
+  "population": null,
+  "centroid_lat": 39.94482791433111,
+  "centroid_lon": -75.22329451735493
+ },
+ {
+  "geoid": "42101007400",
+  "name": "74",
+  "hvi_score": 3.87516187,
+  "population": null,
+  "centroid_lat": 39.94087132662183,
+  "centroid_lon": -75.21430663462294
+ },
+ {
+  "geoid": "42101007700",
+  "name": "77",
+  "hvi_score": -1.43586507,
+  "population": null,
+  "centroid_lat": 39.946364419452145,
+  "centroid_lon": -75.20826267672064
+ },
+ {
+  "geoid": "42101007800",
+  "name": "78",
+  "hvi_score": -2.1720773,
+  "population": null,
+  "centroid_lat": 39.946467465860195,
+  "centroid_lon": -75.21626654780142
+ },
+ {
+  "geoid": "42101011500",
+  "name": "115",
+  "hvi_score": 0.53101217,
+  "population": null,
+  "centroid_lat": 39.977378249798846,
+  "centroid_lon": -75.251833534673
+ },
+ {
+  "geoid": "42101011800",
+  "name": "118",
+  "hvi_score": 3.01954,
+  "population": null,
+  "centroid_lat": 39.98529843043776,
+  "centroid_lon": -75.23574233588779
+ },
+ {
+  "geoid": "42101011900",
+  "name": "119",
+  "hvi_score": 3.94893557,
+  "population": null,
+  "centroid_lat": 39.98612391193249,
+  "centroid_lon": -75.22884577391443
+ },
+ {
+  "geoid": "42101012000",
+  "name": "120",
+  "hvi_score": -2.01963048,
+  "population": null,
+  "centroid_lat": 39.995542034952926,
+  "centroid_lon": -75.22974754983889
+ },
+ {
+  "geoid": "42101027000",
+  "name": "270",
+  "hvi_score": 1.08439635,
+  "population": null,
+  "centroid_lat": 40.04933262682375,
+  "centroid_lon": -75.1331540652731
+ },
+ {
+  "geoid": "42101027100",
+  "name": "271",
+  "hvi_score": 2.89754164,
+  "population": null,
+  "centroid_lat": 40.049819676507184,
+  "centroid_lon": -75.12523139499396
+ },
+ {
+  "geoid": "42101027200",
+  "name": "272",
+  "hvi_score": 1.05183544,
+  "population": null,
+  "centroid_lat": 40.04734918684985,
+  "centroid_lon": -75.11784238233791
+ },
+ {
+  "geoid": "42101980000",
+  "name": "9800",
+  "hvi_score": -7.906208,
+  "population": null,
+  "centroid_lat": 39.985089810410045,
+  "centroid_lon": -75.20020247885029
+ },
+ {
+  "geoid": "42101026900",
+  "name": "269",
+  "hvi_score": 1.09468156,
+  "population": null,
+  "centroid_lat": 40.05562001581867,
+  "centroid_lon": -75.13237777260476
+ },
+ {
+  "geoid": "42101000804",
+  "name": "8.04",
+  "hvi_score": -6.30745061,
+  "population": null,
+  "centroid_lat": 39.9485741461714,
+  "centroid_lon": -75.16775868683385
+ },
+ {
+  "geoid": "42101027300",
+  "name": "273",
+  "hvi_score": 1.14237481,
+  "population": null,
+  "centroid_lat": 40.038674274567846,
+  "centroid_lon": -75.11853264664144
+ },
+ {
+  "geoid": "42101027500",
+  "name": "275",
+  "hvi_score": 1.3817359,
+  "population": null,
+  "centroid_lat": 40.04007748634232,
+  "centroid_lon": -75.13228129944403
+ },
+ {
+  "geoid": "42101027600",
+  "name": "276",
+  "hvi_score": 3.03001898,
+  "population": null,
+  "centroid_lat": 40.04296772388167,
+  "centroid_lon": -75.13930062312431
+ },
+ {
+  "geoid": "42101027700",
+  "name": "277",
+  "hvi_score": 5.90033564,
+  "population": null,
+  "centroid_lat": 40.050553792904566,
+  "centroid_lon": -75.15122938202124
+ },
+ {
+  "geoid": "42101027800",
+  "name": "278",
+  "hvi_score": 4.15577353,
+  "population": null,
+  "centroid_lat": 40.04253737937488,
+  "centroid_lon": -75.14716519599864
+ },
+ {
+  "geoid": "42101001202",
+  "name": "12.02",
+  "hvi_score": -6.59327455,
+  "population": null,
+  "centroid_lat": 39.94592126198112,
+  "centroid_lon": -75.1699501934674
+ },
+ {
+  "geoid": "42101034900",
+  "name": "349",
+  "hvi_score": -1.82950313,
+  "population": null,
+  "centroid_lat": 40.04539443778242,
+  "centroid_lon": -75.00907851653302
+ },
+ {
+  "geoid": "42101035100",
+  "name": "351",
+  "hvi_score": -3.20286636,
+  "population": null,
+  "centroid_lat": 40.0476695290943,
+  "centroid_lon": -74.98541638839724
+ },
+ {
+  "geoid": "42101035200",
+  "name": "352",
+  "hvi_score": -5.33539767,
+  "population": null,
+  "centroid_lat": 40.055703369365524,
+  "centroid_lon": -74.99196543743938
+ },
+ {
+  "geoid": "42101035301",
+  "name": "353.01",
+  "hvi_score": -6.14200512,
+  "population": null,
+  "centroid_lat": 40.06731102779368,
+  "centroid_lon": -74.98919882628802
+ },
+ {
+  "geoid": "42101026301",
+  "name": "263.01",
+  "hvi_score": 2.90872358,
+  "population": null,
+  "centroid_lat": 40.07282589512548,
+  "centroid_lon": -75.16371506242847
+ },
+ {
+  "geoid": "42101021700",
+  "name": "217",
+  "hvi_score": -6.31351073,
+  "population": null,
+  "centroid_lat": 40.045037670080845,
+  "centroid_lon": -75.22394852916477
+ },
+ {
+  "geoid": "42101021800",
+  "name": "218",
+  "hvi_score": -4.17594214,
+  "population": null,
+  "centroid_lat": 40.05747163501659,
+  "centroid_lon": -75.23234670224257
+ },
+ {
+  "geoid": "42101021900",
+  "name": "219",
+  "hvi_score": -6.94340163,
+  "population": null,
+  "centroid_lat": 40.05098113396281,
+  "centroid_lon": -75.24372898942495
+ },
+ {
+  "geoid": "42101022000",
+  "name": "220",
+  "hvi_score": -4.87365023,
+  "population": null,
+  "centroid_lat": 40.059184512063176,
+  "centroid_lon": -75.25022141355257
+ },
+ {
+  "geoid": "42101980100",
+  "name": "9801",
+  "hvi_score": -5.58091181,
+  "population": null,
+  "centroid_lat": 40.048177390475786,
+  "centroid_lon": -75.21265680366477
+ },
+ {
+  "geoid": "42101023900",
+  "name": "239",
+  "hvi_score": 1.25171322,
+  "population": null,
+  "centroid_lat": 40.033995822503066,
+  "centroid_lon": -75.18735069332742
+ },
+ {
+  "geoid": "42101023100",
+  "name": "231",
+  "hvi_score": -8.35368055,
+  "population": null,
+  "centroid_lat": 40.06637520907817,
+  "centroid_lon": -75.20295947328032
+ },
+ {
+  "geoid": "42101023500",
+  "name": "235",
+  "hvi_score": -5.0582113,
+  "population": null,
+  "centroid_lat": 40.03945628569733,
+  "centroid_lon": -75.20088132763128
+ },
+ {
+  "geoid": "42101023600",
+  "name": "236",
+  "hvi_score": -3.90475557,
+  "population": null,
+  "centroid_lat": 40.0427243558436,
+  "centroid_lon": -75.19469697507778
+ },
+ {
+  "geoid": "42101023700",
+  "name": "237",
+  "hvi_score": -1.87257159,
+  "population": null,
+  "centroid_lat": 40.04874917083003,
+  "centroid_lon": -75.18860990119903
+ },
+ {
+  "geoid": "42101023800",
+  "name": "238",
+  "hvi_score": -1.02045609,
+  "population": null,
+  "centroid_lat": 40.03894685599065,
+  "centroid_lon": -75.18270649740846
+ },
+ {
+  "geoid": "42101024000",
+  "name": "240",
+  "hvi_score": -1.31303122,
+  "population": null,
+  "centroid_lat": 40.028090340626285,
+  "centroid_lon": -75.17946514607807
+ },
+ {
+  "geoid": "42101025700",
+  "name": "257",
+  "hvi_score": -3.24000514,
+  "population": null,
+  "centroid_lat": 40.072464677873384,
+  "centroid_lon": -75.19628718356955
+ },
+ {
+  "geoid": "42101025800",
+  "name": "258",
+  "hvi_score": 1.1789954,
+  "population": null,
+  "centroid_lat": 40.073986867842045,
+  "centroid_lon": -75.18231276679842
+ },
+ {
+  "geoid": "42101025900",
+  "name": "259",
+  "hvi_score": 2.18922654,
+  "population": null,
+  "centroid_lat": 40.079938252870726,
+  "centroid_lon": -75.17597775187194
+ },
+ {
+  "geoid": "42101009802",
+  "name": "98.02",
+  "hvi_score": 0.73484394,
+  "population": null,
+  "centroid_lat": 39.974589845730435,
+  "centroid_lon": -75.26769599236887
+ },
+ {
+  "geoid": "42101018001",
+  "name": "180.01",
+  "hvi_score": -4.32601905,
+  "population": null,
+  "centroid_lat": 39.98106622070682,
+  "centroid_lon": -75.11280240868075
+ },
+ {
+  "geoid": "42101017702",
+  "name": "177.02",
+  "hvi_score": 6.17916403,
+  "population": null,
+  "centroid_lat": 39.99507152149213,
+  "centroid_lon": -75.12314266161685
+ },
+ {
+  "geoid": "42101017701",
+  "name": "177.01",
+  "hvi_score": 3.73703533,
+  "population": null,
+  "centroid_lat": 39.996456624553836,
+  "centroid_lon": -75.11675567353662
+ },
+ {
+  "geoid": "42101035602",
+  "name": "356.02",
+  "hvi_score": -5.04819312,
+  "population": null,
+  "centroid_lat": 40.105621459345215,
+  "centroid_lon": -75.04520429490213
+ },
+ {
+  "geoid": "42101035701",
+  "name": "357.01",
+  "hvi_score": -0.19079626,
+  "population": null,
+  "centroid_lat": 40.10931720891073,
+  "centroid_lon": -75.02851013867844
+ },
+ {
+  "geoid": "42101035702",
+  "name": "357.02",
+  "hvi_score": -2.0293248,
+  "population": null,
+  "centroid_lat": 40.113100429143174,
+  "centroid_lon": -75.03743370963065
+ },
+ {
+  "geoid": "42101035601",
+  "name": "356.01",
+  "hvi_score": -2.29852689,
+  "population": null,
+  "centroid_lat": 40.09664880345066,
+  "centroid_lon": -75.03767418879896
+ },
+ {
+  "geoid": "42101015101",
+  "name": "151.01",
+  "hvi_score": 5.1738151,
+  "population": null,
+  "centroid_lat": 39.986973037434986,
+  "centroid_lon": -75.1857528525164
+ },
+ {
+  "geoid": "42101015102",
+  "name": "151.02",
+  "hvi_score": 6.11393485,
+  "population": null,
+  "centroid_lat": 39.986162285365346,
+  "centroid_lon": -75.17941222475281
+ },
+ {
+  "geoid": "42101036501",
+  "name": "365.01",
+  "hvi_score": -3.42282251,
+  "population": null,
+  "centroid_lat": 40.12932454961547,
+  "centroid_lon": -75.01319809451903
+ },
+ {
+  "geoid": "42101980400",
+  "name": "9804",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.880436088530175,
+  "centroid_lon": -75.23187310823951
+ },
+ {
+  "geoid": "42101013402",
+  "name": "134.02",
+  "hvi_score": -6.29920879,
+  "population": null,
+  "centroid_lat": 39.96537189219049,
+  "centroid_lon": -75.16903547231803
+ },
+ {
+  "geoid": "42101013401",
+  "name": "134.01",
+  "hvi_score": -5.56529787,
+  "population": null,
+  "centroid_lat": 39.96596021251597,
+  "centroid_lon": -75.17525543144356
+ },
+ {
+  "geoid": "42101013601",
+  "name": "136.01",
+  "hvi_score": -7.27615146,
+  "population": null,
+  "centroid_lat": 39.96897927693596,
+  "centroid_lon": -75.17858041660007
+ },
+ {
+  "geoid": "42101037900",
+  "name": "379",
+  "hvi_score": -3.66966892,
+  "population": null,
+  "centroid_lat": 39.99109923468117,
+  "centroid_lon": -75.09271832524311
+ },
+ {
+  "geoid": "42101038200",
+  "name": "382",
+  "hvi_score": 0.57571673,
+  "population": null,
+  "centroid_lat": 39.99746777020734,
+  "centroid_lon": -75.09746860616983
+ },
+ {
+  "geoid": "42101038000",
+  "name": "380",
+  "hvi_score": -1.16524097,
+  "population": null,
+  "centroid_lat": 40.00523675209301,
+  "centroid_lon": -75.08078769135307
+ },
+ {
+  "geoid": "42101000100",
+  "name": "1",
+  "hvi_score": -7.51458514,
+  "population": null,
+  "centroid_lat": 39.952396376654434,
+  "centroid_lon": -75.14666780115022
+ },
+ {
+  "geoid": "42101038100",
+  "name": "381",
+  "hvi_score": 0.04974259,
+  "population": null,
+  "centroid_lat": 40.0178818617869,
+  "centroid_lon": -75.03915333594914
+ },
+ {
+  "geoid": "42101038400",
+  "name": "384",
+  "hvi_score": -5.8521923,
+  "population": null,
+  "centroid_lat": 40.07113175244185,
+  "centroid_lon": -75.233815008787
+ },
+ {
+  "geoid": "42101000200",
+  "name": "2",
+  "hvi_score": 0.94675523,
+  "population": null,
+  "centroid_lat": 39.955409257250864,
+  "centroid_lon": -75.15698033392479
+ },
+ {
+  "geoid": "42101000300",
+  "name": "3",
+  "hvi_score": -5.43949107,
+  "population": null,
+  "centroid_lat": 39.957120216735845,
+  "centroid_lon": -75.17091817627838
+ },
+ {
+  "geoid": "42101000500",
+  "name": "5",
+  "hvi_score": -0.96403119,
+  "population": null,
+  "centroid_lat": 39.95196297852144,
+  "centroid_lon": -75.15818042264138
+ },
+ {
+  "geoid": "42101027901",
+  "name": "279.01",
+  "hvi_score": 3.02559228,
+  "population": null,
+  "centroid_lat": 40.04589744582648,
+  "centroid_lon": -75.15445109153733
+ },
+ {
+  "geoid": "42101027902",
+  "name": "279.02",
+  "hvi_score": -0.56705797,
+  "population": null,
+  "centroid_lat": 40.0374543091297,
+  "centroid_lon": -75.15430537795433
+ },
+ {
+  "geoid": "42101008101",
+  "name": "81.01",
+  "hvi_score": 4.57457417,
+  "population": null,
+  "centroid_lat": 39.94837424923874,
+  "centroid_lon": -75.23605314623693
+ },
+ {
+  "geoid": "42101007102",
+  "name": "71.02",
+  "hvi_score": 4.77106429,
+  "population": null,
+  "centroid_lat": 39.94092995879649,
+  "centroid_lon": -75.22825386235782
+ },
+ {
+  "geoid": "42101008601",
+  "name": "86.01",
+  "hvi_score": -2.70721027,
+  "population": null,
+  "centroid_lat": 39.95374359315087,
+  "centroid_lon": -75.21659595854823
+ },
+ {
+  "geoid": "42101008802",
+  "name": "88.02",
+  "hvi_score": 0.40552242,
+  "population": null,
+  "centroid_lat": 39.95296537253218,
+  "centroid_lon": -75.2027712961169
+ },
+ {
+  "geoid": "42101008702",
+  "name": "87.02",
+  "hvi_score": -4.15147855,
+  "population": null,
+  "centroid_lat": 39.95382064975642,
+  "centroid_lon": -75.20704622866802
+ },
+ {
+  "geoid": "42101008701",
+  "name": "87.01",
+  "hvi_score": -4.63154884,
+  "population": null,
+  "centroid_lat": 39.95357547106475,
+  "centroid_lon": -75.21050153500272
+ },
+ {
+  "geoid": "42101008102",
+  "name": "81.02",
+  "hvi_score": 5.67833423,
+  "population": null,
+  "centroid_lat": 39.95223136379487,
+  "centroid_lon": -75.23456150574104
+ },
+ {
+  "geoid": "42101008602",
+  "name": "86.02",
+  "hvi_score": 2.40395342,
+  "population": null,
+  "centroid_lat": 39.95698202469008,
+  "centroid_lon": -75.21670599656477
+ },
+ {
+  "geoid": "42101037500",
+  "name": "375",
+  "hvi_score": -2.74632908,
+  "population": null,
+  "centroid_lat": 39.98438364835143,
+  "centroid_lon": -75.25435626465676
+ },
+ {
+  "geoid": "42101000801",
+  "name": "8.01",
+  "hvi_score": -6.49776845,
+  "population": null,
+  "centroid_lat": 39.9500644560945,
+  "centroid_lon": -75.18009942912802
+ },
+ {
+  "geoid": "42101001101",
+  "name": "11.01",
+  "hvi_score": -4.92075212,
+  "population": null,
+  "centroid_lat": 39.945001243275875,
+  "centroid_lon": -75.16252640627368
+ },
+ {
+  "geoid": "42101027402",
+  "name": "274.02",
+  "hvi_score": 2.37208838,
+  "population": null,
+  "centroid_lat": 40.03907956223678,
+  "centroid_lon": -75.12513782932896
+ },
+ {
+  "geoid": "42101036502",
+  "name": "365.02",
+  "hvi_score": -6.4652541,
+  "population": null,
+  "centroid_lat": 40.12348019528249,
+  "centroid_lon": -74.99949843395154
+ },
+ {
+  "geoid": "42101036700",
+  "name": "367",
+  "hvi_score": -5.60115907,
+  "population": null,
+  "centroid_lat": 39.960738243478716,
+  "centroid_lon": -75.14398671946171
+ },
+ {
+  "geoid": "42101037600",
+  "name": "376",
+  "hvi_score": -0.80294335,
+  "population": null,
+  "centroid_lat": 39.95991009626269,
+  "centroid_lon": -75.15516847268282
+ },
+ {
+  "geoid": "42101038700",
+  "name": "387",
+  "hvi_score": -5.65236441,
+  "population": null,
+  "centroid_lat": 40.08331444701185,
+  "centroid_lon": -75.21435608728454
+ },
+ {
+  "geoid": "42101038600",
+  "name": "386",
+  "hvi_score": -6.17628087,
+  "population": null,
+  "centroid_lat": 40.058090830222106,
+  "centroid_lon": -75.21036579687292
+ },
+ {
+  "geoid": "42101038500",
+  "name": "385",
+  "hvi_score": -6.10957956,
+  "population": null,
+  "centroid_lat": 40.075908545901505,
+  "centroid_lon": -75.21375575862847
+ },
+ {
+  "geoid": "42101029900",
+  "name": "299",
+  "hvi_score": 2.86623005,
+  "population": null,
+  "centroid_lat": 40.01315563896014,
+  "centroid_lon": -75.07471736331709
+ },
+ {
+  "geoid": "42101038800",
+  "name": "388",
+  "hvi_score": -4.62366484,
+  "population": null,
+  "centroid_lat": 40.05773217656821,
+  "centroid_lon": -75.19682087473468
+ },
+ {
+  "geoid": "42101038900",
+  "name": "389",
+  "hvi_score": 2.66974708,
+  "population": null,
+  "centroid_lat": 40.054352659278464,
+  "centroid_lon": -75.16827900365844
+ },
+ {
+  "geoid": "42101037300",
+  "name": "373",
+  "hvi_score": -5.48451964,
+  "population": null,
+  "centroid_lat": 39.90544184355632,
+  "centroid_lon": -75.18374108174955
+ },
+ {
+  "geoid": "42101037200",
+  "name": "372",
+  "hvi_score": -1.77485997,
+  "population": null,
+  "centroid_lat": 39.91295801027589,
+  "centroid_lon": -75.15993334152066
+ },
+ {
+  "geoid": "42101980600",
+  "name": "9806",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.90554993269861,
+  "centroid_lon": -75.17071534436663
+ },
+ {
+  "geoid": "42101033701",
+  "name": "337.01",
+  "hvi_score": -0.52735066,
+  "population": null,
+  "centroid_lat": 40.06723509253147,
+  "centroid_lon": -75.04826422692128
+ },
+ {
+  "geoid": "42101026000",
+  "name": "260",
+  "hvi_score": 1.41248875,
+  "population": null,
+  "centroid_lat": 40.07612854997837,
+  "centroid_lon": -75.16946008100575
+ },
+ {
+  "geoid": "42101026100",
+  "name": "261",
+  "hvi_score": 3.51319449,
+  "population": null,
+  "centroid_lat": 40.07047399972577,
+  "centroid_lon": -75.17552143520155
+ },
+ {
+  "geoid": "42101026200",
+  "name": "262",
+  "hvi_score": 2.23933569,
+  "population": null,
+  "centroid_lat": 40.06650359202972,
+  "centroid_lon": -75.1692203990487
+ },
+ {
+  "geoid": "42101034801",
+  "name": "348.01",
+  "hvi_score": -4.8694087,
+  "population": null,
+  "centroid_lat": 40.054407443610565,
+  "centroid_lon": -75.01582568394937
+ },
+ {
+  "geoid": "42101026302",
+  "name": "263.02",
+  "hvi_score": 2.84985773,
+  "population": null,
+  "centroid_lat": 40.06875473551474,
+  "centroid_lon": -75.15719655842577
+ },
+ {
+  "geoid": "42101026400",
+  "name": "264",
+  "hvi_score": 2.70495004,
+  "population": null,
+  "centroid_lat": 40.06255605516491,
+  "centroid_lon": -75.1620088692019
+ },
+ {
+  "geoid": "42101026500",
+  "name": "265",
+  "hvi_score": 2.84818734,
+  "population": null,
+  "centroid_lat": 40.058732739266105,
+  "centroid_lon": -75.15469556570535
+ },
+ {
+  "geoid": "42101026600",
+  "name": "266",
+  "hvi_score": 3.1751648,
+  "population": null,
+  "centroid_lat": 40.0634846730129,
+  "centroid_lon": -75.1473396744632
+ },
+ {
+  "geoid": "42101026700",
+  "name": "267",
+  "hvi_score": 4.6345838,
+  "population": null,
+  "centroid_lat": 40.05476645045193,
+  "centroid_lon": -75.14792740069329
+ },
+ {
+  "geoid": "42101026800",
+  "name": "268",
+  "hvi_score": 2.83833464,
+  "population": null,
+  "centroid_lat": 40.05557111124152,
+  "centroid_lon": -75.1399284361538
+ },
+ {
+  "geoid": "42101030000",
+  "name": "300",
+  "hvi_score": 2.95802237,
+  "population": null,
+  "centroid_lat": 40.01868175905755,
+  "centroid_lon": -75.07809017242931
+ },
+ {
+  "geoid": "42101030100",
+  "name": "301",
+  "hvi_score": 1.8109598,
+  "population": null,
+  "centroid_lat": 40.02050415506267,
+  "centroid_lon": -75.08850717094549
+ },
+ {
+  "geoid": "42101030200",
+  "name": "302",
+  "hvi_score": 0.89625276,
+  "population": null,
+  "centroid_lat": 40.025995977437006,
+  "centroid_lon": -75.08231572387966
+ },
+ {
+  "geoid": "42101030600",
+  "name": "306",
+  "hvi_score": -1.26995808,
+  "population": null,
+  "centroid_lat": 40.05051373576888,
+  "centroid_lon": -75.09438008013399
+ },
+ {
+  "geoid": "42101038300",
+  "name": "383",
+  "hvi_score": 2.82279857,
+  "population": null,
+  "centroid_lat": 40.010872396999694,
+  "centroid_lon": -75.12490115562075
+ },
+ {
+  "geoid": "42101028200",
+  "name": "282",
+  "hvi_score": 4.400811,
+  "population": null,
+  "centroid_lat": 40.034866626023394,
+  "centroid_lon": -75.14032136230878
+ },
+ {
+  "geoid": "42101039000",
+  "name": "390",
+  "hvi_score": 2.01400552,
+  "population": null,
+  "centroid_lat": 40.0357381941096,
+  "centroid_lon": -75.09388889687156
+ },
+ {
+  "geoid": "42101037800",
+  "name": "378",
+  "hvi_score": -5.04948386,
+  "population": null,
+  "centroid_lat": 39.97966306222637,
+  "centroid_lon": -75.09499836238469
+ },
+ {
+  "geoid": "42101037700",
+  "name": "377",
+  "hvi_score": -0.267411,
+  "population": null,
+  "centroid_lat": 39.98244755969081,
+  "centroid_lon": -75.15069599951708
+ },
+ {
+  "geoid": "42101028000",
+  "name": "280",
+  "hvi_score": 4.67267892,
+  "population": null,
+  "centroid_lat": 40.02612857478738,
+  "centroid_lon": -75.15465094849344
+ },
+ {
+  "geoid": "42101028100",
+  "name": "281",
+  "hvi_score": 2.36298396,
+  "population": null,
+  "centroid_lat": 40.03045705064348,
+  "centroid_lon": -75.14913271815473
+ },
+ {
+  "geoid": "42101031800",
+  "name": "318",
+  "hvi_score": 1.60243303,
+  "population": null,
+  "centroid_lat": 40.03111115991568,
+  "centroid_lon": -75.0769918606978
+ },
+ {
+  "geoid": "42101031900",
+  "name": "319",
+  "hvi_score": -1.45546143,
+  "population": null,
+  "centroid_lat": 40.02306951858484,
+  "centroid_lon": -75.06490162893128
+ },
+ {
+  "geoid": "42101032000",
+  "name": "320",
+  "hvi_score": -3.24581531,
+  "population": null,
+  "centroid_lat": 40.027184714009636,
+  "centroid_lon": -75.05487016682804
+ },
+ {
+  "geoid": "42101032100",
+  "name": "321",
+  "hvi_score": -0.41584522,
+  "population": null,
+  "centroid_lat": 40.017031987709814,
+  "centroid_lon": -75.0589709358948
+ },
+ {
+  "geoid": "42101032300",
+  "name": "323",
+  "hvi_score": -2.10372082,
+  "population": null,
+  "centroid_lat": 40.02110243126753,
+  "centroid_lon": -75.05152844006652
+ },
+ {
+  "geoid": "42101032500",
+  "name": "325",
+  "hvi_score": -1.30020922,
+  "population": null,
+  "centroid_lat": 40.026401414879444,
+  "centroid_lon": -75.04525892830794
+ },
+ {
+  "geoid": "42101032600",
+  "name": "326",
+  "hvi_score": -2.60636773,
+  "population": null,
+  "centroid_lat": 40.03028667342867,
+  "centroid_lon": -75.03962903440744
+ },
+ {
+  "geoid": "42101989100",
+  "name": "9891",
+  "hvi_score": 3.94959278,
+  "population": null,
+  "centroid_lat": 40.03448364827295,
+  "centroid_lon": -75.00615994232979
+ },
+ {
+  "geoid": "42101032900",
+  "name": "329",
+  "hvi_score": -2.32715135,
+  "population": null,
+  "centroid_lat": 40.03731937272768,
+  "centroid_lon": -75.02626365782692
+ },
+ {
+  "geoid": "42101033000",
+  "name": "330",
+  "hvi_score": -2.11339582,
+  "population": null,
+  "centroid_lat": 40.0336129726523,
+  "centroid_lon": -75.03386028551319
+ },
+ {
+  "geoid": "42101036000",
+  "name": "360",
+  "hvi_score": -0.56952061,
+  "population": null,
+  "centroid_lat": 40.1047482056631,
+  "centroid_lon": -75.0104556645288
+ },
+ {
+  "geoid": "42101033200",
+  "name": "332",
+  "hvi_score": -4.23379948,
+  "population": null,
+  "centroid_lat": 40.044028724642644,
+  "centroid_lon": -75.04472671885726
+ },
+ {
+  "geoid": "42101980300",
+  "name": "9803",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 40.086660381983734,
+  "centroid_lon": -75.00626651970614
+ },
+ {
+  "geoid": "42101035500",
+  "name": "355",
+  "hvi_score": -1.54368735,
+  "population": null,
+  "centroid_lat": 40.09080966483607,
+  "centroid_lon": -75.02786307398608
+ },
+ {
+  "geoid": "42101035800",
+  "name": "358",
+  "hvi_score": -2.91564444,
+  "population": null,
+  "centroid_lat": 40.121264378684266,
+  "centroid_lon": -75.02538955576574
+ },
+ {
+  "geoid": "42101035900",
+  "name": "359",
+  "hvi_score": -2.67835416,
+  "population": null,
+  "centroid_lat": 40.11200761672174,
+  "centroid_lon": -75.01717331025074
+ },
+ {
+  "geoid": "42101036100",
+  "name": "361",
+  "hvi_score": -3.71896942,
+  "population": null,
+  "centroid_lat": 40.09912938568921,
+  "centroid_lon": -74.99079555162506
+ },
+ {
+  "geoid": "42101036203",
+  "name": "362.03",
+  "hvi_score": -6.04888368,
+  "population": null,
+  "centroid_lat": 40.07683806134961,
+  "centroid_lon": -74.97400123845698
+ },
+ {
+  "geoid": "42101036201",
+  "name": "362.01",
+  "hvi_score": -5.31892391,
+  "population": null,
+  "centroid_lat": 40.08187142479619,
+  "centroid_lon": -74.98602573205285
+ },
+ {
+  "geoid": "42101036302",
+  "name": "363.02",
+  "hvi_score": -4.68659382,
+  "population": null,
+  "centroid_lat": 40.0972997478904,
+  "centroid_lon": -74.98053987850152
+ },
+ {
+  "geoid": "42101002802",
+  "name": "28.02",
+  "hvi_score": -2.91896364,
+  "population": null,
+  "centroid_lat": 39.9288095657129,
+  "centroid_lon": -75.16140989588811
+ },
+ {
+  "geoid": "42101035302",
+  "name": "353.02",
+  "hvi_score": -5.04444407,
+  "population": null,
+  "centroid_lat": 40.07317668469649,
+  "centroid_lon": -74.99650947045792
+ },
+ {
+  "geoid": "42101002801",
+  "name": "28.01",
+  "hvi_score": -1.38189265,
+  "population": null,
+  "centroid_lat": 39.928982510409234,
+  "centroid_lon": -75.15683464727984
+ },
+ {
+  "geoid": "42101036900",
+  "name": "369",
+  "hvi_score": -4.45059977,
+  "population": null,
+  "centroid_lat": 39.94913452341979,
+  "centroid_lon": -75.19357959796427
+ },
+ {
+  "geoid": "42101001201",
+  "name": "12.01",
+  "hvi_score": -7.23059613,
+  "population": null,
+  "centroid_lat": 39.94712030481383,
+  "centroid_lon": -75.18009152980997
+ },
+ {
+  "geoid": "42101000803",
+  "name": "8.03",
+  "hvi_score": -6.15555813,
+  "population": null,
+  "centroid_lat": 39.9493843974709,
+  "centroid_lon": -75.17425156546025
+ },
+ {
+  "geoid": "42101980900",
+  "name": "9809",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.90173899151544,
+  "centroid_lon": -75.21405193807522
+ },
+ {
+  "geoid": "42101002702",
+  "name": "27.02",
+  "hvi_score": -5.41794165,
+  "population": null,
+  "centroid_lat": 39.92802098089576,
+  "centroid_lon": -75.14956347751637
+ },
+ {
+  "geoid": "42101003002",
+  "name": "30.02",
+  "hvi_score": 0.88907469,
+  "population": null,
+  "centroid_lat": 39.93273575754428,
+  "centroid_lon": -75.17119419204575
+ },
+ {
+  "geoid": "42101003001",
+  "name": "30.01",
+  "hvi_score": -0.5564442,
+  "population": null,
+  "centroid_lat": 39.92907360168615,
+  "centroid_lon": -75.1719940130024
+ },
+ {
+  "geoid": "42101980500",
+  "name": "9805",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 40.01754471317134,
+  "centroid_lon": -75.14390300083313
+ },
+ {
+  "geoid": "42101980700",
+  "name": "9807",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.90918845868716,
+  "centroid_lon": -75.14457903983148
+ },
+ {
+  "geoid": "42101002701",
+  "name": "27.01",
+  "hvi_score": -1.43445842,
+  "population": null,
+  "centroid_lat": 39.928562546806965,
+  "centroid_lon": -75.15370582987671
+ },
+ {
+  "geoid": "42101980800",
+  "name": "9808",
+  "hvi_score": null,
+  "population": null,
+  "centroid_lat": 39.9716580177492,
+  "centroid_lon": -75.26264679604635
+ },
+ {
+  "geoid": "42101018002",
+  "name": "180.02",
+  "hvi_score": -2.74630753,
+  "population": null,
+  "centroid_lat": 39.98364382788954,
+  "centroid_lon": -75.10671224926763
+ },
+ {
+  "geoid": "42101008801",
+  "name": "88.01",
+  "hvi_score": -3.14957241,
+  "population": null,
+  "centroid_lat": 39.953940781395225,
+  "centroid_lon": -75.19844983640235
+ },
+ {
+  "geoid": "42101012201",
+  "name": "122.01",
+  "hvi_score": 1.0881402,
+  "population": null,
+  "centroid_lat": 40.00407619964799,
+  "centroid_lon": -75.20918198148593
+ },
+ {
+  "geoid": "42101009801",
+  "name": "98.01",
+  "hvi_score": 0.45812621,
+  "population": null,
+  "centroid_lat": 39.9775353072029,
+  "centroid_lon": -75.26658024376889
+ },
+ {
+  "geoid": "42101007101",
+  "name": "71.01",
+  "hvi_score": 5.87833651,
+  "population": null,
+  "centroid_lat": 39.938167524577175,
+  "centroid_lon": -75.22500114766609
+ }
+]

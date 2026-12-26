@@ -1,0 +1,68 @@
+OASIS DATA REPORT
+============================================================
+
+1. HEAT VULNERABILITY (historical: covers 2017-2019)
+   Tracts in file:            384
+   Bad GEOIDs:                none
+   Duplicate tracts:          none
+   Score range (hvi_score):   -8.35 to 8.17
+   Missing scores:            8
+     - 42101005000
+     - 42101980400
+     - 42101980600
+     - 42101980300
+     - 42101980900
+     - 42101980500
+     - 42101980700
+     - 42101980800
+
+2. POPULATION (2015-2019 ACS 5-year, table B01003)
+   NOT AVAILABLE YET: data/population_B01003.csv is missing.
+   Matched / unmatched tracts: cannot be checked yet.
+   Every population is recorded as unknown (null).
+
+3. COOLING SITES (city page, snapshot hhe_2026-12-25.html)
+   Rows on page / sites kept: 52 / 52
+     library                12   weekday 09:00-19:00, weekend 09:00-19:00
+     recreation_center      17   weekday 16:00-21:00, weekend 12:00-17:00
+     older_adult_center      4   weekday 16:00-19:00, weekend 12:00-17:00
+     pha_community_center    6   weekday 09:00-17:00, weekend not listed
+     community_partner       7   varies by site
+     wellness_center         1   weekday 00:00-24:00, weekend 00:00-24:00
+     hospitality_hub         5   weekday 10:00-20:00, weekend 10:00-20:00
+   Located by geocoder:       48 of 52
+
+   GEOCODING FAILURES (no coordinate recorded): 4
+     - Germantown House | 467 Wayne Ave. 19144 | No_Match
+     - Logan Circle | 200 N. 19th St. 19103 | Rejected: geocoder offered 200 S 19TH ST, PHILADELPHIA, PA, 19103
+     - Eakins Oval | 2451 Benjamin Franklin Pkwy. 19130 | No_Match
+     - Lemon Hill | Sedgley Dr. & N. Lemon Hill Dr. 19130 | No_Match
+
+   Found only after dropping the ZIP: 0
+
+   Geocoder ZIP differs from the city page: 4
+     - Haddington | 446 N. 65th St. 19148 -> 446 N 65TH ST, PHILADELPHIA, PA, 19151
+     - Walnut St. West | 201 S. 40th St. 19143 -> 201 S 40TH ST, PHILADELPHIA, PA, 19104
+     - Mander Rec Center | 2140 N. 33rd St. 19121 -> 2140 N 33RD ST, PHILADELPHIA, PA, 19132
+     - Rising Hope for Change | 1628 S. 58th St. 19142 -> 1628 S 58TH ST, PHILADELPHIA, PA, 19143
+
+   Inexact address matches: 7
+     - Haddington | 446 N. 65th St. 19148 -> 446 N 65TH ST, PHILADELPHIA, PA, 19151
+     - Walnut St. West | 201 S. 40th St. 19143 -> 201 S 40TH ST, PHILADELPHIA, PA, 19104
+     - Mander Rec Center | 2140 N. 33rd St. 19121 -> 2140 N 33RD ST, PHILADELPHIA, PA, 19132
+     - Juniata Older Adult Center | 1251 E. Sedgeley Ave. 19134 -> 1251 E SEDGLEY AVE, PHILADELPHIA, PA, 19134
+     - Rising Hope for Change | 1628 S. 58th St. 19142 -> 1628 S 58TH ST, PHILADELPHIA, PA, 19143
+     - Inn of Amazing Mercy | 115 E. Huntingdon Ave. 19125 -> 115 E HUNTINGDON ST, PHILADELPHIA, PA, 19125
+     - Lloyd Hall | 1 Boathouse Row, Kelly Dr. 19130 -> 1 BOATHOUSE ROW, PHILADELPHIA, PA, 19130
+
+   Located outside every Philadelphia tract: 0
+
+   Different sites sharing one address: 1
+     - 2228 Cottman Ave. 19149: Lillian Marrero Library AND Northeast Regional Library
+
+   Clean-up applied to page text: 3
+     - West Oak Lane Older Adult Center: ZIP cell reads '19138/td>'; used 19138
+     - Prevention Point Philadelphia: looked up '2913 Kensington Ave.' for '2913 – 2915 Kensington Ave.'
+     - Kensington Wellness Center: looked up '265 E. Lehigh Ave' for '265 E. Lehigh Ave (Entrance on B St.)'
+
+   Capacity and staffing are not on the city page. They are unknown here.
