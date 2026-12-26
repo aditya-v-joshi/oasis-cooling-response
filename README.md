@@ -7,6 +7,17 @@ are all simulated.
 
 This project was built with Claude Code, an AI coding tool.
 
+## Run it on your computer
+
+With Python 3.12, from the project folder:
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn --app-dir src app:app --port 8000
+```
+
+Then open http://localhost:8000. Without a `HACKCLUB_AI_KEY` in `.env`, the app uses the keyword parser and says so.
+
 ## AI update evaluation
 
 The AI reader and a keyword parser read the same messages and go through the same code checks.

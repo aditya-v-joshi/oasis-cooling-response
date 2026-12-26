@@ -35,3 +35,6 @@ data/geocode_output.csv
 
 # Planner event history (created while running)
 data/event_history.jsonl
+
+# Local tool settings
+.claude/

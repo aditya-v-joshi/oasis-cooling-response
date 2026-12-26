@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oasis: cooling site re-planning</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b5563'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to field updates</a>
+<p class="notice"><strong>Simulated scenario. Not for real emergency use.</strong></p>
+<header>
+  <div>
+    <h1>Oasis</h1>
+    <p>Turn field updates into a checked re-plan of Philadelphia’s cooling sites.</p>
+  </div>
+  <div class="clock">
+    <p id="clock-label">A simulated weekday. It is now <strong>12 noon</strong>.</p>
+    <ol class="day" aria-label="Time blocks today">
+      <li class="past">9–12<span>over</span></li><li class="current">12–4<span>now</span></li><li>4–7<span>later</span></li><li>7–9<span>later</span></li>
+    </ol>
+  </div>
+</header>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="error" role="alert" hidden><p></p><button type="button" id="error-close">Dismiss</button></div>
+
+<main>
+  <section id="map-area" aria-labelledby="map-title">
+    <h2 id="map-title">Cooling sites and heat vulnerability</h2>
+    <div id="map" role="region" aria-label="Map of cooling sites. The same information is in the site list below."></div>
+    <div class="legend">
+      <div>
+        <h3>Sites</h3>
+        <ul id="site-legend"></ul>
+      </div>
+      <div>
+        <h3>Tract heat vulnerability, 2017–2019</h3>
+        <ul class="tracts">
+          <li><i class="t0"></i>Lowest fifth</li><li><i class="t1"></i>Second</li><li><i class="t2"></i>Middle</li>
+          <li><i class="t3"></i>Fourth</li><li><i class="t4"></i>Highest fifth</li><li><i class="tn"></i>No score</li>
+          <li><i class="hatch"></i>No candidate site within 1 mile</li>
+        </ul>
+        <label class="toggle"><input type="checkbox" id="far-toggle" checked> Show tracts with no site within 1 mile</label>
+      </div>
+    </div>
+    <details id="site-list"><summary>Site list (all 47 candidate sites)</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Site list table"><table>
+        <thead><tr><th scope="col">Site</th><th scope="col">Status</th><th scope="col">12–4</th><th scope="col">4–7</th><th scope="col">7–9</th></tr></thead>
+        <tbody id="site-rows"></tbody></table></div>
+      <p class="small">Numbers are assumed places per block, not city data.</p>
+    </details>
+  </section>
+
+  <div id="work" tabindex="-1">
+    <section aria-labelledby="paste-title">
+      <h2 id="paste-title">1. Paste a field update</h2>
+      <form id="message-form">
+        <label for="message">Message from the field</label>
+        <textarea id="message" rows="4" maxlength="1000" aria-describedby="message-help"></textarea>
+        <p id="message-help" class="small"><span id="count">0</span> of 1,000 characters. The text is sent to an AI service, so do not include personal details.</p>
+        <div class="row"><button class="primary" id="send">Read message</button><button type="button" id="sample">Load sample message</button></div>
+      </form>
+    </section>
+    <section aria-labelledby="review-title">
+      <h2 id="review-title" tabindex="-1">2. Review proposed updates</h2>
+      <div id="skipped"></div>
+      <div id="cards"></div>
+    </section>
+    <section aria-labelledby="plan-title">
+      <h2 id="plan-title">3. Re-plan</h2>
+      <p id="replan-help"></p>
+      <div class="row"><button class="primary" id="replan">Re-plan with approved updates</button><button type="button" id="reset">Reset everything</button></div>
+    </section>
+  </div>
+
+  <section id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title" tabindex="-1">New plan</h2>
+    <div id="result-body"></div>
+  </section>
+
+  <section class="half" aria-labelledby="history-title"><h2 id="history-title">Event history</h2><ol id="history"></ol></section>
+  <section class="half" aria-labelledby="assume-title"><h2 id="assume-title">Assumptions</h2>
+    <p>These numbers were chosen by the project. <strong>They are simulated planning values, not city data.</strong></p>
+    <dl id="assumptions"></dl></section>
+</main>
+<footer>
+  <p>Heat vulnerability: City of Philadelphia, covers 2017–2019. Population: 2015–2019 ACS 5-year. Sites: city heat emergency page, July 2026. Distances are straight-line estimates from tract centers. Built with AI coding tools. Related work: <a href="https://github.com/Phoenix275/HeatSafeNet">HeatSafeNet</a>.</p>
+</footer>
+
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">Reset everything?</h2>
+  <p>This clears your updates, history and new plan, and goes back to the original plan. Other visitors are not affected.</p>
+  <form method="dialog" class="row"><button value="cancel" autofocus>Keep my work</button><button value="reset" class="primary">Reset</button></form>
+</dialog>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1b2a33" stroke-width="2.2"/></pattern></defs></svg>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

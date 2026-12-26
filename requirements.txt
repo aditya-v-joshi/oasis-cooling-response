@@ -1,4 +1,7 @@
 certifi==2026.11.20
+fastapi==0.168.5
+httpx==0.29.0
 ortools==9.15.6755
 pydantic==2.14.4
 pytest==9.2.0
+uvicorn==0.58.0

@@ -1,0 +1,294 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const STATUS = {
+  open: ["✓", "Open in the plan"], opened: ["+", "Newly opened by the re-plan"],
+  closed_by_choice: ["–", "Closed by the re-plan"], forced_closed: ["×", "Forced closed by an update"],
+  not_used: ["", "Available, not used in the plan"],
+};
+const CHANGES = { closed: "Closed", capacity_reduced: "Less capacity", staff_reduced: "Fewer staff", hours_changed: "New hours today", reopened: "Reopened" };
+const UNITS = {
+  capacity_reduced: { percent_remaining: "% of capacity left", percent_lost: "% of capacity lost", people_remaining: "people it can hold", people_lost: "fewer people" },
+  staff_reduced: { staff_missing: "staff missing", staff_remaining: "staff left", percent_remaining: "% of staff left" },
+};
+let setup, state, map, markers = {}, farLayer, busy = false;
+
+/* Build elements with textContent only, so message text can never become HTML. */
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v === true) node.setAttribute(k, "");
+    else if (v !== false && v != null) node.setAttribute(k, v);
+  }
+  node.append(...children.filter((c) => c != null));
+  return node;
+}
+const clock = (t) => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+const plain = (text) => text.replace(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g, clock);
+const percent = (n) => (100 * n).toFixed(1) + "%";
+const siteName = (id) => state.sites.find((s) => s.id === id).name;
+const symbol = (status) => el("span", { class: `sym ${status}`, "aria-hidden": "true" }, STATUS[status][0]);
+
+function say(text, working = false) { $("status").textContent = text; $("status").classList.toggle("busy", working); }
+function showError(text) { $("error").querySelector("p").textContent = text; $("error").hidden = !text; }
+
+async function call(path, body, method = "POST") {
+  let reply;
+  try {
+    reply = await fetch(path, { method, headers: { "Content-Type": "application/json" }, body: method === "POST" ? JSON.stringify(body || {}) : undefined });
+  } catch { throw new Error("Could not reach the Oasis server. Check that it is running, then try again."); }
+  const data = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw new Error(typeof data.detail === "string" ? plain(data.detail) : "That could not be accepted. Please check what you entered.");
+  return data;
+}
+
+/* Run one action at a time, with loading, success and error messages. */
+async function act(working, path, body, done) {
+  if (busy) return;
+  busy = true; showError(""); say(working, true); lock();
+  try {
+    state = await call(path, body);
+    busy = false; render(); say(typeof done === "function" ? done() : done);
+    return true;
+  } catch (error) {
+    busy = false; say(""); showError(error.message);
+    return false;
+  } finally { lock(); }
+}
+function lock() {
+  document.querySelectorAll("#work button").forEach((b) => { b.disabled = busy || b.dataset.off === "yes"; });
+}
+
+/* ---------- map ---------- */
+const FILL = ["#fbeedd", "#f3cfa2", "#e3a26d", "#c26d45", "#8a3a28"];
+function drawMap(tracts) {
+  map = L.map("map", { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
+  const layer = L.geoJSON(tracts, {
+    style: (f) => ({ color: "#6d5a4c", weight: 0.7, fillOpacity: 0.78, fillColor: f.properties.level == null ? "#dcdfe0" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
+    onEachFeature: (f, l) => l.bindPopup(() => {
+      const p = f.properties;
+      return el("div", {}, el("strong", {}, `Census tract ${p.tract}`), el("br"), `Residents: ${p.population.toLocaleString()}`, el("br"),
+        p.score == null ? "No vulnerability score" : `Vulnerability score: ${p.score.toFixed(2)} (fifth ${p.level + 1} of 5)`,
+        ...(p.no_site_near ? [el("br"), "No candidate site within 1 mile"] : []));
+    }),
+  }).addTo(map);
+  farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { color: "#1b2a33", weight: 0.8, fillColor: "url(#hatch)", fillOpacity: 0.42 } }).addTo(map);
+  map.fitBounds(layer.getBounds(), { padding: [4, 4] });
+}
+function sitePopup(s) {
+  const blocks = s.blocks.filter((b) => !b.past);
+  return el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1], el("br"), `${s.category}, ${s.address}`, el("br"),
+    blocks.map((b) => `${b.name}: ${b.open ? b.room + " places" : "closed"}`).join("; "), el("br"),
+    el("em", {}, `Places are assumed${s.reduced ? "; reduced by an update" : ""}`));
+}
+/* Sites the last re-plan changed get a yellow ring. */
+function ringed(s) {
+  const node = symbol(s.status);
+  if (state.result && ["opened", "closed_by_choice", "forced_closed"].some((k) => state.result[k].includes(s.id))) node.classList.add("ring");
+  return node;
+}
+function drawSites() {
+  if (!map) return;
+  Object.values(markers).forEach((m) => m.remove());
+  markers = {};
+  const order = ["not_used", "open", "forced_closed", "closed_by_choice", "opened"];
+  for (const s of [...state.sites].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))) {
+    const icon = L.divIcon({ className: "", html: ringed(s), iconSize: [24, 24] });
+    const m = L.marker([s.lat, s.lon], { icon, title: `${s.name}: ${STATUS[s.status][1]}`, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
+    m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
+    markers[s.id] = m;
+  }
+}
+
+/* ---------- page parts ---------- */
+function renderSites() {
+  drawSites();
+  $("site-legend").replaceChildren(...Object.entries(STATUS).map(([key, [, label]]) =>
+    el("li", {}, symbol(key), `${label} (${state.sites.filter((s) => s.status === key).length})`)));
+  $("site-rows").replaceChildren(...[...state.sites].sort((a, b) => a.name.localeCompare(b.name)).map((s) =>
+    el("tr", {}, el("th", { scope: "row" }, s.name), el("td", {}, `${STATUS[s.status][0]} ${STATUS[s.status][1]}`),
+      ...s.blocks.filter((b) => !b.past).map((b) => el("td", {}, b.open ? String(b.room) : "closed")))));
+}
+
+function quoted(message, quote) {
+  const at = message.indexOf(quote);
+  if (at < 0) return el("blockquote", {}, message);
+  return el("blockquote", {}, message.slice(0, at), el("mark", {}, quote), message.slice(at + quote.length));
+}
+
+function picker(id, label, options, value) {
+  const select = el("select", { id }, ...options.map(([v, text]) => el("option", { value: v, selected: v === (value ?? "") }, text)));
+  return el("div", {}, el("label", { for: id }, label), select);
+}
+function timeOptions(first, value) {
+  const list = [["", first]];
+  for (let t = 9 * 60; t <= 21 * 60; t += 30) { const s = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; list.push([s, clock(s)]); }
+  if (value && !list.some(([v]) => v === value)) list.push([value, clock(value)]);
+  return list;
+}
+
+/* The question, plus only the fields needed to answer it. */
+function questionBox(c) {
+  const about = new Set(c.questions.map((q) => q.about)), id = (n) => `u${c.id}-${n}`, fields = [];
+  if (about.has("site")) fields.push(picker(id("site"), "Which site?", [["", "Choose a site"], ...setup.sites.map((s) => [s.id, s.name])], c.site_id));
+  if (about.has("change")) fields.push(picker(id("change"), "What changed?", [["", "Choose a change"], ...Object.entries(CHANGES)], c.change_type));
+  if (about.has("amount")) {
+    fields.push(el("div", {}, el("label", { for: id("amount") }, "How much?"), el("input", { type: "number", id: id("amount"), min: 0, step: "any", value: c.amount })));
+    fields.push(picker(id("unit"), "Measured in", Object.entries(UNITS[c.change_type]), c.amount_unit));
+  }
+  if (about.has("time")) {
+    fields.push(picker(id("start"), c.change_type === "hours_changed" ? "Opens" : "Starts", timeOptions(c.change_type === "hours_changed" ? "Usual opening time" : "Now (12 PM)", c.start_time), c.start_time));
+    fields.push(picker(id("end"), c.change_type === "hours_changed" ? "Closes" : "Ends", timeOptions(c.change_type === "hours_changed" ? "Usual closing time" : "End of the day", c.end_time), c.end_time));
+  }
+  const send = async (body) => {
+    if (await act("Checking your answer…", `/api/updates/${c.id}/answer`, body, () => {
+      const left = state.cards.find((x) => x.id === c.id).questions.length;
+      return left ? `Update ${c.id} still has ${left} question${left > 1 ? "s" : ""}.` : `Update ${c.id} passed every check and is ready to approve.`;
+    })) $(`card-${c.id}`).focus();
+  };
+  const submit = (event) => {
+    event.preventDefault();
+    const value = (n) => $(id(n)).value, body = {};
+    if (about.has("site")) body.site_id = value("site");
+    if (about.has("change")) body.change_type = value("change");
+    if (about.has("amount")) { body.amount = value("amount") === "" ? null : Number(value("amount")); body.amount_unit = value("unit"); }
+    if (about.has("time")) { body.start_time = value("start") || null; body.end_time = value("end") || null; }
+    if (body.site_id === "" || body.change_type === "" || ("amount" in body && body.amount === null)) return showError(`Update ${c.id}: please fill in every answer first.`);
+    send(body);
+  };
+  return el("form", { class: "ask", onsubmit: submit, id: id("ask") }, ...c.questions.map((q) => el("p", {}, plain(q.text))),
+    fields.length ? el("div", { class: "fields" }, ...fields) : null,
+    el("div", { class: "row" },
+      fields.length ? el("button", {}, "Save answer") : null,
+      c.can_replace_earlier ? el("button", { type: "button", onclick: () => send({ replace_earlier: true }) }, "Use this one instead of the earlier update") : null),
+    !fields.length && !c.can_replace_earlier ? el("p", { class: "small" }, about.has("conflict") ? "Reject the update that is wrong." : "Reject this update to continue.") : null);
+}
+
+function renderCard(c) {
+  const pending = c.status === "pending", asking = c.questions.length > 0;
+  const title = el("h3", { id: `card-${c.id}`, tabindex: "-1" }, `Update ${c.id}. ${plain(c.summary)}`);
+  if (!pending) return el("article", { class: "card done", "aria-labelledby": `card-${c.id}` }, title, el("p", { class: "tag" }, { approved: "✓ Approved", rejected: "× Rejected", superseded: "Replaced by a later update" }[c.status]));
+  const decide = async (verb, done) => {
+    if (await act(`Saving…`, `/api/updates/${c.id}/${verb}`, {}, done)) {
+      const next = state.cards.find((x) => x.status === "pending");
+      (next ? $(`card-${next.id}`) : state.can_replan ? $("replan") : $("review-title")).focus();
+    }
+  };
+  return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title,
+    el("p", { class: "tag" }, `Read by ${c.source}`),
+    c.backup_reader ? el("p", { class: "backup" }, "⚠ The AI was not available, so the simpler backup keyword parser read this message. Please check it carefully.") : null,
+    quoted(c.message, c.quote),
+    el("ul", { class: "checks", "aria-label": "Checks" }, ...c.checks.map((k) => el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`))),
+    asking ? questionBox(c) : null,
+    el("div", { class: "row" },
+      el("button", { class: "primary", "data-off": asking ? "yes" : "no", disabled: asking, "aria-label": `Approve update ${c.id}`, onclick: () => decide("approve", `Update ${c.id} approved. The plan has not changed yet.`) }, "Approve"),
+      el("button", { "aria-label": `Reject update ${c.id}`, onclick: () => decide("reject", `Update ${c.id} rejected.`) }, "Reject")),
+    asking ? el("p", { class: "small" }, "Answer the question before approving.") : null);
+}
+
+function renderCards() {
+  $("cards").replaceChildren(...(state.cards.length ? [...state.cards].sort((a, b) => (b.status === "pending") - (a.status === "pending") || a.id - b.id).map(renderCard)
+    : [el("p", {}, "No updates yet. Read a message to see what it changes.")]));
+  $("skipped").replaceChildren(...state.skipped.map((text) => el("div", { class: "skipped" }, el("p", {}, el("strong", {}, "This part was not turned into an update: "), `“${text}”`),
+    el("div", { class: "row" }, el("button", { type: "button", onclick: () => read(text) }, "Read this part on its own")))));
+}
+
+function siteGroup(status, title, ids) {
+  return el("div", {}, el("h3", {}, symbol(status), title), ids.length ? el("ul", {}, ...ids.map((id) => el("li", {}, siteName(id)))) : el("p", {}, "None"));
+}
+const MEASURES = [["planning_objective", "Planning score", "lower is better"], ["weighted_unserved", "Vulnerability-weighted need unserved", "lower is better"],
+  ["total_unserved", "All need unserved", "lower is better"], ["top_quarter_coverage", "Most vulnerable quarter served", "higher is better"]];
+const show = (key, n) => key === "planning_objective" ? n.toFixed(4) : percent(n);
+
+function verdict(r) {
+  const compare = (rival) => {
+    const n = (what) => MEASURES.filter(([m]) => r.against[rival][m] === what).length;
+    const [better, tie, worse] = [n("better"), n("tie"), n("worse")];
+    if (tie === 4) return "ties";
+    if (better === 4) return "beats";
+    if (worse === 4) return "does worse than";
+    return { mixed: [better && `is better on ${better}`, tie && `ties on ${tie}`, worse && `is worse on ${worse}`].filter(Boolean).join(", ") };
+  };
+  const phrase = (rival, name) => {
+    const c = compare(rival);
+    return typeof c === "string" ? `${c} ${name} on all four measures` : `compared with ${name}, ${c.mixed} of the four measures`;
+  };
+  return `Oasis: ${phrase("keep_old", "keeping the old plan")}. It ${phrase("greedy", "greedy repair")}${r.same_plan_as_greedy ? ", because both chose the same sites" : ""}.`.replace(/^Oasis: (ties|beats|does)/, "Oasis $1").replace("It compared", "Compared").replace("Oasis: compared", "Compared");
+}
+function renderResult() {
+  const r = state.result;
+  $("results").hidden = !r;
+  if (!r) return;
+  const keep = r.strategies.keep_old, oasis = r.strategies.oasis;
+  const names = { keep_old: "Keep old plan", greedy: "Greedy repair", oasis: "Oasis" };
+  const cell = (name, key) => {
+    const what = name !== "oasis" ? { better: "Oasis is better", worse: "Oasis is worse", tie: "Tie with Oasis" }[r.against[name][key]] : null;
+    return el("td", {}, show(key, r.strategies[name][key]), what ? el("small", {}, what) : null);
+  };
+  const stage = (label, m) => el("div", {}, label, el("strong", {}, percent(m.weighted_unserved)), `of vulnerability-weighted need unserved. ${m.sites_open} sites running.`);
+  $("result-body").replaceChildren(
+    el("p", { class: "verdict" }, verdict(r)),
+    el("div", { class: "flow" }, stage("Before the updates", r.before), stage("After, if nothing changes", keep), stage("After re-planning with Oasis", oasis)),
+    el("p", {}, `The solver’s answer is ${r.status === "optimal" ? "proven optimal under these assumptions" : "valid but not proven optimal"} (${r.seconds.toFixed(1)} seconds). It used ${r.changes_used} of ${r.change_limit} allowed site changes. Forced closures do not count.`),
+    el("div", { class: "changes", style: "margin-top:1rem" }, siteGroup("opened", "Opened", r.opened), siteGroup("closed_by_choice", "Closed by the re-plan", r.closed_by_choice), siteGroup("forced_closed", "Forced closed", r.forced_closed)),
+    el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Comparison table" }, el("table", {}, el("caption", {}, "Three ways to respond to the same updates, noon to 9 PM (simulated)"),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Strategy"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", { class: "small", style: "display:block;font-weight:400" }, hint))), el("th", { scope: "col" }, "Sites changed"))),
+      el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)))))),
+    ),
+    el("p", { class: "small", style: "margin-top:.6rem" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because 32% of residents have no candidate site within a mile, and capacity is limited."));
+}
+
+function renderAssumptions() {
+  const LABEL = { modeled_day: "Day modeled", vulnerability_weight: "Vulnerability weight", missing_score_weight: "Weight when a score is missing", distance_limit_miles: "Distance limit (miles)", alpha: "Balance of average and worst case (alpha)", change_limit: "Most site changes per re-plan", capacity_per_block: "Places per time block", staff_needed: "Staff needed per site", demand_rate: "Residents seeking cooling per block", demand_rate_sensitivity: "Other demand rates tested", max_open_sites: "Most sites open at once", total_staff: "Total staff" };
+  const share = (n) => (100 * n).toFixed(1) + "%";
+  const text = (key, v) => key === "demand_rate" ? share(v) : key === "demand_rate_sensitivity" ? v.map(share).join(" and ") : typeof v === "object" ? Object.entries(v).map(([k, n]) => `${k.replaceAll("_", " ").replace("pha", "PHA")} ${n}`).join(", ") : String(v);
+  $("assumptions").replaceChildren(...Object.entries(setup.assumptions).filter(([k]) => k !== "note").flatMap(([k, a]) =>
+    [el("dt", {}, `${LABEL[k] || k}: ${text(k, a.value)}`), el("dd", { class: "why" }, a.reason)]));
+}
+
+function render() {
+  renderSites(); renderCards(); renderResult();
+  $("history").replaceChildren(...(state.history.length ? state.history.map((e) => el("li", {}, plain(e.text))) : [el("p", {}, "Nothing has happened yet.")]));
+  $("replan").dataset.off = state.can_replan ? "no" : "yes";
+  const waiting = state.cards.filter((c) => c.status === "pending").length;
+  $("replan-help").textContent = state.can_replan ? `Approved updates have not been planned for yet.${waiting ? ` ${waiting} update${waiting > 1 ? "s are" : " is"} still waiting for your decision and will not be used.` : ""}`
+    : state.result ? "The plan is up to date with every approved update." : `The current plan runs ${state.plan_size} sites. Approve an update that changes a site to re-plan.`;
+  lock();
+}
+
+/* ---------- actions ---------- */
+function countLetters() { $("count").textContent = $("message").value.length; }
+async function read(text) {
+  if (!text.trim()) { showError("Please type or paste a message first."); $("message").focus(); return; }
+  const before = state.cards.length;
+  if (await act("Reading the message…", "/api/updates", { message: text }, () => {
+    const found = state.cards.length - before;
+    return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message was not read." : ""}`;
+  })) (state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")).focus();
+}
+$("message").addEventListener("input", countLetters);
+$("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
+$("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); say("Sample message loaded. Choose Read message."); $("send").focus(); });
+$("replan").addEventListener("click", async () => {
+  if (await act("Comparing three plans. This can take about 10 seconds…", "/api/replan", {}, "New plan ready. Changed sites are ringed on the map.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
+});
+$("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
+$("reset-dialog").addEventListener("close", async () => {
+  if ($("reset-dialog").returnValue !== "reset") return;
+  if (await act("Resetting…", "/api/reset", {}, "Everything was reset to the original plan.")) { $("message").value = ""; countLetters(); $("message").focus(); }
+});
+$("error-close").addEventListener("click", () => showError(""));
+$("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.checked ? farLayer.addTo(map) : farLayer.remove(); });
+
+(async function start() {
+  say("Loading the plan and map…", true);
+  try {
+    let tracts;
+    state = await call("/api/state", null, "GET");
+    [setup, tracts] = await Promise.all([call("/api/setup", null, "GET"), call("/api/map", null, "GET")]);
+    if (window.L) drawMap(tracts); else showError("The map could not load. The site list below has the same information.");
+    renderAssumptions(); render(); say("");
+  } catch (error) { say(""); showError(error.message); }
+})();
