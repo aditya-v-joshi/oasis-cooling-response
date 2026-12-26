@@ -103,3 +103,53 @@ def test_map_counts_match_the_data(visitor):
     features = visitor.get("/api/map").json()["features"]
     assert len(features) == 384
     assert sum(f["properties"]["no_site_near"] for f in features) == 120
+
+
+def count_ai_calls(monkeypatch):
+    calls = []
+
+    def counted(*_, **__):
+        calls.append(1)
+        raise ai_client.AIUnavailable("x")
+    monkeypatch.setattr(ai_client, "request", counted)
+    return calls
+
+
+def post_from(client, ip, text="hello"):
+    return client.post("/api/updates", json={"message": text}, headers={"X-Real-IP": ip})
+
+
+def test_behind_railway_each_visitor_address_has_its_own_limit(visitor, monkeypatch):
+    monkeypatch.setattr(web, "ON_RAILWAY", True)
+    assert [post_from(visitor, "203.0.113.1").status_code for _ in range(9)] == [200] * 8 + [429]
+    assert post_from(visitor, "203.0.113.2").status_code == 200
+
+
+def test_elsewhere_a_faked_address_does_not_avoid_the_limit(visitor):
+    codes = [post_from(visitor, f"203.0.113.{n}").status_code for n in range(9)]
+    assert codes == [200] * 8 + [429]
+
+
+def test_addresses_in_one_ipv6_network_count_together(visitor, monkeypatch):
+    monkeypatch.setattr(web, "ON_RAILWAY", True)
+    codes = [post_from(visitor, f"2001:db8:1:2::{n + 1:x}").status_code for n in range(9)]
+    assert codes == [200] * 8 + [429]
+    assert post_from(visitor, "2001:db8:1:3::1").status_code == 200
+
+
+def test_one_visitor_cannot_use_every_ai_call(visitor, monkeypatch):
+    monkeypatch.setattr(web, "ON_RAILWAY", True)
+    monkeypatch.setattr(web, "AI_CALLS_PER_VISITOR", 2)
+    calls = count_ai_calls(monkeypatch)
+    replies = [post_from(visitor, "203.0.113.1", CLOSED).json() for _ in range(4)]
+    assert len(calls) == 2 and replies[-1]["cards"][-1]["backup_reader"]
+    post_from(visitor, "203.0.113.2", CLOSED)
+    assert len(calls) == 3
+
+
+def test_daily_ai_count_restarts_on_a_new_utc_day(monkeypatch):
+    monkeypatch.setattr(web, "AI_CALLS_PER_DAY", 1)
+    limiter = web.Limiter()
+    assert [limiter.ai_allowed("a"), limiter.ai_allowed("b")] == [True, False]
+    limiter.day = None  # as if the last call was on another day
+    assert limiter.ai_allowed("b")

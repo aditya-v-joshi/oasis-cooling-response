@@ -5,12 +5,15 @@
 Each visitor gets a private session, so one visitor's updates never change
 another's plan. Sessions live in memory and are lost when the server restarts.
 """
+import ipaddress
+import os
 import secrets
 import threading
 import time
 from collections import OrderedDict, defaultdict, deque
 from contextlib import asynccontextmanager
-from datetime import date
+from contextvars import ContextVar
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -33,7 +36,10 @@ from updates import MAX_MESSAGE, AmountUnit, ChangeType, NeedsAnswer, UpdateDesk
 STATIC = Path(__file__).resolve().parent.parent / "static"
 SCENARIO_TIME = "12:00"
 MESSAGES_PER_MINUTE, REPLANS_PER_MINUTE = 8, 6  # per visitor address
-AI_CALLS_PER_DAY = 400  # whole server; after this the keyword parser is used
+# After either daily cap, the labeled keyword parser is used instead of the AI. Hack Club AI allows $3 a day, reset at
+# midnight UTC. A message costs about $0.0007. The counts restart if the server restarts, so the cap leaves room.
+AI_CALLS_PER_DAY, AI_CALLS_PER_VISITOR = 300, 60
+ON_RAILWAY = "RAILWAY_ENVIRONMENT_ID" in os.environ  # set by Railway on every deployment
 MAX_SESSIONS, SESSION_SECONDS = 300, 3 * 60 * 60
 SAMPLE = ("Frankford Libary lost its AC and is closed until 4. Logan Library is closing at 3pm, and Stenton Park "
           "is missing 2 staff from 4 to 7. Haddington is at half capacity.")
@@ -99,6 +105,7 @@ class Session:
 class Limiter:
     def __init__(self):
         self.lock, self.calls, self.day, self.ai_today = threading.Lock(), defaultdict(deque), None, 0
+        self.ai_by_visitor = defaultdict(int)
 
     def check(self, kind, who, per_minute):
         with self.lock:
@@ -111,20 +118,26 @@ class Limiter:
             if len(self.calls) > 5000:
                 self.calls = defaultdict(deque, {k: v for k, v in self.calls.items() if v and now - v[-1] <= 60})
 
-    def ai_allowed(self):
+    def ai_allowed(self, who):
+        """Count one AI call, or return False if the server or this visitor has none left today."""
         with self.lock:
-            if self.day != date.today():
-                self.day, self.ai_today = date.today(), 0
+            today = datetime.now(timezone.utc).date()
+            if self.day != today:
+                self.day, self.ai_today, self.ai_by_visitor = today, 0, defaultdict(int)
+            if self.ai_today >= AI_CALLS_PER_DAY or self.ai_by_visitor.get(who, 0) >= AI_CALLS_PER_VISITOR:
+                return False
             self.ai_today += 1
-            return self.ai_today <= AI_CALLS_PER_DAY
+            self.ai_by_visitor[who] += 1
+            return True
 
 
 limiter = Limiter()
 sessions, sessions_lock = OrderedDict(), threading.Lock()
+asking = ContextVar("asking", default="unknown")  # the address behind the current message
 
 
 def read_message(message, now, rows):
-    if limiter.ai_allowed():
+    if limiter.ai_allowed(asking.get()):
         return extract.extract(message, now, rows)
     return keyword_parser.parse(message, now, rows), extract.FALLBACK
 
@@ -163,14 +176,26 @@ def visitor(request: Request, response: Response):
             while len(sessions) > MAX_SESSIONS:
                 sessions.popitem(last=False)
             response.set_cookie("oasis_session", key, httponly=True, samesite="lax",
-                                secure=request.url.scheme == "https", max_age=SESSION_SECONDS)
+                                secure=ON_RAILWAY or request.url.scheme == "https", max_age=SESSION_SECONDS)
         sessions.move_to_end(key)
         sessions[key].used = now
         return sessions[key]
 
 
 def address(request):
-    return request.client.host if request.client else "unknown"
+    """Who to count a request against. Behind Railway every connection comes from its proxy, so use the visitor address
+    the proxy reports. Elsewhere that header could be faked, so ignore it."""
+    found = request.client.host if request.client else "unknown"
+    if ON_RAILWAY:
+        found = request.headers.get("x-real-ip", found).strip()
+    try:
+        ip = ipaddress.ip_address(found)
+    except ValueError:
+        return "unknown"  # unreadable addresses share one allowance
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    # One home or phone usually controls a whole IPv6 /64, so count it as one visitor.
+    return str(ipaddress.ip_network((ip, 64), strict=False)) if ip.version == 6 else str(ip)
 
 
 # ---------- what the page sees ----------
@@ -276,7 +301,9 @@ def get_state(request: Request, session: Session = Depends(visitor)):
 def post_message(body: Message, request: Request, session: Session = Depends(visitor)):
     if not body.message.strip():
         raise HTTPException(422, "Please type or paste a message first.")
-    limiter.check("message", address(request), MESSAGES_PER_MINUTE)
+    who = address(request)
+    limiter.check("message", who, MESSAGES_PER_MINUTE)
+    asking.set(who)
     with session.lock:
         if len(session.desk.records) >= 60:
             raise HTTPException(409, "This session has a lot of updates. Please reset to continue.")
