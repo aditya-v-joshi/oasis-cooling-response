@@ -62,7 +62,7 @@ def score_plan(active, setup, scenario, top_quarter=()):
     top_quarter = set(top_quarter)
     goal, served = solver.Objective(), []
     goal.SetMaximization()
-    room = {(j.id, b): solver.Constraint(0, j.capacity * scenario.capacity_factor.get(j.id, 1))
+    room = {(j.id, b): solver.Constraint(0, j.room(b) * scenario.capacity_factor.get(j.id, 1))
             for j in open_sites for b in setup.blocks if b in j.blocks}
     need = need_weighted = need_top = 0
     for t in setup.tracts:

@@ -32,21 +32,28 @@ def scenario(d):
                     d.get("capacity_factor", {}), d.get("demand_factor", {}))
 
 
-def run(rate):
-    """The whole experiment at one demand rate."""
+def load_inputs(rate=None):
+    """Tracts, sites, planning scenarios and limits from the locked files."""
     assume = {k: v["value"] for k, v in load("assumptions.json").items() if k != "note"}
-    experiment = load("experiment.json")
+    rate = assume["demand_rate"] if rate is None else rate
     raw_tracts, raw_sites = load("processed/tracts.json"), load("processed/sites.json")
     tracts = [Tract(t["geoid"], t["centroid_lat"], t["centroid_lon"], t["weight"],
                     {b: t["population"] * rate for b in BLOCKS})
               for t in raw_tracts if t["population"]]
     sites = [Site(s["id"], s["lat"], s["lon"], assume["capacity_per_block"][s["category"]],
                   assume["staff_needed"][s["category"]], s["open_blocks"]) for s in raw_sites]
-    planning = [scenario(d) for d in experiment["planning_scenarios"]]
-    held_out = [scenario(d) for d in experiment["held_out_disruptions"]]
-    most_vulnerable = top_quarter(raw_tracts)
+    planning = [scenario(d) for d in load("experiment.json")["planning_scenarios"]]
     limits = dict(max_sites=assume["max_open_sites"], total_staff=assume["total_staff"],
                   alpha=assume["alpha"], distance_limit=assume["distance_limit_miles"])
+    return tracts, sites, planning, limits, assume["change_limit"]
+
+
+def run(rate):
+    """The whole experiment at one demand rate."""
+    experiment, raw_tracts = load("experiment.json"), load("processed/tracts.json")
+    tracts, sites, planning, limits, change_limit = load_inputs(rate)
+    held_out = [scenario(d) for d in experiment["held_out_disruptions"]]
+    most_vulnerable = top_quarter(raw_tracts)
 
     start = time.perf_counter()
     original = solve(tracts, sites, planning, list(BLOCKS), **limits)
@@ -58,7 +65,7 @@ def run(rate):
     drawn = random.Random(demo["seed"]).sample(usable, demo["close"] + demo["reduce"])
     closed, reduced = drawn[:demo["close"]], drawn[demo["close"]:]
     after = apply_update(sites, left, closed, {j: demo["capacity_factor"] for j in reduced})
-    setup = Setup(tracts, after, planning, left, change_limit=assume["change_limit"], **limits)
+    setup = Setup(tracts, after, planning, left, change_limit=change_limit, **limits)
     results = replan(original.active, setup)
 
     expected = planning[0]

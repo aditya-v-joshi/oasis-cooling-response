@@ -1,0 +1,17 @@
+10 messages, 13 expected updates. AI model: google/gemini-3.1-flash-lite
+
+                                    AI    Keyword parser
+site                             13/13             13/13
+change                           13/13             13/13
+time                             13/13             13/13
+amount                           13/13             13/13
+clarification                    13/13             13/13
+asked when it should               6/6               6/6
+asked when it should not           0/7               0/7
+fully correct updates            13/13             13/13
+extra updates                        0                 0
+failed calls                      0/10              0/10
+
+Mistakes:
+
+AI cost reported by the service: $0.00678 for 10 calls, 19,697 tokens

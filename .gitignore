@@ -32,3 +32,6 @@ data/geocode_output.csv
 .idea/
 *.swp
 *.swo
+
+# Planner event history (created while running)
+data/event_history.jsonl

@@ -35,6 +35,10 @@ class Site:
     capacity: float  # people per block
     staff: float
     blocks: list  # blocks the site can open, after approved updates
+    block_factor: dict = field(default_factory=dict)  # block -> share of capacity left
+
+    def room(self, block):
+        return self.capacity * self.block_factor.get(block, 1)
 
 
 @dataclass
@@ -83,7 +87,7 @@ def solve(tracts, sites, scenarios, blocks, max_sites, total_staff,
 
     def capacity(j, b, s):
         available = b in j.blocks and j.id not in s.failed_sites
-        return j.capacity * s.capacity_factor.get(j.id, 1) if available else 0
+        return j.room(b) * s.capacity_factor.get(j.id, 1) if available else 0
 
     x = {j.id: solver.BoolVar(f"x[{j.id}]") for j in sites}
     in_range = [(t, j) for t in tracts for j in sites
