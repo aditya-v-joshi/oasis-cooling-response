@@ -78,7 +78,8 @@ to half capacity.
   by at most 2.7 points.
 
 The optimizer gives a proven best answer for its own planning goal. These results do not show that it beats a good
-simple rule. Full output: [data/results/comparison.txt](data/results/comparison.txt).
+simple rule. Full output: [data/results/comparison.txt](data/results/comparison.txt). Solve times in
+this file were recorded before greedy repair was made faster. It is now the quicker of the two.
 
 ### Reading messages
 
