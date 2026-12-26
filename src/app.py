@@ -100,6 +100,7 @@ class Session:
         self.desk = UpdateDesk(world.rows, world.assumptions, read_message, SCENARIO_TIME)
         self.plan, self.planned_sites = set(world.plan), self.desk.sites()
         self.result, self.skipped = None, []
+        self.run = secrets.token_urlsafe(8)  # changes with every reset, so a page from before it can be told apart
 
 
 class Limiter:
@@ -266,7 +267,7 @@ def view(session, world):
                       "address": row["address"], "lat": s.lat, "lon": s.lon, "status": status, "blocks": blocks,
                       "capacity": s.capacity, "staff": s.staff,
                       "reduced": any(f < 1 for b, f in s.block_factor.items() if b in left)})
-    return {"time": SCENARIO_TIME, "sites": sites, "plan_size": len(session.plan),
+    return {"time": SCENARIO_TIME, "run": session.run, "sites": sites, "plan_size": len(session.plan),
             "cards": [card(desk, r) for r in desk.records], "skipped": session.skipped,
             "repeats": desk.repeats,  # updates already listed that the latest message said again
             "result": session.result, "can_replan": facts_waiting,
@@ -325,8 +326,17 @@ def post_message(body: Message, request: Request, session: Session = Depends(vis
         return view(session, request.app.state.world)
 
 
-def decide(session, world, update_id, action):
+def same_run(request, session):
+    """Refuse a decision made on an old page, for example after a reset in another tab. Update numbers restart after
+    a reset, so without this an old page could approve an update the planner never saw."""
+    if request.headers.get("x-oasis-run", session.run) != session.run:
+        raise HTTPException(409, "This page is out of date, because the plan was reset. Refresh the page to continue.")
+
+
+def decide(session, request, update_id, action):
+    world = request.app.state.world
     with session.lock:
+        same_run(request, session)
         if not 1 <= update_id <= len(session.desk.records):
             raise HTTPException(404, "That update does not exist. It may have been cleared by a reset.")
         try:
@@ -339,23 +349,24 @@ def decide(session, world, update_id, action):
 @app.post("/api/updates/{update_id}/answer")
 def post_answer(update_id: int, body: Answer, request: Request, session: Session = Depends(visitor)):
     fields = body.model_dump(exclude_unset=True)
-    return decide(session, request.app.state.world, update_id, lambda desk: desk.answer(update_id, **fields))
+    return decide(session, request, update_id, lambda desk: desk.answer(update_id, **fields))
 
 
 @app.post("/api/updates/{update_id}/approve")
 def post_approve(update_id: int, request: Request, session: Session = Depends(visitor)):
-    return decide(session, request.app.state.world, update_id, lambda desk: desk.approve(update_id))
+    return decide(session, request, update_id, lambda desk: desk.approve(update_id))
 
 
 @app.post("/api/updates/{update_id}/reject")
 def post_reject(update_id: int, request: Request, session: Session = Depends(visitor)):
-    return decide(session, request.app.state.world, update_id, lambda desk: desk.reject(update_id))
+    return decide(session, request, update_id, lambda desk: desk.reject(update_id))
 
 
 @app.post("/api/replan")
 def post_replan(request: Request, session: Session = Depends(visitor)):
     world = request.app.state.world
     with session.lock:
+        same_run(request, session)
         sites = session.desk.sites()
         if sites == session.planned_sites:
             raise HTTPException(409, "Nothing to re-plan yet. Approve an update that changes a site first.")

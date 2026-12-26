@@ -491,3 +491,36 @@ def test_a_less_clear_repeat_is_not_listed_again():
     desk = desk_reading([update(quote="Haddington is at half capacity", **vague)], [update(quote="Haddington is struggling", **vague)])
     desk.submit("Haddington is at half capacity")
     assert desk.submit("Haddington is struggling") == [] and desk.repeats == [1]
+
+
+# ---------- found by trying to break the app ----------
+
+@pytest.mark.parametrize("bad", ["4pm", "16:00:00", "later", "24:00", "4:00 PM"])
+def test_a_badly_formed_time_from_the_ai_is_asked_about_and_never_crashes(bad):
+    first, second = "Logan Library is closed until 4 PM", "Logan Library is at half capacity from 5 PM to 7 PM"
+    desk = desk_reading([update("Logan Library", first, end="16:00"),
+                         update("Logan Library", second, "capacity_reduced", bad, "19:00", 50, "percent_remaining")])
+    good, wrong = desk.submit(f"{first}. {second}.")
+    assert about(desk, good) == [] and about(desk, wrong) == ["time"]
+
+
+@pytest.mark.parametrize("amount", ["NaN", "Infinity"])
+def test_an_amount_that_is_not_a_number_is_invalid_ai_output(amount):
+    reply = ('{"updates": [{"site_text": "Logan Library", "site_id": null, "change_type": "capacity_reduced", "amount": '
+             + amount + ', "amount_unit": "percent_remaining", "start_time": null, "end_time": null, "quote": "x"}]}')
+    with pytest.raises(ValueError):
+        Extraction.model_validate_json(reply)
+
+
+def test_new_hours_that_miss_the_usual_hours_are_asked_about():
+    site = "Katie B. Jackson Community Center"  # usually 9 AM to 5 PM
+    quote = f"{site} opens at 6 PM today"
+    desk = desk_reading([update(site, quote, "hours_changed", start="18:00")])
+    [r] = desk.submit(quote)
+    assert about(desk, r) == ["time"]
+    with pytest.raises(NeedsAnswer):
+        desk.approve(r.id)
+    assert desk.answer(r.id, start_time="18:00", end_time=None)[0].about == "time"  # still impossible
+    assert desk.answer(r.id, start_time="18:00", end_time="21:00") == []
+    desk.approve(r.id)
+    assert blocks(desk, r.site_id) == ["7-9"]

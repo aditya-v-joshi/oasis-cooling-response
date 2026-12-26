@@ -9,7 +9,7 @@ const STATUS = {
 const CHANGES = { closed: "Closed", capacity_reduced: "Less capacity", staff_reduced: "Fewer staff", hours_changed: "New hours today", reopened: "Reopened" };
 const UNITS = {
   capacity_reduced: { percent_remaining: "% of capacity left", percent_lost: "% of capacity lost", people_remaining: "people it can hold", people_lost: "fewer people" },
-  staff_reduced: { staff_missing: "staff missing", staff_remaining: "staff left", percent_remaining: "% of staff left" },
+  staff_reduced: { staff_missing: "staff missing", staff_remaining: "staff left", percent_remaining: "% of staff left", percent_lost: "% of staff lost" },
 };
 let setup, state, map, markers = {}, farLayer, city, busy = false;
 
@@ -42,7 +42,7 @@ function showError(text) { $("error").querySelector("p").textContent = text; $("
 async function call(path, body, method = "POST") {
   let reply;
   try {
-    reply = await fetch(path, { method, headers: { "Content-Type": "application/json" }, body: method === "POST" ? JSON.stringify(body || {}) : undefined });
+    reply = await fetch(path, { method, headers: { "Content-Type": "application/json", ...(state ? { "X-Oasis-Run": state.run } : {}) }, body: method === "POST" ? JSON.stringify(body || {}) : undefined });
   } catch { throw new Error("Could not reach the Oasis server. Check that it is running, then try again."); }
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(typeof data.detail === "string" ? plain(data.detail) : "That could not be accepted. Please check what you entered.");
@@ -147,7 +147,7 @@ function picker(id, label, options, value) {
 function timeOptions(first, value) {
   const list = [["", first]];
   for (let t = 9 * 60; t <= 21 * 60; t += 30) { const s = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; list.push([s, clock(s)]); }
-  if (value && !list.some(([v]) => v === value)) list.push([value, clock(value)]);
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(value || "") && !list.some(([v]) => v === value)) list.push([value, clock(value)]);
   return list;
 }
 
@@ -377,7 +377,7 @@ function renderResult() {
   const instructions = change
     ? [el("h4", {}, `Do ${todo.length === 1 ? "this 1 thing" : `these ${todo.length} things`}`), el("ol", { class: "todo" }, ...todo.map((id, i) => stepRow(id, i + 1))), ...forced]
     : [el("h4", {}, "Keep these sites running"),
-      el("p", { class: "keep-going" }, el("strong", {}, many(keep.sites_open, "open site")), " ", el("button", { type: "button", onclick: openSiteList }, "See the list")),
+      el("p", { class: "keep-going" }, el("strong", {}, `${many(keep.sites_open, "site")} in the plan`), " ", el("button", { type: "button", onclick: openSiteList }, "See the list")),
       ...forced, el("p", {}, forced.length ? "No other changes needed." : "No changes needed.")];
   $("result-body").replaceChildren(
     ...instructions,

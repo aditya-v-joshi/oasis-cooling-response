@@ -31,7 +31,7 @@ STATE_WORDS = re.compile(
 
 class ProposedUpdate(BaseModel):
     """What an extractor may say. Anything else is rejected as invalid output."""
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     site_text: str
     site_id: Optional[str]
     change_type: Optional[ChangeType]
@@ -303,9 +303,9 @@ class UpdateDesk:
 
     def _check_time(self, record):
         p, site = record.proposal, record.proposal.site_text
-        for value in (p.start_time, p.end_time):
-            if value and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value):
-                return [Question("time", f"“{value}” is not a valid time for {site}. What are the start and end times?")]
+        if self._bad_time(p):
+            return [Question("time", f"“{self._bad_time(p)}” is not a valid time for {site}. "
+                                     "What are the start and end times?")]
         now = times.minutes(record.now)
         if p.start_time and p.end_time and p.end_time <= p.start_time:
             return [Question("time", f"For {site}, the end ({p.end_time}) is not after the start "
@@ -313,6 +313,11 @@ class UpdateDesk:
         if p.end_time and times.minutes(p.end_time) <= now:
             return [Question("time", f"{p.end_time} has already passed (it is {record.now}). "
                                      f"When does the change at {site} end?")]
+        if p.change_type == "hours_changed" and record.site_id:
+            opens, closes = self.span(record)  # one of these may be the usual time, which the message does not give
+            if closes <= opens:
+                return [Question("time", f"{self.name(record.site_id)} would open at {times.clock(opens)} and close at "
+                                         f"{times.clock(closes)}. What are its opening and closing times today?")]
         if "time" in record.answered:
             return []
         return self._check_time_words(record)
@@ -366,6 +371,12 @@ class UpdateDesk:
             return [Question("time", f"Does {site} close at {p.end_time}, or stay closed until {p.end_time}?")]
         return []
 
+    @staticmethod
+    def _bad_time(p):
+        """The first time that is not a real HH:MM, or None."""
+        return next((t for t in (p.start_time, p.end_time)
+                     if t and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", t)), None)
+
     def span(self, record):
         """(start, end) in minutes. For new hours, the open window."""
         p, row = record.proposal, self.rows[record.site_id]
@@ -379,7 +390,7 @@ class UpdateDesk:
         """Approved updates, or others in the same message, that cannot also be true."""
         kind, (start, end) = record.proposal.change_type, self.span(record)
         same = [r for r in self.records if r is not record and r.site_id == record.site_id
-                and r.proposal.change_type and (r.status == "approved" or (
+                and r.proposal.change_type and not self._bad_time(r.proposal) and (r.status == "approved" or (
                     r.status == "pending" and r.message == record.message))]
         clashes = []
         for other in same:

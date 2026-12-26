@@ -51,7 +51,9 @@ def test_full_flow_paste_clarify_approve_replan_reset(visitor):
     assert result["changes_used"] <= 3 and not state["can_replan"]
     assert result["against"]["greedy"]["planning_objective"] in ("better", "tie")
     assert all(status(state, s) == "opened" for s in result["opened"])
-    assert visitor.post("/api/reset").json() == start
+    again = visitor.post("/api/reset").json()
+    assert again.pop("run") != start.pop("run")  # a new number, so older pages are known to be out of date
+    assert again == start
 
 
 def test_one_visitor_cannot_change_another(server):
@@ -163,3 +165,16 @@ def test_title_shows_no_assumed_time_until_it_is_answered(visitor):
     send(visitor, "Logan Library is closed.")
     rejected = visitor.post("/api/updates/2/reject").json()["cards"][1]
     assert rejected["summary"] == "Logan Library: closed, time not confirmed"
+
+
+def test_a_page_from_before_a_reset_cannot_decide_anything(visitor):
+    """Two tabs share a session. After one resets, the other still shows old updates under the same numbers."""
+    old = visitor.post("/api/updates", json={"message": "Logan Library is closed today."}).json()
+    visitor.post("/api/reset")
+    new = visitor.post("/api/updates", json={"message": "Haddington is closed today."}).json()
+    stale, current = {"X-Oasis-Run": old["run"]}, {"X-Oasis-Run": new["run"]}
+    for path in ("updates/1/approve", "updates/1/reject", "updates/1/answer", "replan"):
+        reply = visitor.post(f"/api/{path}", json={}, headers=stale)
+        assert reply.status_code == 409 and "out of date" in reply.json()["detail"]
+    assert visitor.get("/api/state").json()["cards"][0]["status"] == "pending"
+    assert visitor.post("/api/updates/1/approve", headers=current).json()["cards"][0]["status"] == "approved"
