@@ -206,10 +206,11 @@ cooling centers in the Houston and Phoenix areas, using weighted risk scores, tr
 at a later step: changing a plan already in use when field updates arrive, with a limit on how much can change. Oasis is
 not the first or only tool in this area, and it does not replace the City of Philadelphia's own system.
 
-## Font
+## Fonts
 
-Titles use [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed), under the SIL Open Font
-License. The license is in [static/fonts/OFL.txt](static/fonts/OFL.txt).
+Titles use [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) and body text uses
+[DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans), both under the SIL Open Font License. The licenses are
+in [static/fonts/OFL.txt](static/fonts/OFL.txt) and [static/fonts/DMSans-OFL.txt](static/fonts/DMSans-OFL.txt).
 
 ## AI use
 
