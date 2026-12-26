@@ -61,8 +61,11 @@ All results are simulated.
 
 ### Planning
 
-In the main test (0.2% of residents seeking cooling per time block), two libraries close at noon and a third site drops
-to half capacity.
+Two different simulated scenarios appear in this project, so their numbers differ.
+
+**Main benchmark.** This is the planned comparison. At the main demand rate (0.2% of residents seeking cooling per time
+block), two libraries close at noon and a third site drops to half capacity. Oasis lowers vulnerability-weighted need
+unserved from 65.4% to 62.7%.
 
 | Noon to 9 PM | Vulnerability-weighted need unserved | All need unserved | Most vulnerable quarter served | Sites changed |
 |---|---|---|---|---|
@@ -70,12 +73,16 @@ to half capacity.
 | Greedy repair | 62.7% | 65.2% | 65.7% | 2 |
 | Oasis | 62.7% | 65.2% | 65.7% | 2 |
 
-- **Oasis tied greedy repair in the main results.** Both chose the same sites. They also tied on all 30 fixed-seed
+- **Oasis tied greedy repair in the main benchmark.** Both chose the same sites. They also tied on all 30 fixed-seed
   disruptions that were not used in planning. Both beat keeping the old plan in all 30.
 - At 0.1% demand the pattern was the same.
 - **At 0.4% demand, Oasis often did slightly worse than greedy repair** on those 30 disruptions. It lost 11 of 30 on
   vulnerability-weighted need, by at most 0.9 percentage points, and 27 of 30 on serving the most vulnerable quarter,
   by at most 2.7 points.
+
+**Live sample.** This is the "Load sample message" button in the app, with all four updates approved and Haddington's
+half capacity set to end at 7 PM. Oasis lowers vulnerability-weighted need unserved from 65.2% to 63.6%, and greedy
+repair ties it again. It is a demonstration, not a second benchmark, and other answers give other numbers.
 
 The optimizer gives a proven best answer for its own planning goal. These results do not show that it beats a good
 simple rule. Full output: [data/results/comparison.txt](data/results/comparison.txt). Solve times in
@@ -84,6 +91,8 @@ this file were recorded before greedy repair was made faster. It is now the quic
 ### Reading messages
 
 On 15 held-out synthetic messages containing 17 updates, **the AI got 16/17 fully correct and the keyword parser 12/17**.
+The AI's one miss was an unnecessary question, not a wrong reading. It read the site, change and times correctly, but
+the checking code then asked whether the site was open or closed until 5 PM, which the message had already made clear.
 
 The AI reader and a keyword parser read the same messages and go through the same code checks.
 
@@ -144,8 +153,8 @@ Missing staff reduce a site's capacity in proportion. That is also an assumption
 
 ## Limitations
 
-- About 32% of residents live in tracts whose center has no listed candidate site within 1 mile, straight line. No
-  choice among these sites can cover them in this model.
+- About 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate
+  site. No choice among these sites can cover them in this model.
 - Distances are straight-line estimates from tract centers, not walking routes. People near a tract's edge may be
   closer to or farther from a site than the model says.
 - Nobody has measured how many residents would seek cooling, so the percentages of need served are not predictions.

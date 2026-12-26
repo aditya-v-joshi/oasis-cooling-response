@@ -237,7 +237,7 @@ function renderResult() {
       el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Strategy"), ...MEASURES.map(([, label, hint]) => el("th", { scope: "col" }, label, el("small", { class: "small", style: "display:block;font-weight:400" }, hint))), el("th", { scope: "col" }, "Sites changed"))),
       el("tbody", {}, ...Object.keys(names).map((n) => el("tr", { class: n }, el("th", { scope: "row" }, names[n]), ...MEASURES.map(([m]) => cell(n, m)), el("td", {}, String(r.strategies[n].sites_changed)))))),
     ),
-    el("p", { class: "small", style: "margin-top:.6rem" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because 32% of residents have no candidate site within a mile, and capacity is limited."));
+    el("p", { class: "small", style: "margin-top:.6rem" }, "Scores use expected conditions, except the planning score, which also covers site failures and a demand spike. Much need stays unserved because about 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate site, and capacity is limited."));
 }
 
 function renderAssumptions() {
@@ -265,7 +265,7 @@ async function read(text) {
   const before = state.cards.length;
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
     const found = state.cards.length - before;
-    return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message was not read." : ""}`;
+    return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
   })) (state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")).focus();
 }
 $("message").addEventListener("input", countLetters);

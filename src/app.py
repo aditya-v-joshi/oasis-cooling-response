@@ -200,6 +200,16 @@ def address(request):
 
 # ---------- what the page sees ----------
 
+def title(desk, record):
+    """What the update says, without showing an assumed time while the time is still in question."""
+    text = desk.describe(record)
+    if record.status in ("approved", "superseded") or all(q.about != "time" for q in desk.questions(record)):
+        return text
+    if record.proposal.change_type == "hours_changed":
+        return text.rpartition(": open ")[0] + ": new hours, time not confirmed"
+    return text.rpartition(" from ")[0] + ", time not confirmed"
+
+
 def card(desk, record):
     asks = desk.questions(record) if record.status == "pending" else []
     kinds = {q.about for q in asks}
@@ -215,7 +225,7 @@ def card(desk, record):
     p = record.proposal
     return {"id": record.id, "status": record.status, "source": record.source,
             "backup_reader": record.source == extract.FALLBACK, "message": record.message, "quote": p.quote,
-            "summary": desk.describe(record), "site_id": record.site_id, "site_text": p.site_text,
+            "summary": title(desk, record), "site_id": record.site_id, "site_text": p.site_text,
             "change_type": p.change_type, "amount": p.amount, "amount_unit": p.amount_unit,
             "start_time": p.start_time, "end_time": p.end_time, "checks": checks,
             "questions": [{"about": q.about, "text": q.text} for q in asks],

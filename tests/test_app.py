@@ -153,3 +153,13 @@ def test_daily_ai_count_restarts_on_a_new_utc_day(monkeypatch):
     assert [limiter.ai_allowed("a"), limiter.ai_allowed("b")] == [True, False]
     limiter.day = None  # as if the last call was on another day
     assert limiter.ai_allowed("b")
+
+
+def test_title_shows_no_assumed_time_until_it_is_answered(visitor):
+    title = "Frankford Library: closed"
+    assert send(visitor, "Frankford Library is closed.")["cards"][0]["summary"] == title + ", time not confirmed"
+    state = visitor.post("/api/updates/1/answer", json={"start_time": None, "end_time": "16:00"}).json()
+    assert state["cards"][0]["summary"] == title + " from 12:00 to 16:00"
+    send(visitor, "Logan Library is closed.")
+    rejected = visitor.post("/api/updates/2/reject").json()["cards"][1]
+    assert rejected["summary"] == "Logan Library: closed, time not confirmed"
