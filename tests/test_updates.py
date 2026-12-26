@@ -469,3 +469,25 @@ def test_an_unclear_site_is_asked_about_even_if_a_similar_update_was_approved():
     desk.answer(r.id, site_id="frankford-library")
     desk.approve(r.id)
     assert len(desk.submit("So the library is closed today")) == 1
+
+
+def test_a_fraction_is_an_amount_and_not_a_time():
+    def half(quote, amount=50):
+        return update(site="Haddington", quote=quote, change="capacity_reduced", amount=amount, unit="percent_remaining")
+    said = ["Haddington is at half capacity", "Haddington is at 1/2 capacity", "Haddington is at ½ capacity"]
+    desk = desk_reading(*[[half(q)] for q in said])
+    [first] = desk.submit(said[0])
+    assert about(desk, first) == ["time"]
+    assert desk.submit(said[1]) == desk.submit(said[2]) == []
+    for quote, amount in (("Haddington is at 3/4 capacity today", 75), ("Haddington is at 1/4 capacity today", 25)):
+        desk = desk_reading([half(quote, amount)])
+        assert about(desk, desk.submit(quote)[0]) == []
+    desk = desk_reading([half("Haddington is at 1/2 capacity today", 30)])  # an amount the quote does not give
+    assert about(desk, desk.submit("Haddington is at 1/2 capacity today")[0]) == ["amount"]
+
+
+def test_a_less_clear_repeat_is_not_listed_again():
+    vague = dict(site="Haddington", change="capacity_reduced", amount=50, unit="percent_remaining")
+    desk = desk_reading([update(quote="Haddington is at half capacity", **vague)], [update(quote="Haddington is struggling", **vague)])
+    desk.submit("Haddington is at half capacity")
+    assert desk.submit("Haddington is struggling") == [] and desk.repeats == [1]

@@ -103,6 +103,7 @@ button:disabled { background: var(--cream); color: #4a5474; border: 2px dashed #
 summary { width: fit-content; } details + details { margin-top: .75rem; } details[open] > summary { margin-bottom: 1rem; }
 
 #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; align-items: start; }
+#cards.packed { grid-auto-rows: 1px; row-gap: 0; margin-bottom: -1.25rem; }
 .card { background: var(--white); border: var(--line); padding: 1rem 1.25rem 1.25rem; min-width: 0; }
 .card.done { background: var(--cream); }
 .card h3 { font-size: 2rem; line-height: 1.05; overflow-wrap: anywhere; }

@@ -231,10 +231,27 @@ function renderCard(c) {
 function renderCards() {
   $("cards").replaceChildren(...(state.cards.length ? [...state.cards].sort((a, b) => (b.status === "pending") - (a.status === "pending") || a.id - b.id).map(renderCard)
     : [el("p", {}, "Nothing to check yet.")]));
+  packCards(); $("cards").querySelectorAll(".card").forEach((card) => cardSizes.observe(card));
   $("skipped").replaceChildren(...state.skipped.map((text) => el("div", { class: "skipped" }, el("p", {}, el("strong", {}, "This part was not turned into an update: "), `“${text}”`),
     el("div", { class: "row" }, el("button", { type: "button", onclick: () => read(text) }, "Read this part on its own")))));
 }
 
+/* Fill the gaps under short cards: each card goes to the column that is free first. */
+function packCards() {
+  const grid = $("cards"), cards = [...grid.querySelectorAll(":scope > .card")], style = getComputedStyle(grid);
+  const columns = style.gridTemplateColumns.split(" ").length, gap = parseFloat(style.columnGap), free = Array(columns).fill(0);
+  grid.classList.toggle("packed", cards.length > 0 && columns > 1);
+  for (const card of cards) {
+    if (columns < 2) { card.style.gridArea = ""; continue; }
+    const height = Math.ceil(card.getBoundingClientRect().height + gap),
+      column = card.dataset.of === `${columns}` ? Number(card.dataset.column) : free.indexOf(Math.min(...free)); // stay put when a card only grows
+    card.dataset.of = columns; card.dataset.column = column;
+    card.style.gridArea = `${free[column] + 1} / ${column + 1} / span ${height} / auto`;
+    free[column] += height;
+  }
+}
+const cardSizes = new ResizeObserver(packCards); // a card opens its checks, or the window changes
+cardSizes.observe($("cards"));
 function siteGroup(status, title, ids) {
   return el("div", {}, el("h3", {}, symbol(status), title), ids.length ? el("ul", {}, ...ids.map((id) => el("li", {}, siteName(id)))) : el("p", {}, "None"));
 }

@@ -75,6 +75,13 @@ def tidy(text):
     return re.sub(r"\s+", " ", re.sub("[‘’]", "'", re.sub("[“”]", '"', text))).strip()
 
 
+def fractions_as_words(text):
+    """"1/2" and "½" become "half", so the 1 is not taken for 1 o'clock. Only for reduced capacity or staff."""
+    for pattern, word in (("1/2|½", "half"), ("[13]/4|[¼¾]", "quarter"), ("[12]/3|[⅓⅔]", "third")):
+        text = re.sub(rf"(?<![\d/])(?<!\d )(?:{pattern})(?![\d/])", word, text)
+    return text
+
+
 def quote_parts(message, quote):
     """[before, quoted, after] in the message's own characters, or None. Ignores the differences that tidy ignores."""
     pattern = r"\s+".join(re.escape(word) for word in tidy(quote).split(" "))
@@ -172,8 +179,10 @@ class UpdateDesk:
             elif old.status != "pending":
                 continue
             facts, doubts = record.as_read
+            old_facts, old_doubts = old.as_read
+            no_clearer = old_doubts <= doubts and doubts - old_doubts <= {"time", "amount"}
             settled = not self.unclear(old) and doubts <= {"time", "amount"}
-            if record.as_read == old.as_read or (settled and facts == self.core(old)):
+            if (no_clearer and facts == old_facts) or (settled and facts == self.core(old)):
                 return old
         return None
 
@@ -266,7 +275,7 @@ class UpdateDesk:
             return [Question("amount", ask)]
         if "amount" not in record.answered:
             # Only this update's own quote counts, and a number used as its time is not also its amount.
-            quote = tidy(p.quote)
+            quote = fractions_as_words(tidy(p.quote))
             for m in reversed(times.find_times(quote, record.now)):
                 if {p.start_time, p.end_time} & set(m.options):
                     quote = quote[:m.start] + " " * (m.end - m.start) + quote[m.end:]
@@ -316,6 +325,8 @@ class UpdateDesk:
         """
         p, quote = record.proposal, tidy(record.proposal.quote)
         message, site = tidy(record.message), record.proposal.site_text
+        if p.change_type in ("capacity_reduced", "staff_reduced"):
+            quote, message = fractions_as_words(quote), fractions_as_words(message)
         sentence = next((s for s in re.split(r"(?<![ap]\.m)(?<=[.!?\n])\s+", message) if quote in s), quote)
         in_quote = times.find_times(quote, record.now)
         given = [t for t in (p.start_time, p.end_time) if t]
