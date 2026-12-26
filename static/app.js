@@ -109,7 +109,7 @@ function drawSites() {
     const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
     const m = L.marker([s.lat, s.lon], { icon, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
     m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
-    m.bindTooltip(`${s.name}: ${STATUS[s.status][1]}`, { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
+    m.bindTooltip(el("div", {}, el("strong", {}, s.name), el("br"), STATUS[s.status][1]), { className: "change", direction: "auto", offset: [changed ? 22 : 16, 0], opacity: 1 }); // on hover or keyboard focus
     m.on("popupopen", () => m.closeTooltip());
     markers[s.id] = m;
   }
