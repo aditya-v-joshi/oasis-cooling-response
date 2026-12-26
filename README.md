@@ -9,7 +9,9 @@ Philadelphia neighborhoods covered during a heat emergency. It is a student proj
 **[Try the live demo](https://oasis-cooling-response-production.up.railway.app)**: choose "Try a sample message".
 Refreshing the page starts over.
 
-![The Oasis page after a simulated re-plan: the headline "A cooling center closes. Get a new plan." beside a map of Philadelphia where larger symbols mark the sites that opened and closed](docs/dashboard.jpg)
+![The Oasis results screen for the simulated sample: "Switch to the Oasis plan" above three numbered steps, two sites to open and one to keep closed](docs/results.jpg)
+
+![The Oasis first screen after the same re-plan: a map of Philadelphia where the numbers 1, 2 and 3 match the steps](docs/dashboard.jpg)
 
 ## The problem
 
@@ -24,7 +26,8 @@ means, whether it is clear enough to act on, and which few changes would best pr
    something is unclear, it asks a specific question. An update that repeats the same facts is not listed twice.
 3. **Approve.** Nothing changes the plan until the planner clicks Approve. Every step is kept in an event history.
 4. **Re-plan.** An optimizer picks which sites to run, changing at most 3. Sites forced closed do not count toward the 3.
-5. **Compare.** The page shows Oasis beside two simpler choices, keeping the old plan and greedy repair, including ties.
+5. **Decide.** The page says to switch or to stay with the current plan, then lists the steps with addresses and hours.
+   It also shows how Oasis compares with keeping the current plan and with greedy repair, including ties and losses.
 
 If the AI service is down, a simpler keyword parser reads the message and the page says so.
 
