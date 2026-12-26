@@ -6,10 +6,10 @@ Oasis turns messy field updates into verified changes, then finds the least disr
 Philadelphia neighborhoods covered during a heat emergency. It is a student project for ForgeHacks December 2026
 (AI for Social Good), designed for an emergency planner, not for residents looking for a cooling site.
 
-**[Try the live demo](https://oasis-cooling-response-production.up.railway.app)**: choose "Load sample message", then
-"Read message".
+**[Try the live demo](https://oasis-cooling-response-production.up.railway.app)**: choose "Try a sample message".
+Refreshing the page starts over.
 
-![The Oasis dashboard after a simulated re-plan: a map of Philadelphia with changed cooling sites ringed in yellow, beside the message box and approved updates](docs/dashboard.jpg)
+![The Oasis page after a simulated re-plan: the headline "A cooling center closes. Get a new plan." beside a map of Philadelphia where larger symbols mark the sites that opened and closed](docs/dashboard.jpg)
 
 ## The problem
 
@@ -21,7 +21,7 @@ means, whether it is clear enough to act on, and which few changes would best pr
 
 1. **Read.** The planner pastes a message. An AI model turns it into proposed updates, each with an exact quote.
 2. **Check.** Ordinary code, not the AI, checks the quote, site, time, amount and conflicts with earlier updates. If
-   something is unclear, it asks a specific question.
+   something is unclear, it asks a specific question. An update that repeats the same facts is not listed twice.
 3. **Approve.** Nothing changes the plan until the planner clicks Approve. Every step is kept in an event history.
 4. **Re-plan.** An optimizer picks which sites to run, changing at most 3. Sites forced closed do not count toward the 3.
 5. **Compare.** The page shows Oasis beside two simpler choices, keeping the old plan and greedy repair, including ties.
@@ -80,7 +80,7 @@ unserved from 65.4% to 62.7%.
   vulnerability-weighted need, by at most 0.9 percentage points, and 27 of 30 on serving the most vulnerable quarter,
   by at most 2.7 points.
 
-**Live sample.** This is the "Load sample message" button in the app, with all four updates approved and Haddington's
+**Live sample.** This is the "Try a sample message" button in the app, with all four updates approved and Haddington's
 half capacity set to end at 7 PM. Oasis lowers vulnerability-weighted need unserved from 65.2% to 63.6%, and greedy
 repair ties it again. It is a demonstration, not a second benchmark, and other answers give other numbers.
 
@@ -102,9 +102,10 @@ The AI reader and a keyword parser read the same messages and go through the sam
   messages were committed before either reader ran on them. Each ran once. The scores below are for that version.
 - **A stricter evidence check was added after that test.** An update's site, times and amount must now appear in
   that update's own quote, not just somewhere in the message. The planner is also asked when a
-  quote about being open was read as closed, or the reverse. The prompt, model and parser did not change.
-  Replaying the held-out messages through the keyword parser with the new check gave identical results (12/17).
-  The AI's full held-out replies were not saved, so the new check has not been run on them and 16/17 is not a
+  quote about being open was read as closed, or the reverse. Fractions such as 1/2 now count as amounts, not times.
+  The prompt, model and parser did not change.
+  Replaying the held-out messages through the keyword parser with the current checks gave identical results (12/17).
+  The AI's full held-out replies were not saved, so the current checks have not been run on them and 16/17 is not a
   score for the current version. If one quote covers two sites, the planner still has to spot a mix-up.
 - A start time equal to the current time is treated as blank ("from now"), so the held-out test uses
   09:00 as the current time.
@@ -201,6 +202,11 @@ Run the tests with `python -m pytest`. Repeat the comparison with `python src/ru
 cooling centers in the Houston and Phoenix areas, using weighted risk scores, travel times and an optimizer. Oasis looks
 at a later step: changing a plan already in use when field updates arrive, with a limit on how much can change. Oasis is
 not the first or only tool in this area, and it does not replace the City of Philadelphia's own system.
+
+## Font
+
+Titles use [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed), under the SIL Open Font
+License. The license is in [static/fonts/OFL.txt](static/fonts/OFL.txt).
 
 ## AI use
 
