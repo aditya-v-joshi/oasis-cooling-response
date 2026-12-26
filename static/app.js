@@ -350,10 +350,12 @@ $("error-close").addEventListener("click", () => showError(""));
 $("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.checked ? farLayer.addTo(map) : farLayer.remove(); });
 
 (async function start() {
+  history.scrollRestoration = "manual"; // a refresh starts at the top
   say("Loading the plan and map…", true);
   try {
     let tracts;
-    state = await call("/api/state", null, "GET");
+    state = await call("/api/reset"); // opening or refreshing the page always starts from the original plan
+    $("message").value = ""; countLetters(); // some browsers refill the box after a refresh
     [setup, tracts] = await Promise.all([call("/api/setup", null, "GET"), call("/api/map", null, "GET")]);
     if (window.L) drawMap(tracts); else showError("The map could not load. The site list below has the same information.");
     const people = (list) => list.reduce((sum, f) => sum + f.properties.population, 0), all = tracts.features;
