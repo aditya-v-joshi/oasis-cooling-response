@@ -1,8 +1,9 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
+/* A check means open and a cross means closed. No plus or minus: those belong to the map's zoom buttons. */
 const STATUS = {
-  open: ["✓", "Open"], opened: ["+", "Opened by the new plan"],
-  closed_by_choice: ["–", "Closed by the new plan"], forced_closed: ["×", "Closed by an update"],
+  open: ["✓", "Open"], opened: ["✓", "Opened by the new plan"],
+  closed_by_choice: ["×", "Closed by the new plan"], forced_closed: ["×", "Closed by an update"],
   not_used: ["", "Not in use"],
 };
 const CHANGES = { closed: "Closed", capacity_reduced: "Less capacity", staff_reduced: "Fewer staff", hours_changed: "New hours today", reopened: "Reopened" };
@@ -72,7 +73,9 @@ function lock() {
 /* ---------- map ---------- */
 const FILL = ["#e4ebee", "#c3d8e9", "#9cc1e2", "#6e9fce", "#3f74af"];
 function drawMap(tracts) {
-  map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
+  map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25, zoomAnimation: false }); // without the animation, no fast click is lost
+  const box = map.getContainer(); // Leaflet focuses the map after a zoom click; do not let that scroll the page
+  box.focus = () => HTMLElement.prototype.focus.call(box, { preventScroll: true });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
   const layer = L.geoJSON(tracts, {
     style: (f) => ({ color: "#0C1B48", weight: 0.5, opacity: 0.45, fillOpacity: 0.9, fillColor: f.properties.level == null ? "#ECE6DC" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
@@ -86,6 +89,7 @@ function drawMap(tracts) {
   farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { stroke: false, fillColor: "url(#hatch)", fillOpacity: 0.45 } }).addTo(map);
   city = layer.getBounds();
   map.fitBounds(city, { padding: [4, 4] });
+  map.setMinZoom(map.getZoom() - 1); map.setMaxZoom(15); map.setMaxBounds(city.pad(0.5)); // keep the city in reach
 }
 function sitePopup(s) {
   const blocks = s.blocks.filter((b) => !b.past);
