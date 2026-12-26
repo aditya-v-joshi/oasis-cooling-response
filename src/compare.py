@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 
 from ortools.linear_solver import pywraplp
 
-from optimizer import miles, solve
+from optimizer import combine, has_need, miles, solve
 
 TIE = 1e-5  # differences smaller than this are ties (solver tolerance is 1e-6)
 HIGHER_IS_BETTER = {"top_quarter_coverage"}
@@ -96,8 +96,9 @@ def score_plan(active, setup, scenario, top_quarter=()):
 
 
 def planning_objective(active, setup):
-    shares = [score_plan(active, setup, s)["weighted_unserved"] for s in setup.scenarios]
-    return setup.alpha * sum(shares) / len(shares) + (1 - setup.alpha) * max(shares)
+    shares = [score_plan(active, setup, s)["weighted_unserved"] for s in setup.scenarios
+              if has_need(setup.tracts, setup.blocks, s)]
+    return combine(shares, setup.alpha)
 
 
 class FastObjective:
@@ -158,9 +159,9 @@ class FastObjective:
         return total
 
     def __call__(self, active):
-        shares = [1 - sum(self._served(active, *b) for b in blocks) / need if need else 0.0
-                  for need, blocks in self.parts]
-        return self.setup.alpha * sum(shares) / len(shares) + (1 - self.setup.alpha) * max(shares)
+        shares = [1 - sum(self._served(active, *b) for b in blocks) / need
+                  for need, blocks in self.parts if need]
+        return combine(shares, self.setup.alpha)
 
 
 def forced_closed(setup):

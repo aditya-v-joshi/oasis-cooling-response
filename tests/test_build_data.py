@@ -92,6 +92,7 @@ def test_share_of_residents_far_from_every_candidate_site():
     limit = json.loads((data / "assumptions.json").read_text())["distance_limit_miles"]["value"]
     far = [t for t in tracts if t["population"] and min(
         miles(t["centroid_lat"], t["centroid_lon"], s["lat"], s["lon"]) for s in sites) > limit]
-    share = sum(t["population"] for t in far) / sum(t["population"] for t in tracts)
+    people_far, everyone = sum(t["population"] for t in far), sum(t["population"] for t in tracts)
     assert limit == 1 and len(far) == 120
-    assert share == pytest.approx(0.3205, abs=0.0005)
+    assert (people_far, everyone) == (506_018, 1_579_075)
+    assert people_far / everyone == pytest.approx(0.3205, abs=0.0001)

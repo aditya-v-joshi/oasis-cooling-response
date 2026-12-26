@@ -101,7 +101,8 @@ The AI reader and a keyword parser read the same messages and go through the sam
 - The prompt, model, parser and scoring were frozen (Git tag `milestone4-frozen`) and the held-out
   messages were committed before either reader ran on them. Each ran once. The scores below are for that version.
 - **A stricter evidence check was added after that test.** An update's site, times and amount must now appear in
-  that update's own quote, not just somewhere in the message. The prompt, model and parser did not change.
+  that update's own quote, not just somewhere in the message. The planner is also asked when a
+  quote about being open was read as closed, or the reverse. The prompt, model and parser did not change.
   Replaying the held-out messages through the keyword parser with the new check gave identical results (12/17).
   The AI's full held-out replies were not saved, so the new check has not been run on them and 16/17 is not a
   score for the current version. If one quote covers two sites, the planner still has to spot a mix-up.
@@ -159,7 +160,7 @@ Missing staff reduce a site's capacity in proportion. That is also an assumption
 ## Limitations
 
 - About 32% of residents live in census tracts whose center is more than a mile, in a straight line, from any candidate
-  site. No choice among these sites can cover them in this model.
+  site (506,018 of 1,579,075 people, in 120 tracts). No choice among these sites can cover them in this model.
 - Distances are straight-line estimates from tract centers, not walking routes. People near a tract's edge may be
   closer to or farther from a site than the model says.
 - Nobody has measured how many residents would seek cooling, so the percentages of need served are not predictions.

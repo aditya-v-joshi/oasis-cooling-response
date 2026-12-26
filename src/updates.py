@@ -71,7 +71,14 @@ class NeedsAnswer(Exception):
 
 
 def tidy(text):
-    return re.sub(r"\s+", " ", text.replace("’", "'").replace("“", '"').replace("”", '"')).strip()
+    return re.sub(r"\s+", " ", re.sub("[‘’]", "'", re.sub("[“”]", '"', text))).strip()
+
+
+def quote_parts(message, quote):
+    """[before, quoted, after] in the message's own characters, or None. Ignores the differences that tidy ignores."""
+    pattern = r"\s+".join(re.escape(word) for word in tidy(quote).split(" "))
+    found = re.search(pattern.replace("'", "['‘’]").replace('"', '["“”]'), message) if pattern else None
+    return [message[:found.start()], found[0], message[found.end():]] if found else None
 
 
 class UpdateDesk:
@@ -136,9 +143,9 @@ class UpdateDesk:
         import keyword_parser  # imported here because it also uses this module
         covered = []
         for r in records:
-            at = message.find(r.proposal.quote)
-            if at >= 0:
-                covered.append((at, at + len(r.proposal.quote)))
+            parts = quote_parts(message, r.proposal.quote)
+            if parts:
+                covered.append((len(parts[0]), len(parts[0]) + len(parts[1])))
         ids = {r.site_id for r in records} | {i for r in records for i in self.matcher.match(r.proposal.site_text)}
         skipped = []
         for start, end in keyword_parser.sentences(message):
@@ -158,19 +165,29 @@ class UpdateDesk:
     def questions(self, record):
         """Everything that must be settled before this update can be approved."""
         p, asks = record.proposal, []
-        if tidy(p.quote) not in tidy(record.message) or not p.quote.strip():
+        if quote_parts(record.message, p.quote) is None:
             asks.append(Question("quote", f"The quote “{p.quote}” is not in the message. "
                                           "Reject this and send that part again as its own message."))
         asks += self._check_site(record)
         if p.change_type is None:
             asks.append(Question("change", f"What changed at {p.site_text}: closed, less capacity, "
                                            "fewer staff, new hours, or reopened?"))
+        elif "change_type" not in record.answered and self._contradicts(p):
+            asks.append(Question("change", f"The quote “{p.quote}” does not seem to say {p.site_text} is "
+                                           f"{p.change_type.replace('_', ' ')}. What changed there?"))
         asks += self._check_amount(record)
         time_asks = self._check_time(record)
         asks += time_asks
         if record.site_id and p.change_type and not time_asks:
             asks += self._check_conflict(record)
         return asks
+
+    @staticmethod
+    def _contradicts(p):
+        """Open read as closed, or closed read as reopened. Quotes with neither word are left to the planner."""
+        import keyword_parser  # imported here because it also uses this module
+        said = keyword_parser.change_in(tidy(p.quote).replace(tidy(p.site_text), " "))
+        return (p.change_type, said) in {("closed", "hours_changed"), ("closed", "reopened"), ("reopened", "closed")}
 
     def _check_site(self, record):
         p = record.proposal

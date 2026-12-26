@@ -72,6 +72,16 @@ def miles(lat1, lon1, lat2, lon2):
     return 2 * 3958.8 * math.asin(math.sqrt(h))
 
 
+def has_need(tracts, blocks, scenario):
+    """Does anyone need cooling in this scenario?"""
+    return any(t.weight * t.demand.get(b, 0) * scenario.demand_factor.get(t.id, 1) > 0 for t in tracts for b in blocks)
+
+
+def combine(shares, alpha):
+    """The planning objective, from the unserved share of each scenario in which someone needs cooling."""
+    return alpha * sum(shares) / len(shares) + (1 - alpha) * max(shares) if shares else 0.0
+
+
 def solve(tracts, sites, scenarios, blocks, max_sites, total_staff,
           alpha=0.5, distance_limit=1.0, old_plan=None, change_limit=3,
           time_limit_seconds=60):
@@ -79,6 +89,8 @@ def solve(tracts, sites, scenarios, blocks, max_sites, total_staff,
 
     old_plan is the set of site ids active now, or None for a first plan.
     """
+    if not scenarios:
+        raise ValueError("Planning needs at least one scenario.")
     solver = pywraplp.Solver.CreateSolver("SCIP")
     solver.SetTimeLimit(int(time_limit_seconds * 1000))
 
@@ -131,12 +143,12 @@ def solve(tracts, sites, scenarios, blocks, max_sites, total_staff,
     for s in scenarios:
         need = sum(t.weight * demand(t, b, s) for t in tracts for b in blocks)
         if need == 0:
-            continue  # nobody needs cooling, so nobody is unserved
+            continue  # nobody needs cooling, so this scenario has no unserved share to average
         served = solver.Sum(t.weight * people for t in tracts for b in blocks
                             for people in from_tract.get((t.id, b, s.name), []))
         shares.append(1 - served * (1 / need))
         solver.Add(worst >= shares[-1])
-    objective = (alpha / len(scenarios)) * solver.Sum(shares) + (1 - alpha) * worst
+    objective = (alpha / max(len(shares), 1)) * solver.Sum(shares) + (1 - alpha) * worst
 
     def read_solution():
         active = {j for j in x if x[j].solution_value() > 0.5}
@@ -152,9 +164,9 @@ def solve(tracts, sites, scenarios, blocks, max_sites, total_staff,
                 met, met_weighted = met + got, met_weighted + t.weight * got
             total[s.name] = 1 - met / need if need else 0.0
             weighted[s.name] = 1 - met_weighted / need_weighted if need_weighted else 0.0
-        values = list(weighted.values())
+        values = [weighted[s.name] for s in scenarios if has_need(tracts, blocks, s)]
         return Plan(status=status, active=active, served=people,
-                    objective=alpha * sum(values) / len(values) + (1 - alpha) * max(values),
+                    objective=combine(values, alpha),
                     changed=None if old_plan is None else (active ^ previous) - closed,
                     forced_closed=closed & previous,
                     unserved_weighted=weighted, unserved_total=total)

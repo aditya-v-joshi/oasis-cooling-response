@@ -112,10 +112,9 @@ function renderSites() {
       ...s.blocks.filter((b) => !b.past).map((b) => el("td", {}, b.open ? String(b.room) : "closed")))));
 }
 
-function quoted(message, quote) {
-  const at = message.indexOf(quote);
-  if (at < 0) return el("blockquote", {}, message);
-  return el("blockquote", {}, message.slice(0, at), el("mark", {}, quote), message.slice(at + quote.length));
+function quoted(message, parts) { // the server finds the quote, so the highlight and the check always agree
+  if (!parts) return el("blockquote", {}, message);
+  return el("blockquote", {}, parts[0], el("mark", {}, parts[1]), parts[2]);
 }
 
 function picker(id, label, options, value) {
@@ -179,7 +178,7 @@ function renderCard(c) {
   return el("article", { class: `card${asking ? " asking" : ""}`, "aria-labelledby": `card-${c.id}` }, title,
     el("p", { class: "tag" }, `Read by ${c.source}`),
     c.backup_reader ? el("p", { class: "backup" }, "⚠ The AI was not available, so the simpler backup keyword parser read this message. Please check it carefully.") : null,
-    quoted(c.message, c.quote),
+    quoted(c.message, c.quote_parts),
     el("ul", { class: "checks", "aria-label": "Checks" }, ...c.checks.map((k) => el("li", {}, el("b", { "aria-hidden": "true" }, k.passed ? "✓" : k.passed === null ? "…" : "?"), `${k.label}: ${k.passed ? "passed" : k.passed === null ? "waiting" : "needs an answer"}`))),
     asking ? questionBox(c) : null,
     el("div", { class: "row" },

@@ -8,6 +8,7 @@ import random
 
 import pytest
 
+from compare import FastObjective, Setup, planning_objective
 from optimizer import Scenario, Site, Tract, miles, solve
 
 EXPECTED = Scenario("expected")
@@ -180,3 +181,33 @@ def test_matches_trying_every_combination_on_20_random_cases():
         plan = plan_for(tracts, sites, scenarios, max_sites=3, total_staff=8)
         assert plan.status == "optimal"
         assert plan.objective == pytest.approx(best, abs=1e-5)
+
+
+# ---------- scenarios in which nobody needs cooling ----------
+
+NOBODY = Scenario("nobody", demand_factor={"A": 0})
+
+
+def test_a_scenario_without_demand_is_left_out_of_the_average():
+    # 100 people, room for 60: 40% unserved in the one scenario that counts, not an average of 40% and 0%.
+    setup = Setup([tract("A", 100)], [site("S", 60)], [EXPECTED, NOBODY], ["9-12"], 9, 9)
+    plan = plan_for(setup.tracts, setup.sites, setup.scenarios)
+    assert plan.objective == pytest.approx(0.40)
+    assert plan.unserved_weighted == {"expected": pytest.approx(0.40), "nobody": 0}
+    # The scoring used for all three strategies must agree.
+    assert planning_objective(plan.active, setup) == pytest.approx(0.40)
+    assert FastObjective(setup)(plan.active) == pytest.approx(0.40)
+
+
+def test_no_demand_in_any_scenario_changes_nothing():
+    setup = Setup([tract("A", 100)], [site("S", 60)], [NOBODY], ["9-12"], 9, 9)
+    first = plan_for(setup.tracts, setup.sites, setup.scenarios)
+    assert (first.status, first.active, first.objective) == ("optimal", set(), 0)
+    again = plan_for(setup.tracts, setup.sites, setup.scenarios, old_plan={"S"})
+    assert (again.active, again.changed, again.objective) == ({"S"}, set(), 0)
+    assert planning_objective({"S"}, setup) == FastObjective(setup)({"S"}) == 0
+
+
+def test_planning_needs_at_least_one_scenario():
+    with pytest.raises(ValueError):
+        plan_for([tract("A", 100)], [site("S", 60)], [])

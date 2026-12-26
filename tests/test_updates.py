@@ -8,7 +8,7 @@ import pytest
 import ai_client
 import extract
 from optimizer import Scenario, Tract
-from updates import Extraction, NeedsAnswer, ProposedUpdate, UpdateDesk
+from updates import Extraction, NeedsAnswer, ProposedUpdate, UpdateDesk, quote_parts
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 ROWS = json.loads((DATA / "processed/sites.json").read_text())
@@ -367,3 +367,44 @@ def test_now_and_today_must_be_in_the_quote_too():
 def test_usual_wording_still_needs_no_question(quote, site, change, start, end, amount, unit):
     desk = desk_reading([update(site, quote, change, start, end, amount, unit)], now="09:00")
     assert about(desk, desk.submit(quote)[0]) == []
+
+
+@pytest.mark.parametrize("quote, wrong, right", [
+    ("Frankford Library is open until 4", "closed", "hours_changed"),
+    ("Frankford Library is closed until 4", "reopened", "closed"),
+])
+def test_a_change_that_contradicts_its_quote_is_asked_about(quote, wrong, right):
+    desk = desk_reading([update(quote=quote, change=wrong, end="16:00")])
+    [r] = desk.submit(quote)
+    assert "change" in about(desk, r)
+    with pytest.raises(NeedsAnswer):
+        desk.approve(r.id)
+    assert desk.answer(r.id, change_type=right) == []
+
+
+@pytest.mark.parametrize("quote, end", [
+    ("Pipes burst at Frankford Library so nobody can come in today", None),  # no closing word: no question
+    ("Frankford Library won't open until 4", "16:00"),
+    ("Frankford Library is closed, reopening at 4", "16:00"),
+])
+def test_indirect_closures_are_not_called_contradictions(quote, end):
+    desk = desk_reading([update(quote=quote, end=end)])
+    assert "change" not in about(desk, desk.submit(quote)[0])
+
+
+def test_numbers_about_another_site_are_not_evidence():
+    first, second = "Logan Library has less room until 4", "Haddington has room for 30 until 4"
+    desk = desk_reading([update("Logan Library", first, "capacity_reduced", None, "16:00", 30, "people_remaining"),
+                         update("Haddington", second, "capacity_reduced", None, "16:00", 30, "people_remaining")])
+    assert [about(desk, r) for r in desk.submit(f"{first}. {second}.")] == [["amount"], []]
+
+
+def test_quote_matching_ignores_spacing_and_curly_marks_but_keeps_the_original():
+    message = "Hi 👋 all. Frankford’s Library  is “closed”\nuntil 4. Thanks."
+    desk = desk_reading([update("Frankford's Library", "Frankford's Library is \"closed\" until 4", end="16:00")])
+    [r] = desk.submit(message)
+    assert about(desk, r) == [] and desk.unread(message, [r]) == []
+    parts = quote_parts(message, r.proposal.quote)
+    assert parts == ["Hi 👋 all. ", "Frankford’s Library  is “closed”\nuntil 4", ". Thanks."]
+    assert quote_parts(message, "Frankford Library is open") is None
+    assert quote_parts(message, " ") is None

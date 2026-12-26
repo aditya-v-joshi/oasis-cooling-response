@@ -31,7 +31,7 @@ from compare import HIGHER_IS_BETTER, TIE, Setup, forced_closed, replan, score_p
 from make_disruptions import top_quarter
 from optimizer import miles, solve
 from run_comparison import load, load_inputs
-from updates import MAX_MESSAGE, AmountUnit, ChangeType, NeedsAnswer, UpdateDesk
+from updates import MAX_MESSAGE, AmountUnit, ChangeType, NeedsAnswer, UpdateDesk, quote_parts
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 SCENARIO_TIME = "12:00"
@@ -225,6 +225,7 @@ def card(desk, record):
     p = record.proposal
     return {"id": record.id, "status": record.status, "source": record.source,
             "backup_reader": record.source == extract.FALLBACK, "message": record.message, "quote": p.quote,
+            "quote_parts": quote_parts(record.message, p.quote),
             "summary": title(desk, record), "site_id": record.site_id, "site_text": p.site_text,
             "change_type": p.change_type, "amount": p.amount, "amount_unit": p.amount_unit,
             "start_time": p.start_time, "end_time": p.end_time, "checks": checks,
