@@ -6,6 +6,7 @@ Two kinds of decision:
 """
 import math
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from ortools.linear_solver import pywraplp
 
@@ -58,6 +59,7 @@ class Plan:
     served: dict = None  # (tract, site, block, scenario) -> people
 
 
+@lru_cache(maxsize=None)  # the same distances are needed thousands of times
 def miles(lat1, lon1, lat2, lon2):
     """Straight-line (great-circle) distance."""
     p1, p2 = math.radians(lat1), math.radians(lat2)

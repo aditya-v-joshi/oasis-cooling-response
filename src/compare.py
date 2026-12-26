@@ -1,7 +1,7 @@
 """Re-plan after an approved update, three ways, under identical conditions.
 
   keep_old  same sites minus any forced closed
-  greedy    repeatedly make the single best site change, up to the change limit
+  greedy    repeatedly make the single best move (open, close, or swap), up to the change limit
   oasis     the optimizer
 
 All three are scored by the same `score_plan`, which reassigns people as well as
@@ -108,20 +108,31 @@ def keep_old(old, setup):
 
 
 def greedy_repair(old, setup):
+    """Best single move each round: open a site, close a site, or swap one for
+    another. A swap uses two changes. Equal moves go to the one with fewer changes."""
     active, changed = keep_old(old, setup), set()
     staff = {j.id: j.staff for j in setup.sites}
     best = planning_objective(active, setup)
     while len(changed) < setup.change_limit:
+        free = sorted(set(staff) - forced_closed(setup) - changed)
+        moves = [(j,) for j in free]
+        if setup.change_limit - len(changed) >= 2:
+            moves += [(out, into) for out in free if out in active
+                      for into in free if into not in active]
         options = []
-        for j in sorted(set(staff) - forced_closed(setup) - changed):
-            trial = active ^ {j}
+        for move in moves:
+            trial = active ^ set(move)
             if (len(trial) <= setup.max_sites
                     and sum(staff[k] for k in trial) <= setup.total_staff):
-                options.append((planning_objective(trial, setup), j))
-        if not options or min(options)[0] >= best - TIE:
+                options.append((planning_objective(trial, setup), len(move), move))
+        if not options:
             break
-        best, chosen = min(options)
-        active, changed = active ^ {chosen}, changed | {chosen}
+        lowest = min(options)[0]
+        if lowest >= best - TIE:
+            break
+        best, _, chosen = min((o for o in options if o[0] <= lowest + TIE),
+                              key=lambda o: (o[1], o[0], o[2]))
+        active, changed = active ^ set(chosen), changed | set(chosen)
     return active
 
 

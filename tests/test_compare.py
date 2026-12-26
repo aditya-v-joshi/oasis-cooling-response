@@ -64,13 +64,38 @@ def test_greedy_stops_when_nothing_helps():
     assert greedy_repair({"S1"}, setup) == {"S1"}
 
 
-def test_oasis_can_swap_when_greedy_is_stuck():
-    # One site allowed. A swap needs two moves and the first alone does not help.
+def test_greedy_can_swap_and_a_swap_uses_two_changes():
+    # One site allowed: neither opening nor closing alone can help, a swap can.
     setup = setup_for([tract("A", 100)], [site("small", 10), site("big", 100)], max_sites=1)
     results = replan({"small"}, setup)
-    assert results["greedy"].active == {"small"}
-    assert results["oasis"].active == {"big"}
-    assert results["oasis"].changed == {"small", "big"}
+    assert results["greedy"].active == results["oasis"].active == {"big"}
+    assert results["greedy"].changed == {"small", "big"}
+
+
+def test_greedy_swaps_stay_inside_the_three_changes():
+    # Several swaps would help, but only one fits in three changes. Best: open new2
+    # (90) beside old2 (10) to serve all 100 there, and close old0. old1 keeps 10.
+    tracts = [tract(f"T{i}", 100, lat=i) for i in range(3)]
+    sites = [site(f"old{i}", 10, lat=i) for i in range(3)]
+    sites += [site(f"new{i}", 70 + 10 * i, lat=i) for i in range(3)]
+    result = replan({"old0", "old1", "old2"}, setup_for(tracts, sites, max_sites=3))["greedy"]
+    assert result.active == {"old1", "old2", "new2"}
+    assert result.objective == pytest.approx(1 - 110 / 300)
+
+
+def test_greedy_swaps_obey_the_staff_budget():
+    sites = [site("small", 10, staff=1), site("big", 100, staff=3)]
+    setup = setup_for([tract("A", 100)], sites, max_sites=1, total_staff=2)
+    assert greedy_repair({"small"}, setup) == {"small"}
+
+
+def test_oasis_can_combine_three_changes_when_greedy_is_stuck():
+    # Four staff. "large" uses all four; the two small sites use two each and
+    # together hold more. No single open, close or swap improves on "large".
+    sites = [site("large", 50, staff=4), site("s1", 40, staff=2), site("s2", 40, staff=2)]
+    results = replan({"large"}, setup_for([tract("A", 100)], sites, total_staff=4))
+    assert results["greedy"].active == {"large"}
+    assert results["oasis"].active == {"s1", "s2"}
     assert results["oasis"].status == "optimal"
 
 
