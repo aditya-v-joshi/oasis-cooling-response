@@ -337,8 +337,12 @@ async function read(text) {
   const before = state.cards.length;
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
     const found = state.cards.length - before;
-    return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
-  })) { jump($("review"), state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")); }
+    const again = new Set(state.repeats).size, listed = `${again} ${again > 1 ? "updates are" : "update is"} already on your list.`;
+    return `${found ? `Found ${found} ${again ? "new" : "proposed"} update${found > 1 ? "s" : ""}.${again ? ` ${listed}` : ""}` : again ? `Nothing new. ${listed}` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
+  })) {
+    const card = state.cards[before] || state.cards.find((c) => state.repeats.includes(c.id) && c.status === "pending");
+    jump($("review"), card ? $(`card-${card.id}`) : $("review-title"));
+  }
 }
 $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });

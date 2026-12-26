@@ -237,6 +237,7 @@ def history_line(desk, e):
     number = f"Update {e['update']}" if "update" in e else ""
     return {"message_received": lambda: f"Message received, read by {e['read_by']}: {e['updates_found']} update(s) found",
             "proposed": lambda: f"{number} proposed" + (f", {len(e['questions'])} question(s)" if e["questions"] else ""),
+            "repeated": lambda: f"{number} was reported again, so it was not added twice",
             "not_read": lambda: "Part of the message was not turned into an update: " + " / ".join(e["sentences"]),
             "planner_answered": lambda: f"{number}: planner answered a question",
             "approved": lambda: f"{number} approved. {e['fact']}",
@@ -267,6 +268,7 @@ def view(session, world):
                       "reduced": any(f < 1 for b, f in s.block_factor.items() if b in left)})
     return {"time": SCENARIO_TIME, "sites": sites, "plan_size": len(session.plan),
             "cards": [card(desk, r) for r in desk.records], "skipped": session.skipped,
+            "repeats": desk.repeats,  # updates already listed that the latest message said again
             "result": session.result, "can_replan": facts_waiting,
             "history": [{"n": e["n"], "text": history_line(desk, e)} for e in desk.history]}
 
@@ -318,8 +320,8 @@ def post_message(body: Message, request: Request, session: Session = Depends(vis
     with session.lock:
         if len(session.desk.records) >= 60:
             raise HTTPException(409, "This session has a lot of updates. Please reset to continue.")
-        records = session.desk.submit(body.message)
-        session.skipped = session.desk.unread(body.message.strip(), records)
+        session.desk.submit(body.message)
+        session.skipped = session.desk.skipped
         return view(session, request.app.state.world)
 
 

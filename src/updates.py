@@ -64,6 +64,7 @@ class Record:
     status: str = "pending"  # pending, approved, rejected or superseded
     answered: set = field(default_factory=set)  # fields the planner filled in
     replaces_earlier: bool = False
+    as_read: tuple = None  # its core facts and what was unclear, before the planner answered anything
 
 
 class NeedsAnswer(Exception):
@@ -91,6 +92,7 @@ class UpdateDesk:
         self.matcher = SiteMatcher(site_rows)
         self.extractor, self.now, self.history_path = extractor, now, history_path
         self.records, self.history = [], []
+        self.repeats, self.skipped = [], []  # about the latest message only
 
     # ---------- history ----------
 
@@ -113,7 +115,8 @@ class UpdateDesk:
             raise ValueError(f"The message is too long ({len(message)} characters; limit {MAX_MESSAGE}).")
         extraction, source = self.extractor(message, self.now, list(self.rows.values()))
         self.log("message_received", message=message, read_by=source, updates_found=len(extraction.updates))
-        new = []
+        new, read, listed = [], [], list(self.records)
+        self.repeats = []
         for proposal in extraction.updates:
             for name in ("start_time", "end_time"):  # tidy "9:00" to "09:00"
                 value = getattr(proposal, name)
@@ -124,15 +127,55 @@ class UpdateDesk:
             found = self.matcher.match(proposal.site_text)
             record = Record(len(self.records) + 1, message, source, self.now, proposal,
                             site_id=found[0] if len(found) == 1 else None)
-            self.records.append(record)
-            new.append(record)
+            record.as_read = self.core(record), self.unclear(record)
+            read.append(record)
+            twin = self._already_listed(record, listed)
+            if twin:
+                self.repeats.append(twin.id)
+                self.log("repeated", update=twin.id, quote=proposal.quote)
+            else:
+                self.records.append(record)
+                new.append(record)
         for record in new:
             self.log("proposed", update=record.id, proposal=record.proposal.model_dump(),
                      site_id=record.site_id, questions=[q.text for q in self.questions(record)])
-        skipped = self.unread(message, new)
-        if skipped:
-            self.log("not_read", sentences=skipped)
+        self.skipped = self.unread(message, read)
+        if self.skipped:
+            self.log("not_read", sentences=self.skipped)
         return new
+
+    def core(self, record):
+        """What an update says, whatever the wording: site, change, amount and times."""
+        p = record.proposal
+        amount = (p.amount, p.amount_unit)
+        if record.site_id and p.amount is not None and p.amount_unit:
+            amount = round(self.factor(record), 4)  # "half left" and "half lost" are the same fact
+        end = None if p.end_time == "21:00" and p.change_type != "hours_changed" else p.end_time
+        return record.site_id or tidy(p.site_text).lower(), p.change_type, amount, p.start_time, end
+
+    def unclear(self, record):
+        return {q.about for q in self.questions(record)} - {"conflict"}
+
+    def _already_listed(self, record, listed):
+        """An earlier pending or approved update with the same core facts, or None.
+
+        Rejected updates do not count, so a mistaken rejection can be undone by sending the message again.
+        """
+        for old in listed:
+            if old.status == "approved":
+                if record.site_id is None:
+                    continue  # an unclear site could be a different one this time, so ask
+                if any(r.status == "approved" and r.id > old.id and r.site_id == old.site_id and r.message != old.message
+                       and (r.proposal.change_type == "reopened") != (old.proposal.change_type == "reopened")
+                       for r in listed):
+                    continue  # closed, reopened, then closed again is news
+            elif old.status != "pending":
+                continue
+            facts, doubts = record.as_read
+            settled = not self.unclear(old) and doubts <= {"time", "amount"}
+            if record.as_read == old.as_read or (settled and facts == self.core(old)):
+                return old
+        return None
 
     def unread(self, message, records):
         """Sentences that seem to report something but led to no update.

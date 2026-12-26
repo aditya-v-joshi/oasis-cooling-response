@@ -408,3 +408,64 @@ def test_quote_matching_ignores_spacing_and_curly_marks_but_keeps_the_original()
     assert parts == ["Hi 👋 all. ", "Frankford’s Library  is “closed”\nuntil 4", ". Thanks."]
     assert quote_parts(message, "Frankford Library is open") is None
     assert quote_parts(message, " ") is None
+
+
+# ---------- the same facts sent again ----------
+
+def test_same_facts_in_other_words_are_listed_once():
+    half = dict(site="Haddington", change="capacity_reduced", amount=50, end="19:00")
+    desk = desk_reading([clear_update(), update(quote="Haddington is at half capacity until 7 PM", unit="percent_remaining", **half)],
+                        [update(quote="Frankford Library is shut until 4 PM", end="16:00"),
+                         update(quote="Haddington lost half its room until 7 PM", unit="percent_lost", **half)])
+    first = desk.submit("Frankford Library is closed until 4 PM. Haddington is at half capacity until 7 PM.")
+    desk.approve(first[0].id)  # one approved, one still waiting
+    assert desk.submit("Frankford Library is shut until 4 PM. Haddington lost half its room until 7 PM.") == []
+    assert desk.repeats == [1, 2] and desk.skipped == [] and len(desk.records) == 2
+    assert [e["update"] for e in desk.history if e["event"] == "repeated"] == [1, 2]
+
+
+@pytest.mark.parametrize("other", [
+    update(quote="Frankford Library is closed until 5 PM", end="17:00"),
+    update(quote="Frankford Library is closed today"),
+    update(site="Logan Library", quote="Logan Library is closed until 4 PM", end="16:00"),
+    update(quote="Frankford Library is at half capacity until 4 PM", change="capacity_reduced", amount=50,
+           unit="percent_remaining", end="16:00"),
+])
+def test_any_different_fact_is_still_listed(other):
+    desk = desk_reading([clear_update()], [other])
+    desk.submit(CLEAR)
+    assert len(desk.submit(other.quote)) == 1 and desk.repeats == []
+
+
+def test_an_answered_question_is_not_asked_again_but_clearer_news_is_listed():
+    vague = update(quote="Frankford Library is closed")
+    desk = desk_reading([vague], [vague], [update(quote="Frankford Library is closed today")])
+    [r] = desk.submit("Frankford Library is closed")
+    desk.answer(r.id, start_time=None, end_time="16:00")
+    desk.approve(r.id)
+    assert desk.submit("Frankford Library is closed!") == []
+    [longer] = desk.submit("Frankford Library is closed today")
+    assert about(desk, longer) == ["conflict"]
+
+
+def test_rejected_updates_can_be_sent_again():
+    desk = desk_reading([clear_update()], [clear_update()])
+    desk.reject(desk.submit(CLEAR)[0].id)
+    assert len(desk.submit(CLEAR)) == 1
+
+
+def test_closing_again_after_a_reopening_is_new():
+    closed, reopened = update(quote="Frankford Library is closed today"), update(quote="Frankford Library reopened now", change="reopened")
+    desk = desk_reading([closed], [reopened], [closed])
+    desk.approve(desk.submit("Frankford Library is closed today")[0].id)
+    desk.approve(desk.submit("Frankford Library reopened now")[0].id)
+    assert len(desk.submit("Frankford Library is closed today")) == 1
+
+
+def test_an_unclear_site_is_asked_about_even_if_a_similar_update_was_approved():
+    vague = update(site="the library", quote="the library is closed today")
+    desk = desk_reading([vague], [vague])
+    [r] = desk.submit("the library is closed today")
+    desk.answer(r.id, site_id="frankford-library")
+    desk.approve(r.id)
+    assert len(desk.submit("So the library is closed today")) == 1
