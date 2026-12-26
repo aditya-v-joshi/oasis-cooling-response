@@ -293,3 +293,77 @@ def test_skipped_sentences_and_sites_are_flagged():
     assert len(desk.unread(message, desk.submit(message))) == 1
     # Everything skipped.
     assert desk.unread(CLEAR, desk.submit(CLEAR)) == ["Frankford Library is closed until 4 PM"]
+
+
+# ---------- evidence must come from the update's own quote ----------
+
+def test_time_from_another_sites_sentence_is_not_evidence():
+    message = "Pelbano Rec Center has an issue. Mander Rec Center is closed from 4 PM to 7 PM."
+    wrong = update("Pelbano Rec Center", "Pelbano Rec Center has an issue", start="16:00", end="19:00")
+    right = update("Mander Rec Center", "Mander Rec Center is closed from 4 PM to 7 PM", start="16:00", end="19:00")
+    desk = desk_reading([wrong, right])
+    before = desk.sites()
+    pelbano, mander = desk.submit(message)
+    assert about(desk, pelbano) == ["time"] and "16:00" in desk.questions(pelbano)[0].text
+    with pytest.raises(NeedsAnswer):
+        desk.approve(pelbano.id)
+    assert desk.sites() == before
+    assert about(desk, mander) == []
+
+
+def test_two_sites_with_different_times_keep_their_own():
+    first, second = "Logan Library is closed from 1 PM to 3 PM", "Haddington is closed from 4 PM to 6 PM"
+    own = [update("Logan Library", first, start="13:00", end="15:00"),
+           update("Haddington", second, start="16:00", end="18:00")]
+    swapped = [update("Logan Library", first, start="16:00", end="18:00"),
+               update("Haddington", second, start="13:00", end="15:00")]
+    one_borrowed = [update("Logan Library", first, start="13:00", end="18:00")]
+    message = f"{first}. {second}."
+    for reading, expected in ((own, [[], []]), (swapped, [["time"], ["time"]]), (one_borrowed, [["time"]])):
+        desk = desk_reading(reading)
+        assert [about(desk, r) for r in desk.submit(message)] == expected
+
+
+def test_two_sites_with_different_amounts_keep_their_own():
+    first, second = "Logan Library is missing 1 staff until 4", "Haddington is missing 3 staff until 7"
+
+    def short(site, quote, end, amount):
+        return update(site, quote, "staff_reduced", None, end, amount, "staff_missing")
+    for (one, two), expected in (((1, 3), [[], []]), ((3, 1), [["amount"], ["amount"]])):
+        desk = desk_reading([short("Logan Library", first, "16:00", one), short("Haddington", second, "19:00", two)])
+        assert [about(desk, r) for r in desk.submit(f"{first}. {second}.")] == expected
+
+
+def test_a_time_is_not_evidence_for_an_amount():
+    quote = "Logan Library is missing 1 staff until 3 PM"
+    desk = desk_reading([update("Logan Library", quote, "staff_reduced", None, "15:00", 3, "staff_missing")])
+    assert about(desk, desk.submit(quote)[0]) == ["amount"]
+
+
+def test_site_must_be_named_in_the_quote():
+    message = "Pelbano Rec Center has an issue. Mander Rec Center is closed from 4 PM to 7 PM."
+    quote = "Mander Rec Center is closed from 4 PM to 7 PM"
+    desk = desk_reading([update("Pelbano Rec Center", quote, start="16:00", end="19:00")])
+    [r] = desk.submit(message)
+    assert about(desk, r) == ["site"]
+    assert desk.answer(r.id, site_id="mander-rec-center") == []
+
+
+def test_now_and_today_must_be_in_the_quote_too():
+    message = "Mander Rec Center is closed today and Pelbano Rec Center has an issue."
+    desk = desk_reading([update("Pelbano Rec Center", "Pelbano Rec Center has an issue")])
+    assert about(desk, desk.submit(message)[0]) == ["time"]
+
+
+@pytest.mark.parametrize("quote, site, change, start, end, amount, unit", [
+    ("Juniatta Older Adlt Center is closed from 4pm to 7pm", "Juniatta Older Adlt Center", "closed", "16:00", "19:00", None, None),
+    ("ACANA is closed right now", "ACANA", "closed", None, None, None, None),
+    ("Logan Library is closing at 3pm", "Logan Library", "closed", "15:00", None, None, None),
+    ("Dendy Rec is short two people from four to 9 PM", "Dendy Rec", "staff_reduced", "16:00", "21:00", 2, "staff_missing"),
+    ("mander is at half capacity til noon", "mander", "capacity_reduced", None, "12:00", 50, "percent_remaining"),
+    ("Logan Library has room for 10 until 4", "Logan Library", "capacity_reduced", None, "16:00", 10, "people_remaining"),
+    ("Logan Library is missing 3 staff until 3", "Logan Library", "staff_reduced", None, "15:00", 3, "staff_missing"),
+])
+def test_usual_wording_still_needs_no_question(quote, site, change, start, end, amount, unit):
+    desk = desk_reading([update(site, quote, change, start, end, amount, unit)], now="09:00")
+    assert about(desk, desk.submit(quote)[0]) == []

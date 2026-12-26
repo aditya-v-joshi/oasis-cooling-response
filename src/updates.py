@@ -189,6 +189,8 @@ class UpdateDesk:
         if p.site_id and p.site_id != found[0]:
             other = self.name(p.site_id) if p.site_id in self.rows else p.site_id
             return [Question("site", f"Is “{p.site_text}” {self.name(found[0])} or {other}?")]
+        if tidy(p.site_text).lower() not in tidy(p.quote).lower():
+            return [Question("site", f"The quote “{p.quote}” does not name {p.site_text}. Which site is it about?")]
         return []
 
     def _check_amount(self, record):
@@ -203,13 +205,18 @@ class UpdateDesk:
         if p.amount_unit not in (CAPACITY_UNITS if capacity else STAFF_UNITS):
             return [Question("amount", ask)]
         if "amount" not in record.answered:
-            said = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", record.message)}
-            said |= {float(n) for w, n in times.NUMBER_WORDS.items() if re.search(rf"\b{w}\b", record.message, re.I)}
+            # Only this update's own quote counts, and a number used as its time is not also its amount.
+            quote = tidy(p.quote)
+            for m in reversed(times.find_times(quote, record.now)):
+                if {p.start_time, p.end_time} & set(m.options):
+                    quote = quote[:m.start] + " " * (m.end - m.start) + quote[m.end:]
+            said = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
+            said |= {float(n) for w, n in times.NUMBER_WORDS.items() if re.search(rf"\b{w}\b", quote, re.I)}
             for word, n in (("half", 50), ("quarter", 25), ("third", 33), ("a", 1), ("an", 1), ("no", 0)):
-                if re.search(rf"\b{word}\b", record.message, re.I):
+                if re.search(rf"\b{word}\b", quote, re.I):
                     said |= {n, 100 - n} if n > 1 else {n}
             if not any(abs(p.amount - n) < 1 for n in said):
-                return [Question("amount", f"I could not find the amount {p.amount:g} in the message. {ask}")]
+                return [Question("amount", f"The quote for {p.site_text} does not give the amount {p.amount:g}. {ask}")]
         if record.site_id:
             factor = self.factor(record)
             if not 0 <= factor < 1:
@@ -242,19 +249,23 @@ class UpdateDesk:
         return self._check_time_words(record)
 
     def _check_time_words(self, record):
-        """Is the time really in the message, and does it have only one meaning?"""
+        """Is the time in this update's own quote, and does it have only one meaning?
+
+        Words elsewhere in the message may be about another site, so they never support a time. They can only
+        add a question, when the rest of the sentence is vague ("later").
+        """
         p, quote = record.proposal, tidy(record.proposal.quote)
         message, site = tidy(record.message), record.proposal.site_text
         sentence = next((s for s in re.split(r"(?<![ap]\.m)(?<=[.!?\n])\s+", message) if quote in s), quote)
-        in_quote, in_message = times.find_times(quote, record.now), times.find_times(message, record.now)
+        in_quote = times.find_times(quote, record.now)
         given = [t for t in (p.start_time, p.end_time) if t]
         if times.OTHER_DAY.search(quote):
             return [Question("time", f"Oasis plans today only. Does the change at {site} affect today, and when?")]
         used = []
         for value in given:
-            hits = [m for m in in_quote if value in m.options] or [m for m in in_message if value in m.options]
+            hits = [m for m in in_quote if value in m.options]
             if not hits:
-                return [Question("time", f"I could not find the time {value} in the message. "
+                return [Question("time", f"The quote for {site} does not give the time {value}. "
                                          f"When does the change at {site} start and end?")]
             used.append(hits[0])
         for m in used:
@@ -273,7 +284,7 @@ class UpdateDesk:
             if times.VAGUE.search(sentence):
                 return [Question("time", f"“{times.VAGUE.search(sentence).group(0)}” is not exact. "
                                          f"What time does the change at {site} start and end?")]
-            if not (times.NOW_WORDS.search(sentence) or times.ALL_DAY.search(sentence)):
+            if not (times.NOW_WORDS.search(quote) or times.ALL_DAY.search(quote)):
                 return [Question("time", f"When does the change at {site} start, and when does it end?")]
         says_open = re.search(r"open|back", quote, re.I)
         if (p.change_type in ("closed", "capacity_reduced", "staff_reduced") and p.start_time

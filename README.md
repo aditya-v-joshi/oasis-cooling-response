@@ -99,7 +99,12 @@ The AI reader and a keyword parser read the same messages and go through the sam
 - **All messages are synthetic.** Claude Code wrote the 10 development messages. The held-out set has
   15 messages instead of the planned 20. All 15 were drafted by Claude in a separate chat.
 - The prompt, model, parser and scoring were frozen (Git tag `milestone4-frozen`) and the held-out
-  messages were committed before either reader ran on them. Each ran once. Nothing was changed afterward.
+  messages were committed before either reader ran on them. Each ran once. The scores below are for that version.
+- **A stricter evidence check was added after that test.** An update's site, times and amount must now appear in
+  that update's own quote, not just somewhere in the message. The prompt, model and parser did not change.
+  Replaying the held-out messages through the keyword parser with the new check gave identical results (12/17).
+  The AI's full held-out replies were not saved, so the new check has not been run on them and 16/17 is not a
+  score for the current version. If one quote covers two sites, the planner still has to spot a mix-up.
 - A start time equal to the current time is treated as blank ("from now"), so the held-out test uses
   09:00 as the current time.
 

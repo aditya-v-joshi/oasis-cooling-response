@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -80,3 +81,17 @@ def test_partly_open_blocks_count_as_closed():
     assert open_blocks(("11:00", "19:00")) == ["12-4", "4-7"]
     assert open_blocks(("16:00", "21:00")) == ["4-7", "7-9"]
     assert open_blocks(None) == []
+
+
+def test_share_of_residents_far_from_every_candidate_site():
+    """The "about 32%" in the README and app: people in tracts whose center is over a mile from any candidate."""
+    from optimizer import miles
+    data = Path(__file__).resolve().parent.parent / "data"
+    tracts = json.loads((data / "processed/tracts.json").read_text())
+    sites = json.loads((data / "processed/sites.json").read_text())
+    limit = json.loads((data / "assumptions.json").read_text())["distance_limit_miles"]["value"]
+    far = [t for t in tracts if t["population"] and min(
+        miles(t["centroid_lat"], t["centroid_lon"], s["lat"], s["lon"]) for s in sites) > limit]
+    share = sum(t["population"] for t in far) / sum(t["population"] for t in tracts)
+    assert limit == 1 and len(far) == 120
+    assert share == pytest.approx(0.3205, abs=0.0005)
