@@ -185,3 +185,5 @@ not the first or only tool in this area, and it does not replace the City of Phi
 
 - **In the app:** `google/gemini-3.1-flash-lite`, through Hack Club AI, reads field messages. It does not choose sites
   or approve anything.
+
+Built by Aditya V Joshi with Claude Code, which wrote most of the code. I chose the project, directed each milestone, and made the final decisions. Claude and ChatGPT also helped with planning.
