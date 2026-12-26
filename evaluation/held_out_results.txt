@@ -1,0 +1,45 @@
+15 messages, 17 expected updates. AI model: google/gemini-3.1-flash-lite
+
+                                    AI    Keyword parser
+site                             17/17             16/17
+change                           17/17             14/17
+time                             17/17             17/17
+amount                           17/17             17/17
+clarification                    16/17             13/17
+asked when it should               5/5               4/5
+asked when it should not          1/12              3/12
+fully correct updates            16/17             12/17
+extra updates                        0                 3
+failed calls                      0/15              0/15
+
+Mistakes:
+  AI H14 wrong: clarification; extra: 0
+     message: Pipes burst at Holmecrest so nobody can come in between 12 PM and 5 PM.
+     read as: ['Holmecrest Community Center: closed from 12:00 to 17:00']
+     asked: [['Is Holmecrest open until 17:00, or closed until 17:00?']]
+  Keyword H03 wrong: change, clarification; extra: 0
+     message: yo mander is a no go from 4 till 9 tonight, ac died
+     read as: ['Mander Rec Center: unknown change from 16:00 to 21:00']
+     asked: [['What changed at mander: closed, less capacity, fewer staff, new hours, or reopened?']]
+  Keyword H09 wrong: clarification, site; extra: 0
+     message: One report says Nelson Rec Center is closed 4 PM to 9 PM. Another says it is open 4 PM to 9 PM.
+     read as: ['Nelson Rec Center: closed from 16:00 to 21:00', 'Another says it: open 16:00 to 21:00']
+     asked: [[], ['“Another says it” does not match a known cooling site. Which one is it?']]
+  Keyword H11 wrong: none; extra: 2
+     message: ACANA is closed 12 to 4 PM. Pax Center is at 50 percent capacity from 4 to 7 PM. West Oak Lane is fine, no changes.
+     read as: ['African Cultural Alliance of North America (ACANA): closed from 12:00 to 16:00', 'Pax Center Philadelphia: capacity reduced (50 percent remaining) from 16:00 to 19:00', 'West Oak Lane Older Adult Center: unknown change from 09:00 to end of day', 'Rising Hope for Change: unknown change from 09:00 to end of day']
+     asked: [[], [], ['What changed at West Oak Lane: closed, less capacity, fewer staff, new hours, or reopened?', 'When does the change at West Oak Lane start, and when does it end?'], ['What changed at changes: closed, less capacity, fewer staff, new hours, or reopened?', 'When does the change at changes start, and when does it end?']]
+  Keyword H13 wrong: none; extra: 1
+     message: Thanks everyone, Blackwell looked great this morning and lots of people came by.
+     read as: ['Blackwell Regional Library: unknown change from 09:00 to end of day']
+     asked: [['What changed at Blackwell: closed, less capacity, fewer staff, new hours, or reopened?', '“this morning” is not exact. What time does the change at Blackwell start and end?']]
+  Keyword H14 wrong: change, clarification; extra: 0
+     message: Pipes burst at Holmecrest so nobody can come in between 12 PM and 5 PM.
+     read as: ['Holmecrest Community Center: unknown change from 12:00 to 17:00']
+     asked: [['What changed at Holmecrest: closed, less capacity, fewer staff, new hours, or reopened?', 'Is Holmecrest open until 17:00, or closed until 17:00?']]
+  Keyword H15 wrong: change, clarification; extra: 0
+     message: Smith Rec Center's air conditioning is fine, but everyone has to stay out from 4 to 7 PM because of a gas smell.
+     read as: ['Smith Rec Center: unknown change from 16:00 to 19:00']
+     asked: [["What changed at Smith Rec Center's: closed, less capacity, fewer staff, new hours, or reopened?"]]
+
+AI cost reported by the service: $0.00989 for 15 calls, 29,414 tokens
