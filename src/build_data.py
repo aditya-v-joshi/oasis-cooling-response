@@ -1,7 +1,7 @@
 """Milestone 1: build Oasis's data files and print an honest data report.
 
-    python3 src/build_data.py             rebuild from files already saved
-    python3 src/build_data.py --geocode   also look up site addresses again
+    python3 src/build_data.py             rebuild; looks up only new or changed addresses
+    python3 src/build_data.py --geocode   look up every address again
 
 Needs only the standard library plus certifi (trusted web certificates).
 """
@@ -12,6 +12,7 @@ import io
 import json
 import re
 import ssl
+import statistics
 import urllib.request
 import uuid
 from collections import Counter, defaultdict
@@ -19,10 +20,13 @@ from pathlib import Path
 
 import certifi
 
+from blocks import BLOCKS, open_blocks
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 VULNERABILITY = DATA / "heat_vulnerability.geojson"
 POPULATION = DATA / "population_B01003.csv"
+CORRECTIONS = DATA / "corrections.json"
 GEOCODES = DATA / "geocode_results.json"
 OUT = DATA / "processed"
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
@@ -115,6 +119,20 @@ def parse_sites(page, snapshot_name):
     return sites, notes, rows_seen
 
 
+def apply_corrections(sites, corrections):
+    """Swap in corrected addresses, keep the city's own, and mark exclusions."""
+    by_id = {s["id"]: s for s in sites}
+    for s in sites:
+        s.update(city_address=s["address"], city_zip=s["zip"], correction_source=None,
+                 excluded_reason=corrections["excluded_categories"].get(s["category"]))
+    for c in corrections["address_corrections"]:
+        s = by_id[c["site_id"]]
+        if (s["address"], s["zip"]) != (c["city_address"], c["city_zip"]):
+            raise ValueError(f"City page no longer matches the correction for {s['name']}")
+        s.update(address=c["corrected_address"], zip=c["corrected_zip"],
+                 correction_source=c["source"])
+
+
 # ---------- geocoding ----------
 
 def batch_geocode(sites, use_zip):
@@ -159,6 +177,13 @@ def same_place(address, matched):
     return key(geocoder_street(address)) == key(matched)
 
 
+def same_street(address, matched):
+    """True if number, direction, street name and street type all agree."""
+    def words(text):
+        return text.upper().replace(".", "").split(",")[0].split()
+    return words(geocoder_street(address)) == words(matched)
+
+
 def geocode_all(sites):
     """Try each address with its ZIP; retry only the misses without the ZIP."""
     results = batch_geocode(sites, use_zip=True)
@@ -169,6 +194,7 @@ def geocode_all(sites):
         result["lookup"] = "with ZIP"
         if s in missed and retry.get(s["id"], {}).get("status") == "Match":
             result = {**retry[s["id"]], "lookup": "without ZIP"}
+        result["looked_up"] = f"{s['address']} {s['zip']}"
         results[s["id"]] = result
     return results
 
@@ -228,6 +254,25 @@ def read_population(lines):
     return values, [g for g, n in seen.items() if n > 1]
 
 
+def add_weights(tracts):
+    """Weight = 1 + score scaled 0 to 1. Missing scores are never guessed."""
+    scores = [t["hvi_score"] for t in tracts if t["hvi_score"] is not None]
+    low, high = min(scores), max(scores)
+    for t in tracts:
+        if t["hvi_score"] is not None:
+            t["weight"] = 1 + (t["hvi_score"] - low) / (high - low)
+            t["weight_note"] = "from score"
+    median = statistics.median(t["weight"] for t in tracts if "weight" in t)
+    for t in tracts:
+        if t["hvi_score"] is None:
+            if t["population"] is None:
+                t["weight"], t["weight_note"] = None, "waiting for population"
+            elif t["population"] > 0:
+                t["weight"], t["weight_note"] = median, "ASSUMPTION: median weight"
+            else:
+                t["weight"], t["weight_note"] = None, "no residents, no weight needed"
+
+
 # ---------- build and report ----------
 
 def listing(items):
@@ -242,9 +287,14 @@ def main():
     snapshot = max((DATA / "snapshots").glob("hhe_*.html"))
     sites, notes, rows_seen = parse_sites(
         snapshot.read_text(encoding="utf-8"), snapshot.name)
-    if options.geocode or not GEOCODES.exists():
-        GEOCODES.write_text(json.dumps(geocode_all(sites), indent=1))
-    geocodes = json.loads(GEOCODES.read_text())
+    corrections = json.loads(CORRECTIONS.read_text())
+    apply_corrections(sites, corrections)
+    geocodes = json.loads(GEOCODES.read_text()) if GEOCODES.exists() else {}
+    stale = [s for s in sites if options.geocode or
+             geocodes.get(s["id"], {}).get("looked_up") != f"{s['address']} {s['zip']}"]
+    if stale:
+        geocodes.update(geocode_all(stale))
+        GEOCODES.write_text(json.dumps(geocodes, indent=1))
 
     features = json.loads(VULNERABILITY.read_text())["features"]
     population, population_duplicates = None, []
@@ -261,8 +311,13 @@ def main():
                        "population": (population or {}).get(p["geoid10"]),
                        "centroid_lat": lat, "centroid_lon": lon})
 
+    add_weights(tracts)
+
+    raw_sites = sites
+    excluded = [s for s in sites if s["excluded_reason"]]
     failures, zip_conflicts, outside, non_exact, no_zip = [], [], [], [], []
-    for s in sites:
+    for s in raw_sites:
+        s["open_blocks"] = open_blocks(s["weekday_hours"])
         g = geocodes.get(s["id"], {"status": "Not looked up"})
         if g["status"] == "Match" and not same_place(s["address"], g["matched_address"]):
             g = {"status": f"Rejected: geocoder offered {g['matched_address']}"}
@@ -270,20 +325,28 @@ def main():
                  geocode_match_type=g.get("match_type"), tract=None,
                  geocode_matched_address=g.get("matched_address"))
         if g["status"] != "Match":
-            failures.append(f"{s['name']} | {s['address']} {s['zip']} | {g['status']}")
+            if not s["excluded_reason"]:
+                failures.append(f"{s['name']} | {s['address']} {s['zip']} | {g['status']}")
             continue
         line = f"{s['name']} | {s['address']} {s['zip']} -> {g['matched_address']}"
-        if g["match_type"] != "Exact":
+        s["tract"] = next((f["properties"]["geoid10"] for f in features
+                           if contains(f["geometry"], s["lat"], s["lon"])), None)
+        if s["excluded_reason"]:
+            continue
+        if not same_street(s["address"], g["matched_address"]):
             non_exact.append(line)
         if g["lookup"] == "without ZIP":
             no_zip.append(line)
         if g["matched_address"][-5:] != s["zip"]:
-            zip_conflicts.append(line)
-        s["tract"] = next((f["properties"]["geoid10"] for f in features
-                           if contains(f["geometry"], s["lat"], s["lon"])), None)
+            zip_conflicts.append(
+                f"{s['name']}: city ZIP {s['zip']}, geocoder ZIP {g['matched_address'][-5:]}\n"
+                f"         city street '{geocoder_street(s['address'])}' vs matched "
+                f"'{g['matched_address'].split(',')[0]}': street "
+                f"{'MATCHES' if same_street(s['address'], g['matched_address']) else 'DIFFERS'}")
         if s["tract"] is None:
             outside.append(line)
 
+    sites = [s for s in raw_sites if not s["excluded_reason"]]
     by_address = defaultdict(list)
     for s in sites:
         by_address[s["address"], s["zip"]].append(s["name"])
@@ -291,7 +354,8 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     (OUT / "tracts.json").write_text(json.dumps(tracts, indent=1))
-    (OUT / "sites.json").write_text(json.dumps(sites, indent=1, ensure_ascii=False))
+    for name, rows in (("sites_raw.json", raw_sites), ("sites.json", sites)):
+        (OUT / name).write_text(json.dumps(rows, indent=1, ensure_ascii=False))
 
     geoids = [t["geoid"] for t in tracts]
     missing = [t["geoid"] for t in tracts if t["hvi_score"] is None]
@@ -304,7 +368,10 @@ def main():
               f"   Duplicate tracts:          {listing([g for g, n in Counter(geoids).items() if n > 1])}",
               f"   Score range (hvi_score):   {min(scores):.2f} to {max(scores):.2f}",
               f"   Missing scores:            {len(missing)}"]
-    report += [f"     - {g}" for g in missing]
+    for t in tracts:
+        if t["hvi_score"] is None:
+            people = "unknown" if t["population"] is None else f"{t['population']:,}"
+            report.append(f"     - {t['geoid']}  population {people}  ({t['weight_note']})")
 
     report += ["", "2. POPULATION (2015-2019 ACS 5-year, table B01003)"]
     if population is None:
@@ -325,7 +392,10 @@ def main():
                    f"{sum(population.get(g) or 0 for g in missing):,}"]
 
     report += ["", f"3. COOLING SITES (city page, snapshot {snapshot.name})",
-               f"   Rows on page / sites kept: {rows_seen} / {len(sites)}"]
+               f"   Rows on page / raw sites:  {rows_seen} / {len(raw_sites)}",
+               f"   Excluded:                  {len(excluded)}"]
+    report += [f"     - {s['name']}: {s['excluded_reason']}" for s in excluded]
+    report.append(f"   Candidate sites:           {len(sites)}")
     for category, n in Counter(s["category"] for s in sites).items():
         one = next(s for s in sites if s["category"] == category)
         hours = ("varies by site" if category == "community_partner" else
@@ -333,11 +403,18 @@ def main():
                  f"{'-'.join(one['weekend_hours']) if one['weekend_hours'] else 'not listed'}")
         report.append(f"     {category:<22}{n:>3}   {hours}")
     report.append(f"   Located by geocoder:       {len(sites) - len(failures)} of {len(sites)}")
+    report.append("   Weekday sites open per block: " + ", ".join(
+        f"{b}: {sum(b in s['open_blocks'] for s in sites)}" for b in BLOCKS))
+    corrected = [f"{s['name']}: city page '{s['city_address']} {s['city_zip']}' -> "
+                 f"'{s['address']} {s['zip']}' (source: {s['correction_source']})\n"
+                 f"         geocoder: {s['geocode_matched_address'] or s['geocode_status']}"
+                 for s in sites if s["correction_source"]]
     for title, items in [
+            ("Addresses corrected (see corrections.json)", corrected),
             ("GEOCODING FAILURES (no coordinate recorded)", failures),
             ("Found only after dropping the ZIP", no_zip),
             ("Geocoder ZIP differs from the city page", zip_conflicts),
-            ("Inexact address matches", non_exact),
+            ("Matched with a small spelling or street-type difference", non_exact),
             ("Located outside every Philadelphia tract", outside),
             ("Different sites sharing one address", shared),
             ("Clean-up applied to page text", notes)]:

@@ -1,10 +1,9 @@
-import sys
-from pathlib import Path
+import json
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import build_data as b
+from blocks import open_blocks
 
 SQUARE = {"type": "Polygon", "coordinates": [[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]]}
 
@@ -58,3 +57,26 @@ def test_real_snapshot_loses_no_rows():
     sites, _, rows = b.parse_sites(snapshot.read_text(encoding="utf-8"), snapshot.name)
     assert rows == len(sites) > 0
     assert all(s["zip"] and s["address"] for s in sites)
+
+
+def test_corrections_keep_the_city_values_and_exclude_only_hubs():
+    snapshot = max((b.DATA / "snapshots").glob("hhe_*.html"))
+    sites, _, _ = b.parse_sites(snapshot.read_text(encoding="utf-8"), snapshot.name)
+    b.apply_corrections(sites, json.loads(b.CORRECTIONS.read_text()))
+    house = next(s for s in sites if s["id"] == "germantown-house")
+    assert (house["address"], house["city_address"]) == ("5457 Wayne Ave.", "467 Wayne Ave.")
+    assert {s["category"] for s in sites if s["excluded_reason"]} == {"hospitality_hub"}
+
+
+def test_missing_score_gets_median_weight_only_if_people_live_there():
+    tracts = [{"hvi_score": h, "population": p} for h, p in
+              [(-1, 5), (0, 5), (3, 5), (None, 10), (None, 0), (None, None)]]
+    b.add_weights(tracts)
+    assert [t["weight"] for t in tracts] == [1, 1.25, 2, 1.25, None, None]
+    assert tracts[3]["hvi_score"] is None
+
+
+def test_partly_open_blocks_count_as_closed():
+    assert open_blocks(("11:00", "19:00")) == ["12-4", "4-7"]
+    assert open_blocks(("16:00", "21:00")) == ["4-7", "7-9"]
+    assert open_blocks(None) == []

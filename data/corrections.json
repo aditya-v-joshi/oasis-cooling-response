@@ -1,0 +1,26 @@
+{
+ "note": "Decisions made by the project owner on 2026-12-25. The city's original values are kept here and in processed/sites_raw.json.",
+ "address_corrections": [
+  {
+   "site_id": "lillian-marrero-library",
+   "city_address": "2228 Cottman Ave.",
+   "city_zip": "19149",
+   "corrected_address": "601 W. Lehigh Ave.",
+   "corrected_zip": "19133",
+   "source": "Free Library of Philadelphia",
+   "reason": "The city page repeats Northeast Regional Library's address."
+  },
+  {
+   "site_id": "germantown-house",
+   "city_address": "467 Wayne Ave.",
+   "city_zip": "19144",
+   "corrected_address": "5457 Wayne Ave.",
+   "corrected_zip": "19144",
+   "source": "Philadelphia Housing Authority",
+   "reason": "The geocoder found no match for the address on the city page."
+  }
+ ],
+ "excluded_categories": {
+  "hospitality_hub": "A temporary, mostly outdoor category."
+ }
+}

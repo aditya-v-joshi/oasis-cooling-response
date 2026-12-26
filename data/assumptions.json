@@ -1,0 +1,9 @@
+{
+ "note": "Choices made by the project, not city data. Capacity, staff, demand rate, maximum open sites and total staff are not chosen yet.",
+ "modeled_day": {"value": "weekday", "reason": "PHA community centers list only weekday hours."},
+ "vulnerability_weight": {"value": "1 + (score - lowest score) / (highest score - lowest score)", "reason": "Runs from 1 to 2, so every resident counts and the most vulnerable tract counts double."},
+ "missing_score_weight": {"value": "median weight of scored tracts", "reason": "Used only for tracts that have residents but no published score. The score itself stays unknown."},
+ "distance_limit_miles": {"value": 1.0, "reason": "Straight-line estimate from the tract centroid, not a walking route."},
+ "alpha": {"value": 0.5, "reason": "Balances the average scenario and the worst scenario equally."},
+ "change_limit": {"value": 3, "reason": "Keeps a mid-emergency re-plan small enough to carry out."}
+}

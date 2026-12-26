@@ -5,7 +5,8 @@
   "matched_address": "2228 COTTMAN AVE, PHILADELPHIA, PA, 19149",
   "lat": 40.048572421161,
   "lon": -75.061478559177,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2228 Cottman Ave. 19149"
  },
  "waterloo-playground": {
   "status": "Match",
@@ -13,7 +14,8 @@
   "matched_address": "2501 N HOWARD ST, PHILADELPHIA, PA, 19133",
   "lat": 39.987984358107,
   "lon": -75.132523179426,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2501 N. Howard St. 19133"
  },
  "prevention-point-philadelphia": {
   "status": "Match",
@@ -21,7 +23,8 @@
   "matched_address": "2913 KENSINGTON AVE, PHILADELPHIA, PA, 19134",
   "lat": 39.992896434691,
   "lon": -75.11978190844,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2913 \u2013 2915 Kensington Ave. 19134"
  },
  "holmecrest-community-center": {
   "status": "Match",
@@ -29,7 +32,8 @@
   "matched_address": "8133 ERDRICK ST, PHILADELPHIA, PA, 19136",
   "lat": 40.041699777357,
   "lon": -75.022907384148,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "8133 Erdrick St. 19136"
  },
  "pelbano-rec-center": {
   "status": "Match",
@@ -37,7 +41,8 @@
   "matched_address": "2138 SOLLY AVE, PHILADELPHIA, PA, 19152",
   "lat": 40.062668347574,
   "lon": -75.051097154316,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2138 Solly Ave. 19152"
  },
  "independence": {
   "status": "Match",
@@ -45,11 +50,17 @@
   "matched_address": "18 S 7TH ST, PHILADELPHIA, PA, 19106",
   "lat": 39.950033611638,
   "lon": -75.15227404236,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "18 S. 7th St. 19106"
  },
  "germantown-house": {
-  "status": "No_Match",
-  "lookup": "with ZIP"
+  "status": "Match",
+  "match_type": "Exact",
+  "matched_address": "5457 WAYNE AVE, PHILADELPHIA, PA, 19144",
+  "lat": 40.030154246937,
+  "lon": -75.176029816237,
+  "lookup": "with ZIP",
+  "looked_up": "5457 Wayne Ave. 19144"
  },
  "john-f-street-community-center": {
   "status": "Match",
@@ -57,7 +68,8 @@
   "matched_address": "1100 POPLAR ST, PHILADELPHIA, PA, 19123",
   "lat": 39.969086068621,
   "lon": -75.155423093611,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1100 Poplar St. 19123"
  },
  "frankford-library": {
   "status": "Match",
@@ -65,7 +77,8 @@
   "matched_address": "4634 FRANKFORD AVE, PHILADELPHIA, PA, 19124",
   "lat": 40.015611133225,
   "lon": -75.084842029538,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "4634 Frankford Ave. 19124"
  },
  "east-passyunk-rec-center": {
   "status": "Match",
@@ -73,7 +86,8 @@
   "matched_address": "1025 MIFFLIN ST, PHILADELPHIA, PA, 19148",
   "lat": 39.926122144101,
   "lon": -75.163416008752,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1025 Mifflin St. 19148"
  },
  "logan-circle": {
   "status": "Match",
@@ -81,7 +95,8 @@
   "matched_address": "200 S 19TH ST, PHILADELPHIA, PA, 19103",
   "lat": 39.948316599958,
   "lon": -75.172750739873,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "200 N. 19th St. 19103"
  },
  "walnut-st-west": {
   "status": "Match",
@@ -89,7 +104,8 @@
   "matched_address": "201 S 40TH ST, PHILADELPHIA, PA, 19104",
   "lat": 39.954046470455,
   "lon": -75.202526852143,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "201 S. 40th St. 19143"
  },
  "juniata-older-adult-center": {
   "status": "Match",
@@ -97,7 +113,8 @@
   "matched_address": "1251 E SEDGLEY AVE, PHILADELPHIA, PA, 19134",
   "lat": 40.003302690997,
   "lon": -75.10477351697,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1251 E. Sedgeley Ave. 19134"
  },
  "joseph-e-coleman": {
   "status": "Match",
@@ -105,7 +122,8 @@
   "matched_address": "68 W CHELTEN AVE, PHILADELPHIA, PA, 19144",
   "lat": 40.034616219431,
   "lon": -75.175866070837,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "68 W. Chelten Ave. 19144"
  },
  "johnson-homes-community-center": {
   "status": "Match",
@@ -113,7 +131,8 @@
   "matched_address": "2500 W NORRIS ST, PHILADELPHIA, PA, 19121",
   "lat": 39.985461390671,
   "lon": -75.174782297434,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2500 W. Norris St. 19121"
  },
  "smith-rec-center": {
   "status": "Match",
@@ -121,7 +140,8 @@
   "matched_address": "2100 S 24TH ST, PHILADELPHIA, PA, 19145",
   "lat": 39.926475231383,
   "lon": -75.186438356878,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2100 S. 24th St. 19145"
  },
  "pleasant-playground": {
   "status": "Match",
@@ -129,7 +149,8 @@
   "matched_address": "6757 CHEW AVE, PHILADELPHIA, PA, 19119",
   "lat": 40.056680341512,
   "lon": -75.182930121312,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "6757 Chew Ave. 19119"
  },
  "mccreesh-playground": {
   "status": "Match",
@@ -137,7 +158,8 @@
   "matched_address": "6744 REGENT ST, PHILADELPHIA, PA, 19142",
   "lat": 39.927024317965,
   "lon": -75.239408544741,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "6744 Regent St. 19142"
  },
  "rising-hope-for-change": {
   "status": "Match",
@@ -145,7 +167,8 @@
   "matched_address": "1628 S 58TH ST, PHILADELPHIA, PA, 19143",
   "lat": 39.938366480569,
   "lon": -75.231754383362,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1628 S. 58th St. 19142"
  },
  "nelson-rec-center": {
   "status": "Match",
@@ -153,7 +176,8 @@
   "matched_address": "2500 N 3RD ST, PHILADELPHIA, PA, 19133",
   "lat": 39.988700754446,
   "lon": -75.138074811884,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2500 N. 3rd St. 19133"
  },
  "west-mill-creek-playground": {
   "status": "Match",
@@ -161,7 +185,8 @@
   "matched_address": "5100 PARRISH ST, PHILADELPHIA, PA, 19139",
   "lat": 39.9667840594,
   "lon": -75.222922984758,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "5100 Parrish St. 19139"
  },
  "west-oak-lane-older-adult-center": {
   "status": "Match",
@@ -169,7 +194,8 @@
   "matched_address": "7210 OGONTZ AVE, PHILADELPHIA, PA, 19138",
   "lat": 40.064343019013,
   "lon": -75.153743490347,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "7210 Ogontz Ave. 19138"
  },
  "african-cultural-alliance-of-north-america-acana": {
   "status": "Match",
@@ -177,7 +203,8 @@
   "matched_address": "5530 CHESTER AVE, PHILADELPHIA, PA, 19143",
   "lat": 39.938182350388,
   "lon": -75.224951121523,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "5530 Chester Ave. 19143"
  },
  "haddington": {
   "status": "Match",
@@ -185,7 +212,8 @@
   "matched_address": "446 N 65TH ST, PHILADELPHIA, PA, 19151",
   "lat": 39.970060866908,
   "lon": -75.249418857486,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "446 N. 65th St. 19148"
  },
  "mander-rec-center": {
   "status": "Match",
@@ -193,7 +221,8 @@
   "matched_address": "2140 N 33RD ST, PHILADELPHIA, PA, 19132",
   "lat": 39.989317677595,
   "lon": -75.18698917306,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2140 N. 33rd St. 19121"
  },
  "south-philadelphia-older-adult-center": {
   "status": "Match",
@@ -201,7 +230,8 @@
   "matched_address": "1430 E PASSYUNK AVE, PHILADELPHIA, PA, 19147",
   "lat": 39.931568674322,
   "lon": -75.161459650277,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1430 E. Passyunk Ave. 19147"
  },
  "katie-b-jackson-community-center": {
   "status": "Match",
@@ -209,15 +239,17 @@
   "matched_address": "400 N 50TH ST, PHILADELPHIA, PA, 19139",
   "lat": 39.96427244486,
   "lon": -75.22017535998,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "400 N. 50th St. 19139"
  },
  "lillian-marrero-library": {
   "status": "Match",
   "match_type": "Exact",
-  "matched_address": "2228 COTTMAN AVE, PHILADELPHIA, PA, 19149",
-  "lat": 40.048572421161,
-  "lon": -75.061478559177,
-  "lookup": "with ZIP"
+  "matched_address": "601 W LEHIGH AVE, PHILADELPHIA, PA, 19133",
+  "lat": 39.992408974409,
+  "lon": -75.142234409666,
+  "lookup": "with ZIP",
+  "looked_up": "601 W. Lehigh Ave. 19133"
  },
  "south-philadelphia-library": {
   "status": "Match",
@@ -225,7 +257,8 @@
   "matched_address": "1700 S BROAD ST, PHILADELPHIA, PA, 19145",
   "lat": 39.929208898063,
   "lon": -75.168774968535,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1700 S. Broad St. 19145"
  },
  "penrose-rec-center": {
   "status": "Match",
@@ -233,7 +266,8 @@
   "matched_address": "1101 W SUSQUEHANNA AVE, PHILADELPHIA, PA, 19122",
   "lat": 39.985766003277,
   "lon": -75.151761401866,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1101 W. Susquehanna Ave. 19122"
  },
  "love-park": {
   "status": "Match",
@@ -241,7 +275,8 @@
   "matched_address": "1501 JOHN F KENNEDY BLVD, PHILADELPHIA, PA, 19102",
   "lat": 39.953673623321,
   "lon": -75.165125002016,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1501 John F Kennedy Blvd. 19102"
  },
  "pax-center-philadelphia": {
   "status": "Match",
@@ -249,11 +284,13 @@
   "matched_address": "2300 S 18TH ST, PHILADELPHIA, PA, 19145",
   "lat": 39.922659824439,
   "lon": -75.17672385705,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2300 S. 18th St. 19145"
  },
  "lemon-hill": {
   "status": "No_Match",
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "Sedgley Dr. & N. Lemon Hill Dr. 19130"
  },
  "gladys-b-jacobs-community-center": {
   "status": "Match",
@@ -261,7 +298,8 @@
   "matched_address": "1100 FAIRMOUNT AVE, PHILADELPHIA, PA, 19123",
   "lat": 39.965674024772,
   "lon": -75.155354975088,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1100 Fairmount Ave. 19123"
  },
  "logan-library": {
   "status": "Match",
@@ -269,7 +307,8 @@
   "matched_address": "1333 WAGNER AVE, PHILADELPHIA, PA, 19141",
   "lat": 40.031912870757,
   "lon": -75.144606949711,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1333 Wagner Ave. 19141"
  },
  "dendy-rec-center": {
   "status": "Match",
@@ -277,7 +316,8 @@
   "matched_address": "1555 N 10TH ST, PHILADELPHIA, PA, 19122",
   "lat": 39.975727902858,
   "lon": -75.1513726842,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1555 N. 10th St. 19122"
  },
  "stinger-rec-center": {
   "status": "Match",
@@ -285,7 +325,8 @@
   "matched_address": "1400 S 32ND ST, PHILADELPHIA, PA, 19146",
   "lat": 39.936630409304,
   "lon": -75.197097540344,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1400 S. 32nd St. 19146"
  },
  "stenton-park": {
   "status": "Match",
@@ -293,7 +334,8 @@
   "matched_address": "4600 N 16TH ST, PHILADELPHIA, PA, 19140",
   "lat": 40.023445998276,
   "lon": -75.151532365315,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "4600 N. 16th St. 19140"
  },
  "fox-chase-library": {
   "status": "Match",
@@ -301,7 +343,8 @@
   "matched_address": "501 RHAWN ST, PHILADELPHIA, PA, 19111",
   "lat": 40.076595945688,
   "lon": -75.082406096519,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "501 Rhawn St. 19111"
  },
  "philadelphia-masjid": {
   "status": "Match",
@@ -309,7 +352,8 @@
   "matched_address": "5700 WYALUSING AVE, PHILADELPHIA, PA, 19131",
   "lat": 39.968599551416,
   "lon": -75.233924085408,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "5700 Wyalusing Ave. 19131"
  },
  "kensington-wellness-center": {
   "status": "Match",
@@ -317,7 +361,8 @@
   "matched_address": "265 E LEHIGH AVE, PHILADELPHIA, PA, 19125",
   "lat": 39.990533550757,
   "lon": -75.127715465513,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "265 E. Lehigh Ave (Entrance on B St.) 19125"
  },
  "inn-of-amazing-mercy": {
   "status": "Match",
@@ -325,7 +370,8 @@
   "matched_address": "115 E HUNTINGDON ST, PHILADELPHIA, PA, 19125",
   "lat": 39.989245115638,
   "lon": -75.13042029356,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "115 E. Huntingdon Ave. 19125"
  },
  "broad-street-love": {
   "status": "Match",
@@ -333,7 +379,8 @@
   "matched_address": "315 S BROAD ST, PHILADELPHIA, PA, 19107",
   "lat": 39.946150895114,
   "lon": -75.164791916273,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "315 S. Broad St. 19107"
  },
  "8th-and-diamond-playground": {
   "status": "Match",
@@ -341,7 +388,8 @@
   "matched_address": "800 DIAMOND ST, PHILADELPHIA, PA, 19122",
   "lat": 39.98349149576,
   "lon": -75.147706598221,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "800 Diamond St. 19122"
  },
  "parkway-central-library": {
   "status": "Match",
@@ -349,7 +397,8 @@
   "matched_address": "1901 VINE ST, PHILADELPHIA, PA, 19103",
   "lat": 39.95915679834,
   "lon": -75.170402651496,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1901 Vine St. 19103"
  },
  "barry-playground": {
   "status": "Match",
@@ -357,7 +406,8 @@
   "matched_address": "1800 JOHNSTON ST, PHILADELPHIA, PA, 19145",
   "lat": 39.916269271717,
   "lon": -75.178094276907,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1800 Johnston St. 19145"
  },
  "lonnie-young-rec-center": {
   "status": "Match",
@@ -365,7 +415,8 @@
   "matched_address": "1100 E CHELTEN AVE, PHILADELPHIA, PA, 19138",
   "lat": 40.049673489843,
   "lon": -75.160422894721,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1100 E. Chelten Ave. 19138"
  },
  "mlk-rec-center": {
   "status": "Match",
@@ -373,7 +424,8 @@
   "matched_address": "2101 CECIL B MOORE AVE, PHILADELPHIA, PA, 19121",
   "lat": 39.98022138572,
   "lon": -75.16934767,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2101 Cecil B. Moore Ave. 19121"
  },
  "mann-older-adult-center": {
   "status": "Match",
@@ -381,7 +433,8 @@
   "matched_address": "3201 N 5TH ST, PHILADELPHIA, PA, 19140",
   "lat": 39.999789981935,
   "lon": -75.138437842958,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "3201 N. 5th St. 19140"
  },
  "lloyd-hall": {
   "status": "Match",
@@ -389,11 +442,13 @@
   "matched_address": "1 BOATHOUSE ROW, PHILADELPHIA, PA, 19130",
   "lat": 39.969364221731,
   "lon": -75.184807840633,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "1 Boathouse Row, Kelly Dr. 19130"
  },
  "eakins-oval": {
   "status": "No_Match",
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "2451 Benjamin Franklin Pkwy. 19130"
  },
  "blackwell-regional-library": {
   "status": "Match",
@@ -401,6 +456,7 @@
   "matched_address": "125 S 52ND ST, PHILADELPHIA, PA, 19139",
   "lat": 39.957648147894,
   "lon": -75.22528939982,
-  "lookup": "with ZIP"
+  "lookup": "with ZIP",
+  "looked_up": "125 S. 52nd St. 19139"
  }
 }

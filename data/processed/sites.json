@@ -16,6 +16,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1901 Vine St.",
+  "city_zip": "19103",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.95915679834,
   "lon": -75.170402651496,
   "geocode_status": "Match",
@@ -40,6 +49,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "68 W. Chelten Ave.",
+  "city_zip": "19144",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 40.034616219431,
   "lon": -75.175866070837,
   "geocode_status": "Match",
@@ -64,6 +82,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "501 Rhawn St.",
+  "city_zip": "19111",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 40.076595945688,
   "lon": -75.082406096519,
   "geocode_status": "Match",
@@ -88,6 +115,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "4634 Frankford Ave.",
+  "city_zip": "19124",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 40.015611133225,
   "lon": -75.084842029538,
   "geocode_status": "Match",
@@ -112,6 +148,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "446 N. 65th St.",
+  "city_zip": "19148",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.970060866908,
   "lon": -75.249418857486,
   "geocode_status": "Match",
@@ -136,6 +181,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "18 S. 7th St.",
+  "city_zip": "19106",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.950033611638,
   "lon": -75.15227404236,
   "geocode_status": "Match",
@@ -146,8 +200,8 @@
  {
   "id": "lillian-marrero-library",
   "name": "Lillian Marrero Library",
-  "address": "2228 Cottman Ave.",
-  "zip": "19149",
+  "address": "601 W. Lehigh Ave.",
+  "zip": "19133",
   "category": "library",
   "weekday_hours": [
    "09:00",
@@ -160,12 +214,21 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
-  "lat": 40.048572421161,
-  "lon": -75.061478559177,
+  "city_address": "2228 Cottman Ave.",
+  "city_zip": "19149",
+  "correction_source": "Free Library of Philadelphia",
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
+  "lat": 39.992408974409,
+  "lon": -75.142234409666,
   "geocode_status": "Match",
   "geocode_match_type": "Exact",
-  "tract": "42101031401",
-  "geocode_matched_address": "2228 COTTMAN AVE, PHILADELPHIA, PA, 19149"
+  "tract": "42101017500",
+  "geocode_matched_address": "601 W LEHIGH AVE, PHILADELPHIA, PA, 19133"
  },
  {
   "id": "logan-library",
@@ -184,6 +247,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1333 Wagner Ave.",
+  "city_zip": "19141",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 40.031912870757,
   "lon": -75.144606949711,
   "geocode_status": "Match",
@@ -208,6 +280,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1700 S. Broad St.",
+  "city_zip": "19145",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.929208898063,
   "lon": -75.168774968535,
   "geocode_status": "Match",
@@ -232,6 +313,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2228 Cottman Ave.",
+  "city_zip": "19149",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 40.048572421161,
   "lon": -75.061478559177,
   "geocode_status": "Match",
@@ -256,6 +346,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "125 S. 52nd St.",
+  "city_zip": "19139",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.957648147894,
   "lon": -75.22528939982,
   "geocode_status": "Match",
@@ -280,6 +379,15 @@
   "hours_source_text": "from 9 a.m. to 7 p.m. every day of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "201 S. 40th St.",
+  "city_zip": "19143",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.954046470455,
   "lon": -75.202526852143,
   "geocode_status": "Match",
@@ -304,6 +412,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1025 Mifflin St.",
+  "city_zip": "19148",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.926122144101,
   "lon": -75.163416008752,
   "geocode_status": "Match",
@@ -328,6 +444,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1800 Johnston St.",
+  "city_zip": "19145",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.916269271717,
   "lon": -75.178094276907,
   "geocode_status": "Match",
@@ -352,6 +476,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2100 S. 24th St.",
+  "city_zip": "19145",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.926475231383,
   "lon": -75.186438356878,
   "geocode_status": "Match",
@@ -376,6 +508,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "5100 Parrish St.",
+  "city_zip": "19139",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.9667840594,
   "lon": -75.222922984758,
   "geocode_status": "Match",
@@ -400,6 +540,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "800 Diamond St.",
+  "city_zip": "19122",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.98349149576,
   "lon": -75.147706598221,
   "geocode_status": "Match",
@@ -424,6 +572,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1101 W. Susquehanna Ave.",
+  "city_zip": "19122",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.985766003277,
   "lon": -75.151761401866,
   "geocode_status": "Match",
@@ -448,6 +604,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1555 N. 10th St.",
+  "city_zip": "19122",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.975727902858,
   "lon": -75.1513726842,
   "geocode_status": "Match",
@@ -472,6 +636,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2101 Cecil B. Moore Ave.",
+  "city_zip": "19121",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.98022138572,
   "lon": -75.16934767,
   "geocode_status": "Match",
@@ -496,6 +668,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2140 N. 33rd St.",
+  "city_zip": "19121",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.989317677595,
   "lon": -75.18698917306,
   "geocode_status": "Match",
@@ -520,6 +700,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2500 N. 3rd St.",
+  "city_zip": "19133",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.988700754446,
   "lon": -75.138074811884,
   "geocode_status": "Match",
@@ -544,6 +732,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2501 N. Howard St.",
+  "city_zip": "19133",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.987984358107,
   "lon": -75.132523179426,
   "geocode_status": "Match",
@@ -568,6 +764,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "6757 Chew Ave.",
+  "city_zip": "19119",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 40.056680341512,
   "lon": -75.182930121312,
   "geocode_status": "Match",
@@ -592,6 +796,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1100 E. Chelten Ave.",
+  "city_zip": "19138",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 40.049673489843,
   "lon": -75.160422894721,
   "geocode_status": "Match",
@@ -616,6 +828,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "4600 N. 16th St.",
+  "city_zip": "19140",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 40.023445998276,
   "lon": -75.151532365315,
   "geocode_status": "Match",
@@ -640,6 +860,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "6744 Regent St.",
+  "city_zip": "19142",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.927024317965,
   "lon": -75.239408544741,
   "geocode_status": "Match",
@@ -664,6 +892,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1400 S. 32nd St.",
+  "city_zip": "19146",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.936630409304,
   "lon": -75.197097540344,
   "geocode_status": "Match",
@@ -688,6 +924,14 @@
   "hours_source_text": "from 4 p.m. to 9 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2138 Solly Ave.",
+  "city_zip": "19152",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7",
+   "7-9"
+  ],
   "lat": 40.062668347574,
   "lon": -75.051097154316,
   "geocode_status": "Match",
@@ -712,6 +956,13 @@
   "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1251 E. Sedgeley Ave.",
+  "city_zip": "19134",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7"
+  ],
   "lat": 40.003302690997,
   "lon": -75.10477351697,
   "geocode_status": "Match",
@@ -736,6 +987,13 @@
   "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "3201 N. 5th St.",
+  "city_zip": "19140",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7"
+  ],
   "lat": 39.999789981935,
   "lon": -75.138437842958,
   "geocode_status": "Match",
@@ -760,6 +1018,13 @@
   "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1430 E. Passyunk Ave.",
+  "city_zip": "19147",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7"
+  ],
   "lat": 39.931568674322,
   "lon": -75.161459650277,
   "geocode_status": "Match",
@@ -784,6 +1049,13 @@
   "hours_source_text": "from 4 p.m. to 7 p.m. and on Saturday and Sunday from 12 p.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "7210 Ogontz Ave.",
+  "city_zip": "19138",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "4-7"
+  ],
   "lat": 40.064343019013,
   "lon": -75.153743490347,
   "geocode_status": "Match",
@@ -805,6 +1077,14 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "400 N. 50th St.",
+  "city_zip": "19139",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
   "lat": 39.96427244486,
   "lon": -75.22017535998,
   "geocode_status": "Match",
@@ -826,6 +1106,14 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1100 Fairmount Ave.",
+  "city_zip": "19123",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
   "lat": 39.965674024772,
   "lon": -75.155354975088,
   "geocode_status": "Match",
@@ -847,6 +1135,14 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1100 Poplar St.",
+  "city_zip": "19123",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
   "lat": 39.969086068621,
   "lon": -75.155423093611,
   "geocode_status": "Match",
@@ -868,6 +1164,14 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2500 W. Norris St.",
+  "city_zip": "19121",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
   "lat": 39.985461390671,
   "lon": -75.174782297434,
   "geocode_status": "Match",
@@ -878,7 +1182,7 @@
  {
   "id": "germantown-house",
   "name": "Germantown House",
-  "address": "467 Wayne Ave.",
+  "address": "5457 Wayne Ave.",
   "zip": "19144",
   "category": "pha_community_center",
   "weekday_hours": [
@@ -889,12 +1193,20 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
-  "lat": null,
-  "lon": null,
-  "geocode_status": "No_Match",
-  "geocode_match_type": null,
-  "tract": null,
-  "geocode_matched_address": null
+  "city_address": "467 Wayne Ave.",
+  "city_zip": "19144",
+  "correction_source": "Philadelphia Housing Authority",
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
+  "lat": 40.030154246937,
+  "lon": -75.176029816237,
+  "geocode_status": "Match",
+  "geocode_match_type": "Exact",
+  "tract": "42101024100",
+  "geocode_matched_address": "5457 WAYNE AVE, PHILADELPHIA, PA, 19144"
  },
  {
   "id": "holmecrest-community-center",
@@ -910,6 +1222,14 @@
   "hours_source_text": "weekdays during the Heat Health Emergency from 9 a.m. to 5 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "8133 Erdrick St.",
+  "city_zip": "19136",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4"
+  ],
   "lat": 40.041699777357,
   "lon": -75.022907384148,
   "geocode_status": "Match",
@@ -934,6 +1254,14 @@
   "hours_source_text": "11 a. m – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "5530 Chester Ave.",
+  "city_zip": "19143",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.938182350388,
   "lon": -75.224951121523,
   "geocode_status": "Match",
@@ -958,6 +1286,14 @@
   "hours_source_text": "11 a. m – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "1628 S. 58th St.",
+  "city_zip": "19142",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.938366480569,
   "lon": -75.231754383362,
   "geocode_status": "Match",
@@ -982,6 +1318,14 @@
   "hours_source_text": "11 a.m. – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2913 – 2915 Kensington Ave.",
+  "city_zip": "19134",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.992896434691,
   "lon": -75.11978190844,
   "geocode_status": "Match",
@@ -1006,6 +1350,14 @@
   "hours_source_text": "10 a.m. – 8 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "115 E. Huntingdon Ave.",
+  "city_zip": "19125",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.989245115638,
   "lon": -75.13042029356,
   "geocode_status": "Match",
@@ -1030,6 +1382,14 @@
   "hours_source_text": "11 a.m. – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "315 S. Broad St.",
+  "city_zip": "19107",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.946150895114,
   "lon": -75.164791916273,
   "geocode_status": "Match",
@@ -1054,6 +1414,14 @@
   "hours_source_text": "11 a.m. – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "5700 Wyalusing Ave.",
+  "city_zip": "19131",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.968599551416,
   "lon": -75.233924085408,
   "geocode_status": "Match",
@@ -1078,6 +1446,14 @@
   "hours_source_text": "11 a.m. – 7 p.m.",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "2300 S. 18th St.",
+  "city_zip": "19145",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "12-4",
+   "4-7"
+  ],
   "lat": 39.922659824439,
   "lon": -75.17672385705,
   "geocode_status": "Match",
@@ -1102,131 +1478,21 @@
   "hours_source_text": "24 hours per day for the duration of the Heat Health Emergency",
   "source": "https://www.phila.gov/hhe",
   "snapshot": "hhe_2026-12-25.html",
+  "city_address": "265 E. Lehigh Ave (Entrance on B St.)",
+  "city_zip": "19125",
+  "correction_source": null,
+  "excluded_reason": null,
+  "open_blocks": [
+   "9-12",
+   "12-4",
+   "4-7",
+   "7-9"
+  ],
   "lat": 39.990533550757,
   "lon": -75.127715465513,
   "geocode_status": "Match",
   "geocode_match_type": "Exact",
   "tract": "42101017601",
   "geocode_matched_address": "265 E LEHIGH AVE, PHILADELPHIA, PA, 19125"
- },
- {
-  "id": "love-park",
-  "name": "Love Park",
-  "address": "1501 John F Kennedy Blvd.",
-  "zip": "19102",
-  "category": "hospitality_hub",
-  "weekday_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "weekend_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
-  "source": "https://www.phila.gov/hhe",
-  "snapshot": "hhe_2026-12-25.html",
-  "lat": 39.953673623321,
-  "lon": -75.165125002016,
-  "geocode_status": "Match",
-  "geocode_match_type": "Exact",
-  "tract": "42101000402",
-  "geocode_matched_address": "1501 JOHN F KENNEDY BLVD, PHILADELPHIA, PA, 19102"
- },
- {
-  "id": "logan-circle",
-  "name": "Logan Circle",
-  "address": "200 N. 19th St.",
-  "zip": "19103",
-  "category": "hospitality_hub",
-  "weekday_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "weekend_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
-  "source": "https://www.phila.gov/hhe",
-  "snapshot": "hhe_2026-12-25.html",
-  "lat": null,
-  "lon": null,
-  "geocode_status": "Rejected: geocoder offered 200 S 19TH ST, PHILADELPHIA, PA, 19103",
-  "geocode_match_type": null,
-  "tract": null,
-  "geocode_matched_address": null
- },
- {
-  "id": "eakins-oval",
-  "name": "Eakins Oval",
-  "address": "2451 Benjamin Franklin Pkwy.",
-  "zip": "19130",
-  "category": "hospitality_hub",
-  "weekday_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "weekend_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
-  "source": "https://www.phila.gov/hhe",
-  "snapshot": "hhe_2026-12-25.html",
-  "lat": null,
-  "lon": null,
-  "geocode_status": "No_Match",
-  "geocode_match_type": null,
-  "tract": null,
-  "geocode_matched_address": null
- },
- {
-  "id": "lloyd-hall",
-  "name": "Lloyd Hall",
-  "address": "1 Boathouse Row, Kelly Dr.",
-  "zip": "19130",
-  "category": "hospitality_hub",
-  "weekday_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "weekend_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
-  "source": "https://www.phila.gov/hhe",
-  "snapshot": "hhe_2026-12-25.html",
-  "lat": 39.969364221731,
-  "lon": -75.184807840633,
-  "geocode_status": "Match",
-  "geocode_match_type": "Non_Exact",
-  "tract": "42101980000",
-  "geocode_matched_address": "1 BOATHOUSE ROW, PHILADELPHIA, PA, 19130"
- },
- {
-  "id": "lemon-hill",
-  "name": "Lemon Hill",
-  "address": "Sedgley Dr. & N. Lemon Hill Dr.",
-  "zip": "19130",
-  "category": "hospitality_hub",
-  "weekday_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "weekend_hours": [
-   "10:00",
-   "20:00"
-  ],
-  "hours_source_text": "open from 10 a.m. to 8 p.m. daily",
-  "source": "https://www.phila.gov/hhe",
-  "snapshot": "hhe_2026-12-25.html",
-  "lat": null,
-  "lon": null,
-  "geocode_status": "No_Match",
-  "geocode_match_type": null,
-  "tract": null,
-  "geocode_matched_address": null
  }
 ]
