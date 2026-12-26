@@ -10,7 +10,7 @@ const UNITS = {
   capacity_reduced: { percent_remaining: "% of capacity left", percent_lost: "% of capacity lost", people_remaining: "people it can hold", people_lost: "fewer people" },
   staff_reduced: { staff_missing: "staff missing", staff_remaining: "staff left", percent_remaining: "% of staff left" },
 };
-let setup, state, map, markers = {}, farLayer, busy = false;
+let setup, state, map, markers = {}, farLayer, city, busy = false;
 
 /* Build elements with textContent only, so message text can never become HTML. */
 function el(tag, props = {}, ...children) {
@@ -62,16 +62,16 @@ async function act(working, path, body, done) {
   } finally { lock(); }
 }
 function lock() {
-  document.querySelectorAll("#work button").forEach((b) => { b.disabled = busy || b.dataset.off === "yes"; });
+  document.querySelectorAll("#work button, #sample").forEach((b) => { b.disabled = busy || b.dataset.off === "yes"; });
 }
 
 /* ---------- map ---------- */
-const FILL = ["#fbeedd", "#f3cfa2", "#e3a26d", "#c26d45", "#8a3a28"];
+const FILL = ["#e4ebee", "#c3d8e9", "#9cc1e2", "#6e9fce", "#3f74af"];
 function drawMap(tracts) {
   map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors" }).addTo(map);
   const layer = L.geoJSON(tracts, {
-    style: (f) => ({ color: "#7d6a5c", weight: 0.5, opacity: 0.6, fillOpacity: 0.75, fillColor: f.properties.level == null ? "#dcdfe0" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
+    style: (f) => ({ color: "#0C1B48", weight: 0.5, opacity: 0.45, fillOpacity: 0.9, fillColor: f.properties.level == null ? "#ECE6DC" : FILL[f.properties.level], dashArray: f.properties.level == null ? "3 3" : null }),
     onEachFeature: (f, l) => l.bindPopup(() => {
       const p = f.properties;
       return el("div", {}, el("strong", {}, `Census tract ${p.tract}`), el("br"), `Residents: ${p.population.toLocaleString()}`, el("br"),
@@ -79,8 +79,9 @@ function drawMap(tracts) {
         ...(p.no_site_near ? [el("br"), "No possible site within 1 mile"] : []));
     }),
   }).addTo(map);
-  farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { stroke: false, fillColor: "url(#hatch)", fillOpacity: 0.4 } }).addTo(map);
-  map.fitBounds(layer.getBounds(), { padding: [4, 4] });
+  farLayer = L.geoJSON(tracts, { filter: (f) => f.properties.no_site_near, interactive: false, style: { stroke: false, fillColor: "url(#hatch)", fillOpacity: 0.45 } }).addTo(map);
+  city = layer.getBounds();
+  map.fitBounds(city, { padding: [4, 4] });
 }
 function sitePopup(s) {
   const blocks = s.blocks.filter((b) => !b.past);
@@ -93,6 +94,9 @@ const CHANGED = { opened: "Opened", closed_by_choice: "Closed", forced_closed: "
 const wasChanged = (s) => state.result && Object.keys(CHANGED).some((k) => state.result[k].includes(s.id));
 function drawSites() {
   if (!map) return;
+  const height = map.getSize().y;
+  map.invalidateSize({ pan: false });
+  if (map.getSize().y !== height) map.fitBounds(city, { padding: [4, 4] }); // the legend grew, so keep the whole city in view
   Object.values(markers).forEach((m) => m.remove());
   markers = {};
   const order = ["not_used", "open", "forced_closed", "closed_by_choice", "opened"];
@@ -102,19 +106,19 @@ function drawSites() {
     const icon = L.divIcon({ className: "", html: node, iconSize: [24, 24] });
     const m = L.marker([s.lat, s.lon], { icon, title: `${s.name}: ${STATUS[s.status][1]}`, zIndexOffset: 1000 * order.indexOf(s.status) }).bindPopup(() => sitePopup(s)).addTo(map);
     m.getElement().setAttribute("aria-label", `${s.name}: ${STATUS[s.status][1]}`);
-    if (changed && CHANGED[s.status]) m.bindTooltip(`${CHANGED[s.status]}: ${s.name}`, { permanent: true, className: "change", direction: "right", offset: [22, 0], opacity: 1 });
+    if (changed && CHANGED[s.status]) m.bindTooltip(`${CHANGED[s.status]}: ${s.name}`, { permanent: true, className: "change", direction: "right", offset: [20, 0], opacity: 1 });
     markers[s.id] = m;
   }
 }
 
 /* ---------- page parts ---------- */
 function renderSites() {
-  drawSites();
   $("site-legend").replaceChildren(...Object.entries(STATUS).filter(([key]) => state.sites.some((s) => s.status === key)).map(([key, [, label]]) =>
     el("li", {}, symbol(key), `${label} (${state.sites.filter((s) => s.status === key).length})`)));
   $("site-rows").replaceChildren(...[...state.sites].sort((a, b) => a.name.localeCompare(b.name)).map((s) =>
     el("tr", {}, el("th", { scope: "row" }, s.name), el("td", {}, `${STATUS[s.status][0]} ${STATUS[s.status][1]}`),
       ...s.blocks.filter((b) => !b.past).map((b) => el("td", {}, b.open ? String(b.room) : "closed")))));
+  drawSites();
 }
 
 function quoted(message, parts) { // the server finds the quote, so the highlight and the check always agree
@@ -163,10 +167,10 @@ function questionBox(c) {
     send(body);
   };
   return el("form", { class: "ask", onsubmit: submit, id: id("ask") },
-    el("ul", { class: "failed", "aria-label": "Checks not passed" }, ...c.checks.filter((k) => !k.passed).map(checkLine)), ...c.questions.map((q) => el("p", {}, plain(q.text))),
+    el("p", { class: "flag" }, "Needs your answer"), el("ul", { class: "failed", "aria-label": "Checks not passed" }, ...c.checks.filter((k) => !k.passed).map(checkLine)), ...c.questions.map((q) => el("p", {}, plain(q.text))),
     fields.length ? el("div", { class: "fields" }, ...fields) : null,
     el("div", { class: "row" },
-      fields.length ? el("button", {}, "Save answer") : null,
+      fields.length ? el("button", { class: "dark" }, "Save answer") : null,
       c.can_replace_earlier ? el("button", { type: "button", onclick: () => send({ replace_earlier: true }) }, "Use this one instead of the earlier update") : null),
     !fields.length && !c.can_replace_earlier ? el("p", { class: "soft" }, about.has("conflict") ? "Reject the update that is wrong." : "Reject this update to continue.") : null);
 }
@@ -267,15 +271,16 @@ function renderResult() {
   };
   const bar = (kind, label, m) => el("li", { class: kind }, el("span", { class: "name" }, label),
     el("span", { class: "track", "aria-hidden": "true" }, el("i", { style: `width:${100 * m.weighted_unserved}%` })), el("span", { class: "value" }, percent(m.weighted_unserved)));
+  $("results-title").textContent = headline;
   $("result-body").replaceChildren(
-    el("p", { class: "verdict" }, headline),
     term("Unserved need", "The share of people seeking cooling who would not get a spot. Vulnerable areas count more."),
-    el("div", { class: "changes" }, siteGroup("opened", "Open these", r.opened), siteGroup("closed_by_choice", "Close these", r.closed_by_choice), siteGroup("forced_closed", "Already closed by an update", r.forced_closed)),
     el("figure", { class: "bars" },
-      el("figcaption", {}, el("strong", {}, "Need unserved, lower is better"), " (simulated, noon to 9 PM)"),
-      el("ul", {}, bar("before", "Before the updates", r.before), bar("keep", "Old plan, after the updates", keep), bar("oasis", "New plan, after the updates", oasis)),
+      el("figcaption", {}, el("strong", {}, "Need unserved. Lower is better."), " Simulated, noon to 9 PM."),
+      el("ul", {}, bar("before", "Before updates", r.before), bar("keep", "Old plan, after updates", keep), bar("oasis", "Oasis, after updates", oasis)),
       el("div", { class: "axis", "aria-hidden": "true" }, el("div", {}, ...[0, 25, 50, 75, 100].map((n) => el("span", { style: `left:${n}%` }, `${n}%`))))),
-    el("div", { class: "tie" }, el("p", {}, el("strong", {}, versus)),
+    el("div", { class: "changes" }, siteGroup("opened", "Open these", r.opened), siteGroup("closed_by_choice", "Close these", r.closed_by_choice), siteGroup("forced_closed", "Closed by an update", r.forced_closed)),
+    el("p", {}, el("a", { href: "#map-area" }, "See these sites on the map")),
+    el("div", { class: "tie" }, el("p", {}, versus),
       term("Greedy repair", "A simpler method that makes the best single change, one at a time.")),
     el("details", { class: "compare" }, el("summary", {}, "Compare all three options"),
       el("p", {}, verdict(r)),
@@ -302,35 +307,30 @@ function render() {
   $("history").replaceChildren(...(state.history.length ? state.history.map((e) => el("li", {}, plain(e.text))) : [el("p", {}, "Nothing has happened yet.")]));
   $("replan").dataset.off = state.can_replan ? "no" : "yes";
   const waiting = state.cards.filter((c) => c.status === "pending").length, started = state.cards.length > 0 || state.skipped.length > 0;
-  $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started;
+  $("review").classList.toggle("quiet", !started); $("replan-area").classList.toggle("quiet", !started); $("plan-buttons").hidden = !started; $("replan").hidden = Boolean(state.result) && !state.can_replan;
   const step = waiting ? 1 : state.can_replan || state.result ? 2 : 0;
   [...$("steps").children].forEach((li, i) => i === step ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
-  mainButton();
   $("replan-help").textContent = state.can_replan ? `Your approved updates are ready.${waiting ? ` ${waiting} more still need${waiting > 1 ? "" : "s"} your decision and will not be used.` : ""}`
     : state.result ? "The plan is up to date." : "Approve a change first.";
   lock();
 }
 
 /* ---------- actions ---------- */
-function countLetters() { $("count").textContent = $("message").value.length; mainButton(); }
-/* The sample is the main button until there is a message to read. */
-function mainButton() {
-  const own = $("message").value !== "" || (state && state.cards.length > 0);
-  $("send").classList.toggle("primary", own); $("sample").classList.toggle("primary", !own);
-}
+function countLetters() { $("count").textContent = $("message").value.length; }
 async function read(text) {
   if (!text.trim()) { showError("Please type or paste a message first."); $("message").focus(); return; }
   const before = state.cards.length;
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
     const found = state.cards.length - before;
     return `${found ? `Found ${found} proposed update${found > 1 ? "s" : ""}.` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
-  })) (state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")).focus();
+  })) { (state.cards.length > before ? $(`card-${state.cards[before].id}`) : $("review-title")).focus({ preventScroll: true }); $("review").scrollIntoView({ block: "start" }); }
 }
 $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
 $("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); read(setup.sample); });
+$("own").addEventListener("click", () => { $("paste").scrollIntoView({ block: "start" }); $("message").focus({ preventScroll: true }); });
 $("replan").addEventListener("click", async () => {
-  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) { $("results-title").focus({ preventScroll: true }); $("results").scrollIntoView({ block: "start" }); }
+  if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, "New plan ready.")) { $("results-title").focus({ preventScroll: true }); $("replan-area").scrollIntoView({ block: "start" }); }
 });
 $("reset").addEventListener("click", () => { $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
 $("reset-dialog").addEventListener("close", async () => {
@@ -347,6 +347,9 @@ $("far-toggle").addEventListener("change", (e) => { if (farLayer) e.target.check
     state = await call("/api/state", null, "GET");
     [setup, tracts] = await Promise.all([call("/api/setup", null, "GET"), call("/api/map", null, "GET")]);
     if (window.L) drawMap(tracts); else showError("The map could not load. The site list below has the same information.");
+    const people = (list) => list.reduce((sum, f) => sum + f.properties.population, 0), all = tracts.features;
+    $("stat-sites").textContent = state.sites.length; $("stat-tracts").textContent = all.length;
+    $("stat-far").textContent = `${Math.round(100 * people(all.filter((f) => f.properties.no_site_near)) / people(all))}%`;
     renderAssumptions(); render(); say("");
   } catch (error) { say(""); showError(error.message); }
 })();
