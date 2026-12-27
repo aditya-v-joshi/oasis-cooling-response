@@ -231,7 +231,7 @@ dialog::backdrop { background: rgb(12 27 72 / .7); }
   .stats { grid-template-columns: 1fr 1fr; gap: .5rem 1.25rem; } .stats li:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 380px) { .logo { font-size: 1.5rem; } #steps a { padding: 0 .5rem; gap: .35rem; } }
-@media (min-width: 901px) { #status { left: var(--edge); transform: none; } } /* clear of the Approve and Reject buttons */
+@media (min-width: 901px) { #status { left: var(--edge); transform: none; max-width: max(14rem, calc((100vw - 3 * var(--edge)) / 4.2)); } } /* clear of the Approve and Reject buttons */
 @media (max-width: 480px) {
   .legend .ramp i { width: 1.5rem; }
   .reader { position: static; } /* the longer backup label needs its own line */

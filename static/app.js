@@ -434,12 +434,12 @@ function render() {
 /* ---------- actions ---------- */
 function countLetters() { $("count").textContent = $("message").value.length; }
 const sameText = (a, b) => [a, b].map((t) => t.trim().replace(/\s+/g, " ").toLowerCase()).reduce((x, y) => x === y);
-async function read(text) {
+async function read(text, stay = false) { // stay: keep the message in view instead of moving to its updates
   if (!text.trim()) { showError("Please type or paste a message first."); $("message").focus(); return; }
   const known = state.cards.filter((c) => sameText(c.message, text)), next = known.find((c) => c.status === "pending");
   if (!busy && (next || known.some((c) => c.status === "approved"))) { // reading it again would only repeat its updates
-    showError(""); say("You already read this message. Its updates are here.");
-    jump($("review"), next ? $(`card-${next.id}`) : $("review-title")); return;
+    showError(""); say(`You already read this message. Its updates are ${stay ? "in step 2" : "here"}.`);
+    if (!stay) jump($("review"), next ? $(`card-${next.id}`) : $("review-title")); return;
   }
   const before = state.cards.length;
   if (await act("Reading the message…", "/api/updates", { message: text }, () => {
@@ -448,12 +448,12 @@ async function read(text) {
     return `${found ? `Found ${found} ${again ? "new" : "proposed"} update${found > 1 ? "s" : ""}.${again ? ` ${listed}` : ""}` : again ? `Nothing new. ${listed}` : "No site changes found in that message."}${state.skipped.length ? " Part of the message did not become an update. Check it below." : ""}`;
   })) {
     const card = state.cards[before] || state.cards.find((c) => state.repeats.includes(c.id) && c.status === "pending");
-    jump($("review"), card ? $(`card-${card.id}`) : $("review-title"));
+    if (!stay) jump($("review"), card ? $(`card-${card.id}`) : $("review-title"));
   }
 }
 $("message").addEventListener("input", countLetters);
 $("message-form").addEventListener("submit", (e) => { e.preventDefault(); read($("message").value); });
-$("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); read(setup.sample); });
+$("sample").addEventListener("click", () => { $("message").value = setup.sample; countLetters(); jump($("paste"), $("paste-title")); read(setup.sample, true); });
 $("own").addEventListener("click", () => jump($("paste"), $("message")));
 $("replan").addEventListener("click", async () => {
   if (await act("Comparing three plans. This can take a few seconds…", "/api/replan", {}, () => `${$("results-title").textContent}. ${reason(state.result)}`)) jump($("replan-area"), $("results-title"));
